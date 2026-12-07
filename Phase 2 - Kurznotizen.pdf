@@ -16,113 +16,144 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 8653 >>
+<< /Length 11548 >>
 stream
 0.10 0.34 0.60 rg 0 835 595 7 re f
 BT /F2 9 Tf 0.10 0.34 0.60 rg 1 0 0 1 44 799 Tm (IT SOLUTIONS GMBH  /  PHASE 2) Tj ET
 BT /F2 27 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 769 Tm (Kundenservice · Kurznotizen) Tj ET
 0.77 0.83 0.88 RG 0.75 w 44 756 m 551 756 l S
-BT /F2 13 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 731 Tm (ITSM und ITIL) Tj ET
-BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 713 Tm (ITSM organisiert die Erbringung und Verbesserung von IT-Services. Nach ITIL erfasst der) Tj ET
-BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 699 Tm (Service Desk alle Kontakte im selben Ticketsystem. Incident Management stellt gestörte) Tj ET
-BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 685 Tm (Services wieder her. Service Request Management bearbeitet Anfragen aus dem Servicekatalog.) Tj ET
-BT /F2 13 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 661 Tm (Soll-Prozess als EPK) Tj ET
-BT /F1 8.5 Tf 0.28 0.35 0.42 rg 1 0 0 1 280 661 Tm (Rosa = Ereignis · Grün = Funktion · × = genau ein Pfad) Tj ET
-0.28 0.35 0.42 RG 0.75 w 188 628 m 225 628 l S
-0.28 0.35 0.42 RG 0.75 w 220.59 625.65 m 225 628 l S
-0.28 0.35 0.42 RG 0.75 w 220.59 630.35 m 225 628 l S
-0.28 0.35 0.42 RG 0.75 w 369 628 m 406 628 l S
-0.28 0.35 0.42 RG 0.75 w 401.59 625.65 m 406 628 l S
-0.28 0.35 0.42 RG 0.75 w 401.59 630.35 m 406 628 l S
-0.28 0.35 0.42 RG 0.75 w 478 613 m 478 603 l S
-0.28 0.35 0.42 RG 0.75 w 478 603 m 297 603 l S
-0.28 0.35 0.42 RG 0.75 w 297 603 m 297 593 l S
-0.28 0.35 0.42 RG 0.75 w 294.65 597.41 m 297 593 l S
-0.28 0.35 0.42 RG 0.75 w 299.35 597.41 m 297 593 l S
-0.28 0.35 0.42 RG 0.75 w 297 561 m 297 549 l S
-0.28 0.35 0.42 RG 0.75 w 294.65 553.41 m 297 549 l S
-0.28 0.35 0.42 RG 0.75 w 299.35 553.41 m 297 549 l S
-0.28 0.35 0.42 RG 0.75 w 297 533 m 297 528 l S
-0.28 0.35 0.42 RG 0.75 w 156 528 m 439 528 l S
-0.28 0.35 0.42 RG 0.75 w 156 528 m 156 519 l S
-0.28 0.35 0.42 RG 0.75 w 153.65 523.41 m 156 519 l S
-0.28 0.35 0.42 RG 0.75 w 158.35 523.41 m 156 519 l S
-0.28 0.35 0.42 RG 0.75 w 439 528 m 439 519 l S
-0.28 0.35 0.42 RG 0.75 w 436.65 523.41 m 439 519 l S
-0.28 0.35 0.42 RG 0.75 w 441.35 523.41 m 439 519 l S
-0.28 0.35 0.42 RG 0.75 w 439 493 m 439 482 l S
-0.28 0.35 0.42 RG 0.75 w 436.65 486.41 m 439 482 l S
-0.28 0.35 0.42 RG 0.75 w 441.35 486.41 m 439 482 l S
-0.28 0.35 0.42 RG 0.75 w 439 450 m 439 440 l S
-0.28 0.35 0.42 RG 0.75 w 436.65 444.41 m 439 440 l S
-0.28 0.35 0.42 RG 0.75 w 441.35 444.41 m 439 440 l S
-0.28 0.35 0.42 RG 0.75 w 156 493 m 156 407 l S
-0.28 0.35 0.42 RG 0.75 w 439 414 m 439 407 l S
-0.28 0.35 0.42 RG 0.75 w 156 407 m 439 407 l S
-0.28 0.35 0.42 RG 0.75 w 297 407 m 297 401 l S
-0.28 0.35 0.42 RG 0.75 w 294.65 405.41 m 297 401 l S
-0.28 0.35 0.42 RG 0.75 w 299.35 405.41 m 297 401 l S
-0.28 0.35 0.42 RG 0.75 w 297 385 m 297 373 l S
-0.28 0.35 0.42 RG 0.75 w 294.65 377.41 m 297 373 l S
-0.28 0.35 0.42 RG 0.75 w 299.35 377.41 m 297 373 l S
-0.28 0.35 0.42 RG 0.75 w 376 357 m 405 357 l S
-0.28 0.35 0.42 RG 0.75 w 400.59 354.65 m 405 357 l S
-0.28 0.35 0.42 RG 0.75 w 400.59 359.35 m 405 357 l S
-0.98 0.92 0.96 rg 0.70 0.48 0.62 RG 0.7 w 54 643 m 178 643 l 188 628 l 178 613 l 54 613 l 44 628 l h B
-BT /F2 9.5 Tf 0.38 0.17 0.31 rg 1 0 0 1 67.44 629 Tm (Anfrage eingegangen) Tj ET
-BT /F1 8.5 Tf 0.38 0.17 0.31 rg 1 0 0 1 71.13 617 Tm (Telefon · E-Mail · Portal) Tj ET
-0.88 0.96 0.93 rg 0.44 0.64 0.59 RG 0.7 w 225 613 144 30 re B
-BT /F2 9.5 Tf 0.04 0.32 0.27 rg 1 0 0 1 239.45 629 Tm (Erfassen und priorisieren) Tj ET
-BT /F1 8.5 Tf 0.04 0.32 0.27 rg 1 0 0 1 241.71 617 Tm (1st Level · Dubletten bündeln) Tj ET
-0.98 0.92 0.96 rg 0.70 0.48 0.62 RG 0.7 w 416 643 m 540 643 l 550 628 l 540 613 l 416 613 l 406 628 l h B
-BT /F2 9.5 Tf 0.38 0.17 0.31 rg 1 0 0 1 428.91 629 Tm (Ticket ist eingeordnet) Tj ET
-BT /F1 8.5 Tf 0.38 0.17 0.31 rg 1 0 0 1 423.66 617 Tm (Störung oder Serviceanfrage) Tj ET
-0.88 0.96 0.93 rg 0.44 0.64 0.59 RG 0.7 w 218 561 158 32 re B
-BT /F2 9.5 Tf 0.04 0.32 0.27 rg 1 0 0 1 244.21 579 Tm (Standardfall bearbeiten) Tj ET
-BT /F1 8.5 Tf 0.04 0.32 0.27 rg 1 0 0 1 235.81 567 Tm (1st Level · Wissen und Vorlagen) Tj ET
-1 1 1 rg 0.28 0.35 0.42 RG 0.8 w 305 541 m 305 545.42 301.42 549 297 549 c 292.58 549 289 545.42 289 541 c 289 536.58 292.58 533 297 533 c 301.42 533 305 536.58 305 541 c h B
-BT /F2 9 Tf 0.28 0.35 0.42 rg 1 0 0 1 294.37 538 Tm (×) Tj ET
-0.98 0.92 0.96 rg 0.70 0.48 0.62 RG 0.7 w 77 519 m 235 519 l 245 506 l 235 493 l 77 493 l 67 506 l h B
-BT /F2 9.5 Tf 0.38 0.17 0.31 rg 1 0 0 1 110.6 503 Tm (Anliegen ist erledigt) Tj ET
-0.98 0.92 0.96 rg 0.70 0.48 0.62 RG 0.7 w 360 519 m 518 519 l 528 506 l 518 493 l 360 493 l 350 506 l h B
-BT /F2 9.5 Tf 0.38 0.17 0.31 rg 1 0 0 1 382.52 503 Tm (Fachsupport erforderlich) Tj ET
-0.88 0.96 0.93 rg 0.44 0.64 0.59 RG 0.7 w 350 450 178 32 re B
-BT /F2 9.5 Tf 0.04 0.32 0.27 rg 1 0 0 1 367.48 468 Tm (Fachfall übernehmen und lösen) Tj ET
-BT /F1 8.5 Tf 0.04 0.32 0.27 rg 1 0 0 1 420.57 456 Tm (2nd Level) Tj ET
-0.98 0.92 0.96 rg 0.70 0.48 0.62 RG 0.7 w 360 440 m 518 440 l 528 427 l 518 414 l 360 414 l 350 427 l h B
-BT /F2 9.5 Tf 0.38 0.17 0.31 rg 1 0 0 1 392.55 424 Tm (Fachlösung liegt vor) Tj ET
-1 1 1 rg 0.28 0.35 0.42 RG 0.8 w 305 393 m 305 397.42 301.42 401 297 401 c 292.58 401 289 397.42 289 393 c 289 388.58 292.58 385 297 385 c 301.42 385 305 388.58 305 393 c h B
-BT /F2 9 Tf 0.28 0.35 0.42 rg 1 0 0 1 294.37 390 Tm (×) Tj ET
-0.88 0.96 0.93 rg 0.44 0.64 0.59 RG 0.7 w 218 341 158 32 re B
-BT /F2 9.5 Tf 0.04 0.32 0.27 rg 1 0 0 1 241.84 359 Tm (Melden und abschließen) Tj ET
-BT /F1 8.5 Tf 0.04 0.32 0.27 rg 1 0 0 1 239.59 347 Tm (1st Level · Feedback anfragen) Tj ET
-0.98 0.92 0.96 rg 0.70 0.48 0.62 RG 0.7 w 415 370 m 539 370 l 549 357 l 539 344 l 415 344 l 405 357 l h B
-BT /F2 9.5 Tf 0.38 0.17 0.31 rg 1 0 0 1 433.18 354 Tm (Ticket geschlossen) Tj ET
-BT /F1 8.3 Tf 0.28 0.35 0.42 rg 1 0 0 1 44 326 Tm (P1 sofort an Fachteam und Serviceleitung. Bei 75 % der Frist warnt das System. Der Service Desk hält Kund:innen auf dem Laufenden.) Tj ET
-BT /F2 13 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 300 Tm (SLA-Vorschlag) Tj ET
-BT /F1 9.4 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 284 Tm (Gemessen ab Eingang in der Servicezeit Mo–Fr 08–17 Uhr, ausgenommen Feiertage.) Tj ET
-0.10 0.34 0.60 rg 44 257 507 19 re f
-BT /F2 9 Tf 1 1 1 rg 1 0 0 1 53 263 Tm (Priorität) Tj ET
-BT /F2 9 Tf 1 1 1 rg 1 0 0 1 258 263 Tm (Qualifizierte Erstreaktion) Tj ET
-BT /F2 9 Tf 1 1 1 rg 1 0 0 1 432 263 Tm (Lösung / Erfüllung) Tj ET
-0.94 0.96 0.98 rg 44 239 507 18 re f
-BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 53 244.5 Tm (P1 · Kritischer Ausfall) Tj ET
-BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 258 244.5 Tm (15 Min.) Tj ET
-BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 432 244.5 Tm (4 Std.) Tj ET
-0.98 0.99 1 rg 44 221 507 18 re f
-BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 53 226.5 Tm (P2 · Erhebliche Störung) Tj ET
-BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 258 226.5 Tm (1 Std.) Tj ET
-BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 432 226.5 Tm (9 Std.) Tj ET
-0.94 0.96 0.98 rg 44 203 507 18 re f
-BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 53 208.5 Tm (P3 · Normale Störung) Tj ET
-BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 258 208.5 Tm (4 Std.) Tj ET
-BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 432 208.5 Tm (27 Std.) Tj ET
-0.98 0.99 1 rg 44 185 507 18 re f
-BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 53 190.5 Tm (Standardanfrage) Tj ET
-BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 258 190.5 Tm (9 Std.) Tj ET
-BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 432 190.5 Tm (45 Std.) Tj ET
-BT /F1 9.3 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 168 Tm (Monatsziele: mind. 95 % je Frist und Priorität · mind. 65 % beim Erstkontakt gelöst \(FCR\)) Tj ET
-BT /F1 9.3 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 154 Tm (Mind. 85 % positive Bewertungen \(CSAT, 4 oder 5 von 5 Punkten\).) Tj ET
+BT /F2 13 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 737 Tm (ITSM und ITIL) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 720 Tm (ITSM organisiert die Erbringung und Verbesserung von IT-Services. Nach ITIL erfasst der) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 707 Tm (Service Desk alle Kontakte im selben Ticketsystem. Incident Management stellt gestörte) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 694 Tm (Services wieder her. Service Request Management bearbeitet Anfragen aus dem Servicekatalog.) Tj ET
+BT /F2 13 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 674 Tm (Soll-Prozess als EPK) Tj ET
+BT /F1 8.3 Tf 0.28 0.35 0.42 rg 1 0 0 1 254 675 Tm (X = exklusives ODER · Waagerechte Pfeile zeigen Datenfluss) Tj ET
+0.28 0.35 0.42 RG 0.75 w 117 644 m 117 638 l S
+0.28 0.35 0.42 RG 0.75 w 477 644 m 477 638 l S
+0.28 0.35 0.42 RG 0.75 w 117 638 m 477 638 l S
+0.28 0.35 0.42 RG 0.75 w 297 644 m 297 636 l S
+0.28 0.35 0.42 RG 0.75 w 294.65 640.41 m 297 636 l S
+0.28 0.35 0.42 RG 0.75 w 299.35 640.41 m 297 636 l S
+0.28 0.35 0.42 RG 0.75 w 297 622 m 297 614 l S
+0.28 0.35 0.42 RG 0.75 w 294.65 618.41 m 297 614 l S
+0.28 0.35 0.42 RG 0.75 w 299.35 618.41 m 297 614 l S
+0.28 0.35 0.42 RG 0.75 w 297 592 m 297 581 l S
+0.28 0.35 0.42 RG 0.75 w 294.65 585.41 m 297 581 l S
+0.28 0.35 0.42 RG 0.75 w 299.35 585.41 m 297 581 l S
+0.28 0.35 0.42 RG 0.75 w 297 559 m 297 547 l S
+0.28 0.35 0.42 RG 0.75 w 294.65 551.41 m 297 547 l S
+0.28 0.35 0.42 RG 0.75 w 299.35 551.41 m 297 547 l S
+0.28 0.35 0.42 RG 0.75 w 297 525 m 297 517 l S
+0.28 0.35 0.42 RG 0.75 w 294.65 521.41 m 297 517 l S
+0.28 0.35 0.42 RG 0.75 w 299.35 521.41 m 297 517 l S
+0.28 0.35 0.42 RG 0.75 w 297 503 m 297 498 l S
+0.28 0.35 0.42 RG 0.75 w 158 498 m 437 498 l S
+0.28 0.35 0.42 RG 0.75 w 158 498 m 158 492 l S
+0.28 0.35 0.42 RG 0.75 w 155.65 496.41 m 158 492 l S
+0.28 0.35 0.42 RG 0.75 w 160.35 496.41 m 158 492 l S
+0.28 0.35 0.42 RG 0.75 w 437 498 m 437 492 l S
+0.28 0.35 0.42 RG 0.75 w 434.65 496.41 m 437 492 l S
+0.28 0.35 0.42 RG 0.75 w 439.35 496.41 m 437 492 l S
+0.28 0.35 0.42 RG 0.75 w 437 470 m 437 460 l S
+0.28 0.35 0.42 RG 0.75 w 434.65 464.41 m 437 460 l S
+0.28 0.35 0.42 RG 0.75 w 439.35 464.41 m 437 460 l S
+0.28 0.35 0.42 RG 0.75 w 437 438 m 437 428 l S
+0.28 0.35 0.42 RG 0.75 w 434.65 432.41 m 437 428 l S
+0.28 0.35 0.42 RG 0.75 w 439.35 432.41 m 437 428 l S
+0.28 0.35 0.42 RG 0.75 w 158 470 m 158 398 l S
+0.28 0.35 0.42 RG 0.75 w 437 406 m 437 398 l S
+0.28 0.35 0.42 RG 0.75 w 158 398 m 437 398 l S
+0.28 0.35 0.42 RG 0.75 w 297 398 m 297 393 l S
+0.28 0.35 0.42 RG 0.75 w 294.65 397.41 m 297 393 l S
+0.28 0.35 0.42 RG 0.75 w 299.35 397.41 m 297 393 l S
+0.28 0.35 0.42 RG 0.75 w 297 379 m 297 370 l S
+0.28 0.35 0.42 RG 0.75 w 294.65 374.41 m 297 370 l S
+0.28 0.35 0.42 RG 0.75 w 299.35 374.41 m 297 370 l S
+0.28 0.35 0.42 RG 0.75 w 297 348 m 297 339 l S
+0.28 0.35 0.42 RG 0.75 w 294.65 343.41 m 297 339 l S
+0.28 0.35 0.42 RG 0.75 w 299.35 343.41 m 297 339 l S
+0.77 0.83 0.88 RG 0.75 w 169 603 m 210 603 l S
+0.77 0.83 0.88 RG 0.75 w 169 536 m 210 536 l S
+0.77 0.83 0.88 RG 0.75 w 345 449 m 367 449 l S
+0.77 0.83 0.88 RG 0.75 w 169 359 m 210 359 l S
+0.28 0.35 0.42 RG 0.75 w 384 603 m 421 603 l S
+0.28 0.35 0.42 RG 0.75 w 416.59 600.65 m 421 603 l S
+0.28 0.35 0.42 RG 0.75 w 416.59 605.35 m 421 603 l S
+0.28 0.35 0.42 RG 0.75 w 421 536 m 384 536 l S
+0.28 0.35 0.42 RG 0.75 w 388.41 538.35 m 384 536 l S
+0.28 0.35 0.42 RG 0.75 w 388.41 533.65 m 384 536 l S
+0.28 0.35 0.42 RG 0.75 w 384 359 m 421 359 l S
+0.28 0.35 0.42 RG 0.75 w 416.59 356.65 m 421 359 l S
+0.28 0.35 0.42 RG 0.75 w 416.59 361.35 m 421 359 l S
+0.24 0.41 0.67 rg 0.16 0.32 0.56 RG 0.65 w 53 666 m 181 666 l 190 655 l 181 644 l 53 644 l 44 655 l h B
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 86.25 652 Tm (Anruf liegt vor) Tj ET
+0.24 0.41 0.67 rg 0.16 0.32 0.56 RG 0.65 w 233 666 m 361 666 l 370 655 l 361 644 l 233 644 l 224 655 l h B
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 264.99 652 Tm (E-Mail liegt vor) Tj ET
+0.24 0.41 0.67 rg 0.16 0.32 0.56 RG 0.65 w 413 666 m 541 666 l 550 655 l 541 644 l 413 644 l 404 655 l h B
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 429.24 652 Tm (Portalanfrage liegt vor) Tj ET
+0.28 0.52 0.72 rg 0.16 0.32 0.56 RG 0.65 w 304 629 m 304 632.866 300.866 636 297 636 c 293.134 636 290 632.866 290 629 c 290 625.134 293.134 622 297 622 c 300.866 622 304 625.134 304 629 c h B
+BT /F2 8 Tf 1 1 1 rg 1 0 0 1 294.33 626 Tm (X) Tj ET
+0.24 0.41 0.67 rg 0.16 0.32 0.56 RG 0.65 w 215 614 m 379 614 l 381.76 614 384 611.76 384 609 c 384 597 l 384 594.24 381.76 592 379 592 c 215 592 l 212.24 592 210 594.24 210 597 c 210 609 l 210 611.76 212.24 614 215 614 c h B
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 228.73 600 Tm (Ticket erfassen und priorisieren) Tj ET
+0.24 0.41 0.67 rg 0.16 0.32 0.56 RG 0.65 w 169 603 m 169 609.075 141.02 614 106.5 614 c 71.98 614 44 609.075 44 603 c 44 596.925 71.98 592 106.5 592 c 141.02 592 169 596.925 169 603 c h B
+BT /F2 8 Tf 1 1 1 rg 1 0 0 1 60.92 600 Tm (Service Desk · 1st Level) Tj ET
+0.24 0.41 0.67 rg 421 592 130 22 re f
+BT /F2 8 Tf 1 1 1 rg 1 0 0 1 463.77 600 Tm (Ticketdaten) Tj ET
+0.24 0.41 0.67 rg 0.16 0.32 0.56 RG 0.65 w 219 581 m 375 581 l 384 570 l 375 559 l 219 559 l 210 570 l h B
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 250.49 567 Tm (Ticket ist eingeordnet) Tj ET
+0.24 0.41 0.67 rg 0.16 0.32 0.56 RG 0.65 w 215 547 m 379 547 l 381.76 547 384 544.76 384 542 c 384 530 l 384 527.24 381.76 525 379 525 c 215 525 l 212.24 525 210 527.24 210 530 c 210 542 l 210 544.76 212.24 547 215 547 c h B
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 222.24 533 Tm (Standardfall prüfen und bearbeiten) Tj ET
+0.24 0.41 0.67 rg 0.16 0.32 0.56 RG 0.65 w 169 536 m 169 542.075 141.02 547 106.5 547 c 71.98 547 44 542.075 44 536 c 44 529.925 71.98 525 106.5 525 c 141.02 525 169 529.925 169 536 c h B
+BT /F2 8 Tf 1 1 1 rg 1 0 0 1 60.92 533 Tm (Service Desk · 1st Level) Tj ET
+0.24 0.41 0.67 rg 421 525 130 22 re f
+BT /F2 8 Tf 1 1 1 rg 1 0 0 1 457.99 533 Tm (Wissensartikel) Tj ET
+0.28 0.52 0.72 rg 0.16 0.32 0.56 RG 0.65 w 304 510 m 304 513.866 300.866 517 297 517 c 293.134 517 290 513.866 290 510 c 290 506.134 293.134 503 297 503 c 300.866 503 304 506.134 304 510 c h B
+BT /F2 8 Tf 1 1 1 rg 1 0 0 1 294.33 507 Tm (X) Tj ET
+0.24 0.41 0.67 rg 0.16 0.32 0.56 RG 0.65 w 81 492 m 235 492 l 244 481 l 235 470 l 81 470 l 72 481 l h B
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 114.99 478 Tm (Anliegen ist erledigt) Tj ET
+0.24 0.41 0.67 rg 0.16 0.32 0.56 RG 0.65 w 360 492 m 514 492 l 523 481 l 514 470 l 360 470 l 351 481 l h B
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 383.49 478 Tm (Fachsupport erforderlich) Tj ET
+0.24 0.41 0.67 rg 0.16 0.32 0.56 RG 0.65 w 372 460 m 502 460 l 504.76 460 507 457.76 507 455 c 507 443 l 507 440.24 504.76 438 502 438 c 372 438 l 369.24 438 367 440.24 367 443 c 367 455 l 367 457.76 369.24 460 372 460 c h B
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 406.99 446 Tm (Fachfall lösen) Tj ET
+0.24 0.41 0.67 rg 0.16 0.32 0.56 RG 0.65 w 345 449 m 345 455.075 318.14 460 285 460 c 251.86 460 225 455.075 225 449 c 225 442.925 251.86 438 285 438 c 318.14 438 345 442.925 345 449 c h B
+BT /F2 8 Tf 1 1 1 rg 1 0 0 1 244.32 446 Tm (Fachteam · 2nd Level) Tj ET
+0.24 0.41 0.67 rg 0.16 0.32 0.56 RG 0.65 w 360 428 m 514 428 l 523 417 l 514 406 l 360 406 l 351 417 l h B
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 393 414 Tm (Fachlösung liegt vor) Tj ET
+0.28 0.52 0.72 rg 0.16 0.32 0.56 RG 0.65 w 304 386 m 304 389.866 300.866 393 297 393 c 293.134 393 290 389.866 290 386 c 290 382.134 293.134 379 297 379 c 300.866 379 304 382.134 304 386 c h B
+BT /F2 8 Tf 1 1 1 rg 1 0 0 1 294.33 383 Tm (X) Tj ET
+0.24 0.41 0.67 rg 0.16 0.32 0.56 RG 0.65 w 215 370 m 379 370 l 381.76 370 384 367.76 384 365 c 384 353 l 384 350.24 381.76 348 379 348 c 215 348 l 212.24 348 210 350.24 210 353 c 210 365 l 210 367.76 212.24 370 215 370 c h B
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 223.98 356 Tm (Ergebnis melden und abschließen) Tj ET
+0.24 0.41 0.67 rg 0.16 0.32 0.56 RG 0.65 w 169 359 m 169 365.075 141.02 370 106.5 370 c 71.98 370 44 365.075 44 359 c 44 352.925 71.98 348 106.5 348 c 141.02 348 169 352.925 169 359 c h B
+BT /F2 8 Tf 1 1 1 rg 1 0 0 1 60.92 356 Tm (Service Desk · 1st Level) Tj ET
+0.24 0.41 0.67 rg 421 348 130 22 re f
+BT /F2 8 Tf 1 1 1 rg 1 0 0 1 449.78 356 Tm (Lösung und Status) Tj ET
+0.24 0.41 0.67 rg 0.16 0.32 0.56 RG 0.65 w 219 339 m 375 339 l 384 328 l 375 317 l 219 317 l 210 328 l h B
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 248.98 325 Tm (Ticket ist geschlossen) Tj ET
+BT /F1 8.2 Tf 0.28 0.35 0.42 rg 1 0 0 1 44 307 Tm (P1 sofort an Fachteam und Serviceleitung melden. Bei 75 % der SLA-Frist warnt das System. Der Service Desk informiert Kund:innen.) Tj ET
+BT /F2 13 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 290 Tm (SLA-Vorschlag) Tj ET
+BT /F1 9.4 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 276 Tm (Gemessen ab Eingang in der Servicezeit Mo–Fr 08–17 Uhr, ausgenommen Feiertage.) Tj ET
+0.10 0.34 0.60 rg 44 249 507 19 re f
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 53 255 Tm (Priorität) Tj ET
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 258 255 Tm (Qualifizierte Erstreaktion) Tj ET
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 432 255 Tm (Lösung / Erfüllung) Tj ET
+0.94 0.96 0.98 rg 44 231 507 18 re f
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 53 236.5 Tm (P1 · Kritischer Ausfall) Tj ET
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 258 236.5 Tm (15 Min.) Tj ET
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 432 236.5 Tm (4 Std.) Tj ET
+0.98 0.99 1 rg 44 213 507 18 re f
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 53 218.5 Tm (P2 · Erhebliche Störung) Tj ET
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 258 218.5 Tm (1 Std.) Tj ET
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 432 218.5 Tm (9 Std.) Tj ET
+0.94 0.96 0.98 rg 44 195 507 18 re f
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 53 200.5 Tm (P3 · Normale Störung) Tj ET
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 258 200.5 Tm (4 Std.) Tj ET
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 432 200.5 Tm (27 Std.) Tj ET
+0.98 0.99 1 rg 44 177 507 18 re f
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 53 182.5 Tm (Standardanfrage) Tj ET
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 258 182.5 Tm (9 Std.) Tj ET
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 432 182.5 Tm (45 Std.) Tj ET
+BT /F1 9.3 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 162 Tm (Monatsziele: mind. 95 % je Frist und Priorität · mind. 65 % beim Erstkontakt gelöst \(FCR\)) Tj ET
+BT /F1 9.3 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 148 Tm (Mind. 85 % positive Bewertungen \(CSAT, 4 oder 5 von 5 Punkten\).) Tj ET
 BT /F2 13 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 123 Tm (Wirtschaftlichkeit) Tj ET
 BT /F1 9.4 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 105 Tm (Modell: 500 Tickets/Monat × 6 Min. weniger Bearbeitung durch Vorlagen und zentrale Erfassung) Tj ET
 BT /F1 9.4 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 91 Tm (= 50 Std. freie Kapazität × 50 €/Std. abzüglich 650 € laufender Kosten = 1.850 € Nettonutzen/Monat.) Tj ET
@@ -149,10 +180,10 @@ xref
 0000000304 00000 n 
 0000000404 00000 n 
 0000000509 00000 n 
-0000009220 00000 n 
-0000009386 00000 n 
+0000012116 00000 n 
+0000012282 00000 n 
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-9580
+12476
 %%EOF
