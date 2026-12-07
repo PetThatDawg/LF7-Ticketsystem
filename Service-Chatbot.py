@@ -96,33 +96,44 @@ def codex_pfad():
 
 
 def codex_thema(eingabe):
-    befehl = [
-        codex_pfad(), "exec", "--ephemeral", "--ignore-user-config",
-        "--skip-git-repo-check", "--sandbox", "read-only", "--disable", "shell_tool",
-        "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
-        "-c", 'model_reasoning_effort="low"', "--model", "gpt-6-luna",
-        "--color", "never", "-",
-    ]
     try:
         with tempfile.TemporaryDirectory(prefix="service-chatbot-") as ordner:
-            ergebnis = subprocess.run(
+            antwortdatei = Path(ordner) / "antwort.txt"
+            befehl = [
+                codex_pfad(), "exec", "--ephemeral", "--ignore-user-config",
+                "--skip-git-repo-check", "--sandbox", "read-only", "--disable", "shell_tool",
+                "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
+                "-c", 'model_reasoning_effort="low"', "--model", "gpt-6-luna",
+                "--color", "never", "--output-last-message", str(antwortdatei), "-",
+            ]
+            subprocess.run(
                 befehl,
                 input=CODEX_ANWEISUNG + json.dumps(eingabe, ensure_ascii=False),
-                capture_output=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.PIPE,
                 encoding="utf-8",
                 errors="replace",
                 cwd=ordner,
-                timeout=25,
+                timeout=45,
                 check=True,
             )
+            if not antwortdatei.is_file():
+                raise CodexFehler("Codex hat keine Antwortdatei erzeugt.")
+            thema = antwortdatei.read_text(encoding="utf-8").strip()
     except subprocess.TimeoutExpired as fehler:
-        raise CodexFehler("Codex hat innerhalb von 25 Sekunden nicht geantwortet.") from fehler
+        raise CodexFehler("Codex hat innerhalb von 45 Sekunden nicht geantwortet.") from fehler
     except subprocess.CalledProcessError as fehler:
-        raise CodexFehler(f"Codex-Aufruf fehlgeschlagen (Exitcode {fehler.returncode}).") from fehler
+        details = (fehler.stderr or "").casefold()
+        if "401 unauthorized" in details or "not logged in" in details:
+            meldung = "Die Codex-Anmeldung fehlt oder ist abgelaufen. Melden Sie sich mit „codex login“ an."
+        elif "os error 5" in details or "zugriff verweigert" in details:
+            meldung = "Codex konnte nicht auf seine lokalen Dateien zugreifen. Starten Sie die CMD im Windows-Explorer."
+        else:
+            meldung = f"Der Codex-Aufruf ist fehlgeschlagen (Exitcode {fehler.returncode})."
+        raise CodexFehler(meldung) from fehler
     except OSError as fehler:
-        raise CodexFehler(f"Codex konnte nicht ausgeführt werden ({fehler.strerror}).") from fehler
+        raise CodexFehler(f"Codex konnte nicht ausgeführt oder ausgelesen werden ({fehler.strerror}).") from fehler
 
-    thema = ergebnis.stdout.strip()
     if thema in ANTWORTEN or thema in ("mehrere", "unklar"):
         return thema
     raise CodexFehler("Codex hat kein gültiges Servicethema zurückgegeben.")
@@ -150,7 +161,7 @@ def main():
         "Bot: Guten Tag! Ich helfe Ihnen bei internen Serviceanfragen. "
         "Mit „bye“ beenden Sie die Unterhaltung."
     )
-    print("Bot: Zur Themenzuordnung wird Ihre Anfrage an Codex übermittelt.")
+    print("Bot: Wenn verfügbar, wird Ihre Anfrage zur Themenzuordnung an Codex übermittelt.")
 
     while True:
         try:
@@ -163,12 +174,19 @@ def main():
             print("Bot: Auf Wiedersehen!")
             break
 
+        if not anfrage:
+            print(f"Bot: {antwort_finden('unklar')}")
+            continue
+
+        print("Bot: Codex wird aufgerufen …", flush=True)
         try:
-            thema = codex_thema(eingabe) if anfrage else "unklar"
+            thema = codex_thema(eingabe)
+            quelle = "Codex"
         except CodexFehler as fehler:
-            print(f"Hinweis: {fehler} Verwende die Schlüsselwortsuche.", file=sys.stderr)
+            print(f"Hinweis: {fehler}", file=sys.stderr)
             thema = regel_thema(anfrage)
-        print(f"Bot: {antwort_finden(thema)}")
+            quelle = "Schlüsselwortsuche"
+        print(f"Bot ({quelle}): {antwort_finden(thema)}")
 
 
 if __name__ == "__main__":

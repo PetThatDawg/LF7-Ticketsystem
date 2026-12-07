@@ -8,4 +8,6 @@
 
 Unter Windows startet [Chatbot starten.cmd](Chatbot%20starten.cmd) die [Python-Version](Service-Chatbot.py). Die Demo nutzt die angemeldete Codex-CLI zur Themenzuordnung und gibt vorbereitete Antworten aus. Für die Demo bitte Beispieldaten verwenden.
 
+`Bot (Codex)` bestätigt eine erfolgreiche KI-Zuordnung. Bei `Bot (Schlüsselwortsuche)` nennt die Zeile darüber den Grund für den lokalen Ersatz. Fehlt die Anmeldung, melde dich in der Codex-Erweiterung für VS Code oder per `codex login` an.
+
 Die regelbasierte [PowerShell-Version](Service-Chatbot.ps1) lässt sich mit PowerShell 7 starten und verarbeitet die Demo-Anfragen lokal.
