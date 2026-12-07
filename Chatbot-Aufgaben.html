@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regelbasierter Chatbot – Aufgaben 1 und 2</title>
+<style>
+  @page { size: A4; margin: 16mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #16243a; background: #edf1f6; font: 16px/1.5 'Segoe UI', Arial, sans-serif; }
+  main { max-width: 860px; margin: 24px auto; }
+  section { background: #fff; padding: 36px 44px; margin-bottom: 20px; }
+  h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 14px; }
+  h2 { font-size: 1.15rem; margin: 20px 0 5px; }
+  p { margin: 0 0 12px; }
+  code { font: 0.92em Consolas, monospace; overflow-wrap: anywhere; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 0.94rem; }
+  th, td { text-align: left; vertical-align: top; border-bottom: 1px solid #cbd4e1; padding: 8px 10px; }
+  th { background: #edf2f9; }
+  td:first-child { width: 42%; }
+  .legende, .hinweis { font-size: .88rem; color: #374761; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { fill: #16243a; font-size: 15px; text-anchor: middle; }
+  svg .zweig { font-size: 14px; font-weight: 600; }
+  svg ellipse, svg polygon, svg rect { stroke: #22314e; stroke-width: 1.5; }
+  svg .oval ellipse { fill: #dce7f7; }
+  svg .io polygon { fill: #eaf3fa; }
+  svg .process rect { fill: #f4f6fa; }
+  svg .decision polygon { fill: #fff4d7; }
+  .fluss { stroke: #22314e; stroke-width: 1.6; fill: none; }
+  @media (max-width: 650px) { main { margin: 0; } section { padding: 20px 10px; } }
+  @media print {
+    body, section { background: #fff; }
+    main { margin: 0; }
+    section { padding: 0; margin: 0; break-after: page; }
+    section:last-child { break-after: auto; }
+    table { break-inside: avoid; }
+    svg { print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 Z" fill="#22314e"/>
+  </marker></defs>
+</svg>
+<main>
+<section>
+  <h1>Aufgabe 1 · Programmablaufplan</h1>
+  <p>Der Bot sucht anhand der eingegebenen Wörter nach einer Antwort. Bei einer unbekannten Eingabe wählt er zufällig eine Rückfrage aus, etwa „Können Sie mir mehr darüber erzählen?“</p>
+  <svg viewBox="0 0 760 697" role="img" aria-label="Programmablaufplan eines allgemeinen regelbasierten Chatbots" xmlns="http://www.w3.org/2000/svg">
+  <g class="oval"><ellipse cx="375" cy="26" rx="55" ry="19"/><text x="375" y="26" class=""><tspan x="375" dy="6">Start</tspan></text></g>
+  <g class="io"><polygon points="233,64 533,64 517,112 217,112"/><text x="375" y="88" class=""><tspan x="375" dy="6">Nutzer begrüßen und auf „bye“ hinweisen</tspan></text></g>
+  <g class="io"><polygon points="272,135 494,135 478,179 256,179"/><text x="375" y="157" class=""><tspan x="375" dy="6">Auf Eingabe warten und sie einlesen</tspan></text></g>
+  <g class="process"><rect x="256" y="197" width="238" height="42"/><text x="375" y="218" class=""><tspan x="375" dy="6">Eingabe in Wörter zerlegen</tspan></text></g>
+  <g class="process"><rect x="256" y="259" width="238" height="42"/><text x="375" y="280" class=""><tspan x="375" dy="6">Schreibweise vereinheitlichen</tspan></text></g>
+  <g class="decision"><polygon points="375,323 475,358 375,393 275,358"/><text x="375" y="358" class=""><tspan x="375" dy="6">Eingabe ist „bye“?</tspan></text></g>
+  <g class="io"><polygon points="555,336 719,336 703,380 539,380"/><text x="629" y="358" class=""><tspan x="629" dy="6">Verabschiedung ausgeben</tspan></text></g>
+  <g class="oval"><ellipse cx="629" cy="423" rx="54" ry="19"/><text x="629" y="423" class=""><tspan x="629" dy="6">Ende</tspan></text></g>
+  <path class="fluss" d="M375 45 V64" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M375 112 V135" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M375 179 V197" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M375 239 V259" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M375 301 V323" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M475 358 H547" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M629 380 V404" marker-end="url(#pfeil)"/>
+  <text x="509" y="344" class="zweig"><tspan x="509" dy="6">Ja</tspan></text>
+  <text x="401" y="414" class="zweig"><tspan x="401" dy="6">Nein</tspan></text>
+  <path class="fluss" d="M375 393 V430" marker-end="url(#pfeil)"/>
+  <g class="process"><rect x="256" y="430" width="238" height="44"/><text x="375" y="452" class=""><tspan x="375" dy="-3">Regeln nach passenden</tspan><tspan x="375" dy="18">Schlüsselwörtern durchsuchen</tspan></text></g>
+  <path class="fluss" d="M375 474 V493" marker-end="url(#pfeil)"/>
+  <g class="decision"><polygon points="375,493 475,534 375,575 275,534"/><text x="375" y="534" class=""><tspan x="375" dy="-3">Passende Antwort</tspan><tspan x="375" dy="18">gefunden?</tspan></text></g>
+  <path class="fluss" d="M275 534 H179 V603" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M475 534 H574 V603" marker-end="url(#pfeil)"/>
+  <text x="235" y="519" class="zweig"><tspan x="235" dy="6">Ja</tspan></text>
+  <text x="522" y="519" class="zweig"><tspan x="522" dy="6">Nein</tspan></text>
+  <g class="io"><polygon points="74,603 300,603 284,655 58,655"/><text x="179" y="629" class=""><tspan x="179" dy="-3">Hinterlegte Antwort</tspan><tspan x="179" dy="18">ausgeben</tspan></text></g>
+  <g class="io"><polygon points="462,603 702,603 686,655 446,655"/><text x="574" y="629" class=""><tspan x="574" dy="-3">Zufällige Antwort ausgeben,</tspan><tspan x="574" dy="18">die zum Weiterreden einlädt</tspan></text></g>
+  <path class="fluss" d="M574 655 V680 H27 V157 H264" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M179 655 V680"/>
+  <circle cx="179" cy="680" r="3" fill="#22314e"/>
+</svg>
+  <p class="legende">Oval = Start oder Ende · Rechteck = Aktion · Parallelogramm = Ein- oder Ausgabe · Raute = Entscheidung · Pfeile = Flussrichtung</p>
+</section>
+<section>
+  <h1>Aufgabe 2 · Chatbot für Serviceanfragen</h1>
+  <h2>Ziel und Einsatzbereich</h2>
+  <p>Der interne Service-Chatbot hilft Mitarbeitenden, häufig benötigte Informationen im Intranet und Serviceportal zu finden. Er gibt feste Auskünfte zu fünf Themen. Kontozugriffe, Genehmigungen, individuelle Ticketabfragen und komplexe Störungen gehören in die zuständigen Fachsysteme oder zum Service-Desk.</p>
+  <p class="hinweis">Die Öffnungszeiten und Portalpfade in dieser Übung sind Beispieldaten.</p>
+  <h2>Unterstützte Serviceanfragen</h2>
+  <table>
+    <thead><tr><th scope="col">Beispielfrage</th><th scope="col">Auskunft des Bots</th></tr></thead>
+    <tbody>
+      <tr><td>Wann sind die Öffnungszeiten?</td><td>Montag bis Freitag von 08:00 bis 16:00 Uhr.</td></tr>
+      <tr><td>Wie ist der Status meines Tickets?</td><td>Im Serviceportal unter „Meine Tickets“ das gewünschte Ticket auswählen.</td></tr>
+      <tr><td>Wo finde ich das Urlaubsantragsformular?</td><td>Im Intranet unter „Personal“ → „Formulare“ → „Urlaubsantrag“.</td></tr>
+      <tr><td>Wie kann ich mein Passwort zurücksetzen?</td><td>Auf der Anmeldeseite „Passwort vergessen“ auswählen und die Identitätsprüfung durchführen.</td></tr>
+      <tr><td>Wie erreiche ich den Service-Desk?</td><td>Im Intranet unter „Hilfe und Kontakt“.</td></tr>
+    </tbody>
+  </table>
+  <h2>Unklare oder komplexe Anfragen</h2>
+  <p>Codex ordnet jede Anfrage mit <code>gpt-6-luna</code> einem Thema zu. Der Bot gibt dazu eine hinterlegte Antwort aus. Bei unklaren Eingaben bittet er um eine genauere Formulierung, bei mehreren Themen um eine Frage pro Eingabe. In beiden Fällen nennt er den Service-Desk.</p>
+  <h2>Programm starten</h2>
+  <p>Öffnen Sie <code>Chatbot starten.cmd</code> per Doppelklick im Windows-Explorer. Für die Themenzuordnung wird die Anfrage über die angemeldete Codex-CLI an OpenAI gesendet. Unter Windows findet der Bot auch die mit der VS-Code-Erweiterung installierte Codex-CLI. Bei einem Verbindungsfehler zeigt der Bot den Grund an und nutzt die Schlüsselwortsuche. Mit <code>bye</code> beenden Sie das Gespräch.</p>
+</section>
+<section>
+  <h1>Aufgabe 2 · Programmablaufplan</h1>
+  <p>Der Bot lässt die Anfrage von Codex einordnen und wählt für ein erkanntes Thema die passende feste Antwort aus.</p>
+  <svg viewBox="0 0 760 712" role="img" aria-label="Programmablaufplan des internen Service-Chatbots" xmlns="http://www.w3.org/2000/svg">
+  <g class="oval"><ellipse cx="375" cy="26" rx="55" ry="19"/><text x="375" y="26" class=""><tspan x="375" dy="6">Start</tspan></text></g>
+  <g class="io"><polygon points="233,64 533,64 517,112 217,112"/><text x="375" y="88" class=""><tspan x="375" dy="6">Nutzer begrüßen und auf „bye“ hinweisen</tspan></text></g>
+  <g class="io"><polygon points="272,135 494,135 478,179 256,179"/><text x="375" y="157" class=""><tspan x="375" dy="6">Auf Eingabe warten und sie einlesen</tspan></text></g>
+  <g class="process"><rect x="256" y="197" width="238" height="42"/><text x="375" y="218" class=""><tspan x="375" dy="6">Eingabe in Wörter zerlegen</tspan></text></g>
+  <g class="process"><rect x="256" y="259" width="238" height="42"/><text x="375" y="280" class=""><tspan x="375" dy="6">Schreibweise vereinheitlichen</tspan></text></g>
+  <g class="decision"><polygon points="375,323 475,358 375,393 275,358"/><text x="375" y="358" class=""><tspan x="375" dy="6">Eingabe ist „bye“?</tspan></text></g>
+  <g class="io"><polygon points="555,336 719,336 703,380 539,380"/><text x="629" y="358" class=""><tspan x="629" dy="6">Verabschiedung ausgeben</tspan></text></g>
+  <g class="oval"><ellipse cx="629" cy="423" rx="54" ry="19"/><text x="629" y="423" class=""><tspan x="629" dy="6">Ende</tspan></text></g>
+  <path class="fluss" d="M375 45 V64" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M375 112 V135" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M375 179 V197" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M375 239 V259" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M375 301 V323" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M475 358 H547" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M629 380 V404" marker-end="url(#pfeil)"/>
+  <text x="509" y="344" class="zweig"><tspan x="509" dy="6">Ja</tspan></text>
+  <text x="401" y="414" class="zweig"><tspan x="401" dy="6">Nein</tspan></text>
+  <path class="fluss" d="M375 393 V430" marker-end="url(#pfeil)"/>
+  <g class="process"><rect x="247" y="430" width="256" height="44"/><text x="375" y="452" class=""><tspan x="375" dy="-3">Anliegen mit Codex einordnen</tspan><tspan x="375" dy="18">Bei Ausfall Schlüsselwörter prüfen</tspan></text></g>
+  <path class="fluss" d="M375 474 V493" marker-end="url(#pfeil)"/>
+  <g class="decision"><polygon points="375,493 475,534 375,575 275,534"/><text x="375" y="534" class=""><tspan x="375" dy="-3">Welches Ergebnis</tspan><tspan x="375" dy="18">liegt vor?</tspan></text></g>
+  <path class="fluss" d="M275 534 H150 V611" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M375 575 V611" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M475 534 H607 V611" marker-end="url(#pfeil)"/>
+  <text x="223" y="519" class="zweig"><tspan x="223" dy="6">Ein Thema</tspan></text>
+  <text x="430" y="593" class="zweig"><tspan x="430" dy="6">Mehrere</tspan></text>
+  <text x="530" y="519" class="zweig"><tspan x="530" dy="6">Unklar</tspan></text>
+  <g class="io"><polygon points="70,611 246,611 230,669 54,669"/><text x="150" y="640" class=""><tspan x="150" dy="-3">Hinterlegte Antwort</tspan><tspan x="150" dy="18">ausgeben</tspan></text></g>
+  <g class="io"><polygon points="283,611 483,611 467,669 267,669"/><text x="375" y="640" class=""><tspan x="375" dy="-3">Um eine Frage pro Eingabe</tspan><tspan x="375" dy="18">bitten und Support nennen</tspan></text></g>
+  <g class="io"><polygon points="514,611 716,611 700,669 498,669"/><text x="607" y="640" class=""><tspan x="607" dy="-3">Um eine genauere Frage</tspan><tspan x="607" dy="18">bitten und Support nennen</tspan></text></g>
+  <path class="fluss" d="M607 669 V696 H27 V157 H264" marker-end="url(#pfeil)"/>
+  <path class="fluss" d="M150 669 V696"/>
+  <path class="fluss" d="M375 669 V696"/>
+  <circle cx="150" cy="696" r="3" fill="#22314e"/><circle cx="375" cy="696" r="3" fill="#22314e"/>
+</svg>
+</section>
+</main>
+</body>
+</html>

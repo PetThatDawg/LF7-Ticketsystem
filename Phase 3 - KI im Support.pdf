@@ -1,0 +1,95 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Lang (de-DE) >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R 8 0 R 9 0 R] >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 5115 >>
+stream
+0.10 0.34 0.60 rg 0 835 595 7 re f
+BT /F2 9 Tf 0.10 0.34 0.60 rg 1 0 0 1 44 799 Tm (IT SOLUTIONS GMBH  /  PHASE 3  /  OPTION 1) Tj ET
+BT /F2 26 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 768 Tm (KI im IT-Support · Kurznotizen) Tj ET
+0.77 0.83 0.88 RG 0.75 w 44 755 m 551 755 l S
+BT /F2 13 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 732 Tm (Einsatz im 1st Level) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 714 Tm (Ein GPT-Modell über die OpenAI API schlägt Kategorien, Rückfragen und Antworten vor.) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 699 Tm (Der vorhandene Python-Bot dient als Demo: Er erkennt Themen und gibt feste Antworten aus.) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 684 Tm (Der 2nd Level übernimmt die Diagnose komplexer Fälle und pflegt die Wissensartikel.) Tj ET
+BT /F2 13 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 653 Tm (Anbindung an den Ablauf aus Phase 2) Tj ET
+0.91 0.95 0.99 rg 44 610 507 32 re f
+BT /F2 10.1 Tf 0.10 0.34 0.60 rg 1 0 0 1 54 622 Tm (Ticket erfasst  ›  Daten filtern  ›  KI-Entwurf  ›  Service Desk prüft  ›  Antwort) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 593 Tm (1. Ein Webhook startet den Backend-Dienst, sobald ein Ticket eingeht. Er liest Betreff und) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 58 579 Tm (Kurzbeschreibung über die Ticket-API, entfernt persönliche Daten und lässt Anhänge weg.) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 560 Tm (2. Der Dienst liefert dem Modell freigegebene Wissensartikel und fordert ein festes JSON-Format) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 58 546 Tm (mit Kategorie, Antwortentwurf, Artikel-IDs und Eskalationshinweis an \(Structured Outputs\).) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 527 Tm (3. Das Backend prüft Schema und Artikel-IDs und speichert je Ticketstand einen internen Entwurf.) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 58 513 Tm (Bei Fehlern oder fehlender Quelle bleibt der Fall beim Service Desk. Die SLA-Uhren laufen weiter.) Tj ET
+BT /F2 13 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 482 Tm (Drei Beispielprompts) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 464 Tm (Für alle Beispiele: Nur die mitgegebenen Wissensartikel verwenden. Fehlende Angaben erfragen.) Tj ET
+0.95 0.97 0.99 rg 44 421 507 31 re f
+BT /F2 9.5 Tf 0.10 0.34 0.60 rg 1 0 0 1 53 439 Tm (Passwort vergessen) Tj ET
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 167 439 Tm („Ich habe mein Passwort vergessen. Erkläre mir den offiziellen) Tj ET
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 167 427 Tm (Rücksetzweg. Frage weder Passwort noch Einmalcode ab.“) Tj ET
+0.95 0.97 0.99 rg 44 385 507 31 re f
+BT /F2 9.5 Tf 0.10 0.34 0.60 rg 1 0 0 1 53 403 Tm (Ticketstatus) Tj ET
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 167 403 Tm („Wie weit ist mein Ticket? Zeig mir, wo ich den Bearbeitungsstand) Tj ET
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 167 391 Tm (im Portal sehe. Gib keinen Status oder Termin vor.“) Tj ET
+0.95 0.97 0.99 rg 44 349 507 31 re f
+BT /F2 9.5 Tf 0.10 0.34 0.60 rg 1 0 0 1 53 367 Tm (Kritischer Ausfall) Tj ET
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 167 367 Tm („Das ERP ist standortweit ausgefallen. Fasse die Auswirkungen) Tj ET
+BT /F1 9.5 Tf 0.11 0.18 0.28 rg 1 0 0 1 167 355 Tm (zusammen und kennzeichne den Fall als möglichen P1.“) Tj ET
+BT /F2 13 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 316 Tm (Kontrolle und Grenzen) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 298 Tm (Der 1st Level prüft Quelle, Inhalt und Priorität, korrigiert den Entwurf und sendet die Antwort.) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 283 Tm (P1 und Sicherheitsvorfälle gehen direkt in den Eskalationsweg aus Phase 2. Kontenänderungen,) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 268 Tm (Freigaben und Ticketabschluss bleiben beim zuständigen Support.) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 247 Tm (Vor dem Pilot prüft der Betrieb Datenschutz, Auftragsverarbeitung und Speicherfristen. API-Schlüssel) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 232 Tm (bleiben im Backend. API-Daten werden standardmäßig nicht fürs Modelltraining genutzt. Für den) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 217 Tm (Pilot reichen gepflegte Wissensartikel und anonymisierte Testfälle. Der Service Desk wird eingewiesen.) Tj ET
+BT /F2 13 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 185 Tm (Qualität im Betrieb) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 167 Tm (Die Serviceleitung prüft wöchentlich 20 Entwürfe auf belegte Aussagen und richtige Eskalation.) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 152 Tm (Der 2nd Level korrigiert veraltete Artikel. Nach Änderungen an Modell, Prompt oder Artikeln laufen) Tj ET
+BT /F1 10 Tf 0.11 0.18 0.28 rg 1 0 0 1 44 137 Tm (die Testfälle erneut. Bei gravierenden Fehlern wird die KI-Funktion deaktiviert.) Tj ET
+0.77 0.83 0.88 RG 0.75 w 44 104 m 551 104 l S
+BT /F2 8.5 Tf 0.28 0.35 0.42 rg 1 0 0 1 44 83 Tm (Quellen) Tj ET
+BT /F1 8.5 Tf 0.10 0.34 0.60 rg 1 0 0 1 92 83 Tm (OpenAI · Structured Outputs) Tj ET
+BT /F1 8.5 Tf 0.10 0.34 0.60 rg 1 0 0 1 223 83 Tm (OpenAI · Data Controls) Tj ET
+BT /F1 8.5 Tf 0.10 0.34 0.60 rg 1 0 0 1 336 83 Tm (EUR-Lex · DSGVO) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [91 79 207 94] /Border [0 0 0] /A << /S /URI /URI (https://developers.openai.com/api/docs/guides/structured-outputs) >> >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [222 79 325 94] /Border [0 0 0] /A << /S /URI /URI (https://developers.openai.com/api/docs/guides/your-data) >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [335 79 420 94] /Border [0 0 0] /A << /S /URI /URI (https://eur-lex.europa.eu/eli/reg/2016/679) >> >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000017 00000 n 
+0000000083 00000 n 
+0000000143 00000 n 
+0000000310 00000 n 
+0000000410 00000 n 
+0000000515 00000 n 
+0000005688 00000 n 
+0000005866 00000 n 
+0000006036 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+6193
+%%EOF
