@@ -60,6 +60,6 @@
     "name": "Server und Infrastruktur",
     "standard_level": 3,
     "standard_prioritaet": "P2",
-    "schluesselwoerter": ["server", "outage", "segmentation", "database", "infrastructure", "virtual", "datenbank", "infrastruktur", "festplatte", "speicherplatz"]
+    "schluesselwoerter": ["server", "outage", "segmentation", "database", "infrastructure", "virtual", "datenbank", "infrastruktur", "festplatte", "speicherplatz", "mailserver", "srv", "ping"]
   }
 ]
