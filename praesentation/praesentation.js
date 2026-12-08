@@ -1,0 +1,263 @@
+// Präsentation LF6: Navigation, Skalierung, Notizen und Diagramme aus den Daten der Demo.
+// window.BERICHT kommt aus daten.js (erzeugt mit servicedesk.py → Menüpunkt 8).
+
+const KATEGORIE_NAMEN = {
+  konto: "Konto, Berechtigungen",
+  email: "E-Mail, Outlook",
+  drucker: "Drucker",
+  netzwerk: "Netzwerk, Fernzugriff",
+  software: "Software",
+  hardware: "Hardware",
+  datensicherung: "Datensicherung",
+  sicherheit: "IT-Sicherheit",
+  infrastruktur: "Server, Infrastruktur",
+};
+
+const folien = Array.from(document.querySelectorAll(".folie"));
+const buehne = document.getElementById("buehne");
+const notizen = document.getElementById("notizen");
+const zoom = document.getElementById("zoom");
+let aktuelleFolie = 0;
+
+// ---------- Navigation ----------
+
+function zeigeFolie(nummer) {
+  aktuelleFolie = Math.max(0, Math.min(folien.length - 1, nummer));
+  folien.forEach((folie, index) => folie.classList.toggle("aktiv", index === aktuelleFolie));
+  document.getElementById("fortschritt").style.width = `${((aktuelleFolie + 1) / folien.length) * 100}%`;
+  history.replaceState(null, "", `#${aktuelleFolie + 1}`);
+  zeigeNotizen();
+}
+
+function zeigeNotizen() {
+  const folie = folien[aktuelleFolie];
+  const text = folie.querySelector(".notizen")?.textContent ?? "";
+  notizen.innerHTML = "";
+  const sprecher = document.createElement("span");
+  sprecher.className = "sprecher";
+  sprecher.textContent = `Sprecher: ${folie.dataset.sprecher ?? "–"}`;
+  notizen.append(sprecher, document.createTextNode(text));
+}
+
+function skaliere() {
+  const faktor = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+  buehne.style.transform = `translate(-50%, -50%) scale(${faktor})`;
+}
+
+document.addEventListener("keydown", (ereignis) => {
+  if (zoom.classList.contains("offen")) {
+    if (ereignis.key === "Escape") zoom.classList.remove("offen");
+    return;
+  }
+  const taste = ereignis.key;
+  if (["ArrowRight", "PageDown", " "].includes(taste)) zeigeFolie(aktuelleFolie + 1);
+  else if (["ArrowLeft", "PageUp"].includes(taste)) zeigeFolie(aktuelleFolie - 1);
+  else if (taste === "Home") zeigeFolie(0);
+  else if (taste === "End") zeigeFolie(folien.length - 1);
+  else if (taste.toLowerCase() === "n") notizen.classList.toggle("offen");
+  else if (taste.toLowerCase() === "f") {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  }
+});
+
+document.querySelectorAll("img.epk").forEach((bild) => {
+  bild.addEventListener("click", () => {
+    zoom.querySelector("img").src = bild.src;
+    zoom.classList.add("offen");
+  });
+});
+zoom.addEventListener("click", () => zoom.classList.remove("offen"));
+
+// ---------- Diagramme ----------
+
+function prozent(wert) {
+  return wert === null || wert === undefined ? "–" : `${wert.toFixed(1).replace(".", ",")} %`;
+}
+
+function element(tag, klasse, text) {
+  const neu = document.createElement(tag);
+  if (klasse) neu.className = klasse;
+  if (text !== undefined) neu.textContent = text;
+  return neu;
+}
+
+// Waagerechte Balken. eintraege: [{name, wert, anzeige}]; optionen: {maximum, ziel}
+function balkenDiagramm(id, eintraege, optionen = {}) {
+  const ziel = document.getElementById(id);
+  if (!ziel) return;
+  const maximum = optionen.maximum ?? Math.max(...eintraege.map((eintrag) => eintrag.wert), 1);
+
+  for (const eintrag of eintraege) {
+    const zeile = element("div", "balken-zeile");
+    const spur = element("div", "balken-spur");
+    const balken = element("div", "balken");
+    balken.style.width = `${(eintrag.wert / maximum) * 100}%`;
+    if (optionen.ziel !== undefined) {
+      balken.classList.add(eintrag.wert >= optionen.ziel ? "ueber-ziel" : "unter-ziel");
+      const linie = element("div", "ziellinie");
+      linie.style.left = `${(optionen.ziel / maximum) * 100}%`;
+      linie.dataset.text = `Ziel ${optionen.ziel} %`;
+      spur.append(linie);
+    }
+    spur.prepend(balken);
+    zeile.append(element("span", "", eintrag.name), spur,
+                 element("span", "balken-wert", eintrag.anzeige ?? String(eintrag.wert)));
+    ziel.append(zeile);
+  }
+}
+
+function kachel(id, name, wert, ziel) {
+  const erreicht = wert !== null && wert >= ziel;
+  const box = element("div", `kachel ${erreicht ? "erreicht" : "verfehlt"}`);
+  box.append(
+    element("div", "name", name),
+    element("div", "wert", prozent(wert)),
+    element("div", `ziel status-${erreicht ? "erreicht" : "verfehlt"}`,
+            `Ziel mind. ${ziel} % · ${erreicht ? "erreicht" : "verfehlt"}`),
+  );
+  document.getElementById(id)?.append(box);
+  return erreicht;
+}
+
+function setzeText(id, text) {
+  const ziel = document.getElementById(id);
+  if (ziel) ziel.textContent = text;
+}
+
+function anzahlEintraege(objekt, namen = {}) {
+  return Object.entries(objekt).map(([schluessel, anzahl]) => ({
+    name: namen[schluessel] ?? schluessel,
+    wert: anzahl,
+  }));
+}
+
+function fuelleDiagramme(bericht) {
+  const ziele = bericht.ziele;
+  document.querySelectorAll(".ziel-sla").forEach((feld) => (feld.textContent = ziele.sla_einhaltung_prozent));
+  document.querySelectorAll(".ziel-fcr").forEach((feld) => (feld.textContent = ziele.fcr_prozent));
+  document.querySelectorAll(".ziel-csat").forEach((feld) => (feld.textContent = ziele.csat_prozent));
+
+  // Analyse der Tickets
+  const anzahl = bericht.anzahl_tickets;
+  const level = bericht.je_level;
+  balkenDiagramm("diagramm-level", anzahlEintraege(level, { 1: "1st Level", 2: "2nd Level", 3: "3rd Level" }));
+  balkenDiagramm("diagramm-typ", anzahlEintraege(bericht.je_typ));
+  balkenDiagramm("diagramm-quelle", anzahlEintraege(bericht.je_quelle));
+  balkenDiagramm("diagramm-kategorie", anzahlEintraege(bericht.je_kategorie, KATEGORIE_NAMEN)
+    .sort((a, b) => b.wert - a.wert));
+  setzeText("text-analyse",
+    `${anzahl} Tickets: ${level["1"] ?? 0} lassen sich im 1st Level lösen, ${level["2"] ?? 0} brauchen den ` +
+    `2nd Level und ${level["3"] ?? 0} den 3rd Level. ${bericht.changes} Tickets erfordern einen Change ` +
+    `mit Wirtschaftlichkeitsprüfung. Die Aufgabe enthält also bewusst viele komplexe Fälle.`);
+
+  // SLA-Ziele auf der SLA-Folie
+  const liste = document.getElementById("liste-ziele");
+  [["SLA-Einhaltung je Priorität", ziele.sla_einhaltung_prozent],
+   ["First Contact Resolution", ziele.fcr_prozent],
+   ["Kundenzufriedenheit (CSAT)", ziele.csat_prozent]].forEach(([name, wert]) => {
+    liste.append(element("li", "", `${name}: mind. ${wert} %`));
+  });
+
+  // KPI 1: SLA-Einhaltung
+  const sla = bericht.sla_einhaltung;
+  const slaErreicht = kachel("kachel-sla", "SLA-Einhaltung gesamt", sla.quote, ziele.sla_einhaltung_prozent);
+  balkenDiagramm("diagramm-sla", sla.je_prioritaet.map((zeile) => ({
+    name: `${zeile.prioritaet} ${zeile.name}`,
+    wert: zeile.quote ?? 0,
+    anzeige: `${zeile.eingehalten}/${zeile.anzahl}`,
+  })), { maximum: 100, ziel: ziele.sla_einhaltung_prozent });
+  // Prioritäten mit sehr wenigen Tickets (z. B. 2 × P1) sind wenig aussagekräftig.
+  const mitDaten = sla.je_prioritaet.filter((zeile) => zeile.anzahl > 0);
+  const aussagekraeftig = mitDaten.filter((zeile) => zeile.anzahl >= 5);
+  const schwaechste = [...(aussagekraeftig.length ? aussagekraeftig : mitDaten)]
+    .sort((a, b) => a.quote - b.quote)[0];
+  setzeText("text-sla", slaErreicht
+    ? `Ziel erreicht. Wir beobachten weiter die schwächste Priorität (${schwaechste.prioritaet}: ${prozent(schwaechste.quote)}).`
+    : `Ziel verfehlt. Am schwächsten ist ${schwaechste.prioritaet} (${schwaechste.name}) mit ` +
+      `${prozent(schwaechste.quote)} bei ${schwaechste.anzahl} Tickets. Maßnahmen: Warnung bei 75 % der Frist, Standardanfragen über ` +
+      `Self-Service und KI-Entwürfe schneller abarbeiten, Personaleinsatz prüfen.`);
+
+  // KPI 2: FCR
+  const fcr = bericht.fcr;
+  const fcrErreicht = kachel("kachel-fcr", "First Contact Resolution", fcr.quote, ziele.fcr_prozent);
+  const fcrErsterLevel = level["1"] ? Math.round((1000 * fcr.geloest) / level["1"]) / 10 : null;
+  balkenDiagramm("diagramm-fcr", [
+    { name: "Alle Tickets", wert: fcr.quote ?? 0, anzeige: prozent(fcr.quote) },
+    { name: "Nur 1st-Level-Tickets", wert: fcrErsterLevel ?? 0, anzeige: prozent(fcrErsterLevel) },
+  ], { maximum: 100, ziel: ziele.fcr_prozent });
+  setzeText("text-fcr", fcrErreicht
+    ? "Ziel erreicht. Wissensartikel weiter pflegen, damit es so bleibt."
+    : `Ziel verfehlt (${fcr.geloest} von ${fcr.anzahl} Tickets). Bei den 1st-Level-Tickets liegt die Quote ` +
+      `aber bei ${prozent(fcrErsterLevel)} – die Lücke kommt von den vielen komplexen Tickets. Maßnahmen: ` +
+      `mehr Wissensartikel, Schulung, KI-Entwürfe im 1st Level (PS2).`);
+
+  // KPI 3: CSAT
+  const csat = bericht.csat;
+  const csatErreicht = kachel("kachel-csat", "Kundenzufriedenheit", csat.quote, ziele.csat_prozent);
+  balkenDiagramm("diagramm-csat", [5, 4, 3, 2, 1].map((punkte) => ({
+    name: `${"★".repeat(punkte)}${"☆".repeat(5 - punkte)}`,
+    wert: csat.verteilung[punkte] ?? 0,
+  })));
+  const ruecklauf = Math.round((100 * csat.anzahl) / anzahl);
+  setzeText("text-csat", (csatErreicht
+    ? `Ziel erreicht (${csat.positiv} von ${csat.anzahl} Bewertungen positiv). `
+    : `Ziel verfehlt (${csat.positiv} von ${csat.anzahl} Bewertungen positiv). `) +
+    `Rücklaufquote: ${ruecklauf} %. Jede Bewertung mit 1–3 Sternen löst einen Rückruf aus; ` +
+    `Ursachen fließen in Schulung und Wissensartikel.`);
+
+  // Trefferquote der KI bzw. der Schlüsselwortsuche
+  const treffer = bericht.trefferquote;
+  balkenDiagramm("diagramm-treffer", treffer.flatMap((eintrag) => [
+    { name: `${eintrag.quelle}: Kategorie`, wert: eintrag.kategorie ?? 0, anzeige: prozent(eintrag.kategorie) },
+    { name: `${eintrag.quelle}: Level`, wert: eintrag.level ?? 0, anzeige: prozent(eintrag.level) },
+  ]), { maximum: 100 });
+  const mitCodex = treffer.some((eintrag) => eintrag.quelle === "Codex");
+  setzeText("text-treffer", mitCodex
+    ? "Codex und Schlüsselwortsuche im Vergleich – gemessen mit Menüpunkt 7 der Demo."
+    : "Bisher nur die Schlüsselwortsuche gemessen. Die Codex-Messung (Menüpunkt 7 mit „j“) ergänzt den Vergleich.");
+
+  // Ergebnisfolie
+  const kacheln = document.getElementById("kacheln-ergebnis");
+  const ergebnisse = [
+    ["SLA-Einhaltung", sla.quote, ziele.sla_einhaltung_prozent],
+    ["First Contact Resolution", fcr.quote, ziele.fcr_prozent],
+    ["Kundenzufriedenheit", csat.quote, ziele.csat_prozent],
+  ];
+  ergebnisse.forEach(([name, wert, zielwert], index) => {
+    const id = `ergebnis-${index}`;
+    kacheln.append(Object.assign(element("div"), { id }));
+    kachel(id, name, wert, zielwert);
+  });
+  const besteTreffer = Math.max(...treffer.map((eintrag) => eintrag.kategorie ?? 0), 0);
+  const trefferKachel = element("div", "kachel");
+  trefferKachel.append(element("div", "name", "Trefferquote Kategorie"),
+                       element("div", "wert", prozent(besteTreffer)),
+                       element("div", "ziel", `${anzahl} Tickets ausgewertet`));
+  kacheln.append(trefferKachel);
+
+  const verfehlt = ergebnisse.filter(([, wert, zielwert]) => wert === null || wert < zielwert).map(([name]) => name);
+  setzeText("text-naechste-schritte", verfehlt.length
+    ? `Verfehlt: ${verfehlt.join(", ")}. Hebel: KI-Entwürfe und Wissensartikel im 1st Level, Warnung bei ` +
+      `75 % der SLA-Frist, danach 4 Wochen Pilot und die KPIs erneut messen.`
+    : "Alle Ziele erreicht. Pilot im Echtbetrieb starten und die KPIs monatlich messen.");
+  setzeText("text-datenstand", `Simulierte Beispieldaten · Datenstand ${bericht.erstellt ?? "unbekannt"}`);
+}
+
+// ---------- Start ----------
+
+document.querySelectorAll(".seitenzahl").forEach((feld, index) => {
+  feld.textContent = `${index + 1} / ${folien.length}`;
+});
+
+if (window.BERICHT) {
+  fuelleDiagramme(window.BERICHT);
+} else {
+  document.querySelectorAll(".balken-diagramm").forEach((feld) => {
+    feld.textContent = "Keine Daten: servicedesk.py starten und Menüpunkt 8 ausführen.";
+  });
+}
+
+window.addEventListener("resize", skaliere);
+skaliere();
+zeigeFolie(Number.parseInt(location.hash.slice(1), 10) - 1 || 0);

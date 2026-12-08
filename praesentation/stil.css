@@ -1,0 +1,273 @@
+/* Präsentation LF6 · Folien im Format 16:9 (1280 × 720), per JavaScript auf das Fenster skaliert. */
+:root {
+  --navy: #1d2b4f;
+  --akzent: #0f7c80;
+  --akzent-hell: #e2f3f3;
+  --text: #1d2433;
+  --grau: #5b6475;
+  --linie: #d5dbe5;
+  --flaeche: #f4f6fa;
+  --gruen: #2e7d32;
+  --gruen-hell: #e5f4e6;
+  --rot: #c62828;
+  --rot-hell: #fbe9e9;
+  --gelb-hell: #fff6dc;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0f1729;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  color: var(--text);
+  overflow: hidden;
+}
+
+#buehne {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1280px;
+  height: 720px;
+  transform-origin: center center;
+}
+
+.folie {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  background: #ffffff;
+  padding: 34px 54px 44px;
+}
+
+.folie.aktiv { display: flex; }
+
+/* Kopf und Fuß jeder Folie */
+.kapitel {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--akzent);
+  margin-bottom: 4px;
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: 32px;
+  line-height: 1.15;
+  color: var(--navy);
+}
+
+h2 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
+h3 { margin: 0 0 6px; font-size: 16px; color: var(--navy); }
+p { margin: 0 0 10px; font-size: 18px; line-height: 1.45; }
+ul, ol { margin: 0 0 10px; padding-left: 22px; font-size: 18px; line-height: 1.45; }
+li { margin-bottom: 5px; }
+code, pre { font-family: Consolas, "SF Mono", Menlo, monospace; }
+strong { color: var(--navy); }
+
+.fuss {
+  position: absolute;
+  left: 54px;
+  right: 54px;
+  bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--grau);
+  border-top: 1px solid var(--linie);
+  padding-top: 7px;
+}
+
+.inhalt { flex: 1; min-height: 0; }
+
+/* Layout-Hilfen */
+.spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+.spalten-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+.spalten-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: start; }
+.breit-schmal { display: grid; grid-template-columns: 1.55fr 1fr; gap: 26px; align-items: start; }
+.breit-schmal > .epk-rahmen { align-self: stretch; }
+
+.karte {
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.karte p, .karte li { font-size: 16.5px; }
+.karte.akzent { background: var(--akzent-hell); border-color: #b6dfe0; }
+.karte.gut { background: var(--gruen-hell); border-color: #b9dfbb; }
+.karte.schlecht { background: var(--rot-hell); border-color: #efc4c4; }
+.karte.hinweis { background: var(--gelb-hell); border-color: #ecd9a0; }
+
+.klein { font-size: 13.5px; color: var(--grau); }
+.mitte { text-align: center; }
+
+/* Titelfolie */
+.titel {
+  background: linear-gradient(135deg, var(--navy) 0%, #23406e 60%, var(--akzent) 100%);
+  color: #ffffff;
+  justify-content: center;
+  padding: 70px 90px;
+}
+
+.titel h1 { color: #ffffff; font-size: 50px; margin-bottom: 14px; }
+.titel p { font-size: 21px; color: #dbe6f5; }
+.titel .kapitel { color: #9fe0e2; }
+.titel .fuss { color: #b8c7de; border-color: rgba(255, 255, 255, .25); }
+
+/* Tabellen */
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--linie); }
+th { background: var(--navy); color: #ffffff; font-weight: 600; }
+tr:nth-child(even) td { background: #f8f9fc; }
+td.ja { color: var(--gruen); font-weight: 700; }
+td.nein { color: var(--rot); font-weight: 700; }
+
+/* EPK-Bilder: Klick vergrößert */
+.epk {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0 auto;
+  cursor: zoom-in;
+  border: 1px solid var(--linie);
+  border-radius: 6px;
+}
+
+.epk-rahmen { height: 100%; display: flex; align-items: flex-start; justify-content: center; min-height: 0; }
+
+#zoom {
+  position: fixed;
+  inset: 0;
+  display: none;
+  background: rgba(10, 16, 30, .92);
+  overflow: auto;
+  z-index: 10;
+  cursor: zoom-out;
+  padding: 30px;
+}
+
+#zoom.offen { display: block; }
+#zoom img { display: block; margin: 0 auto; background: #ffffff; max-width: none; width: min(1400px, 96vw); }
+
+/* Legende der EPK-Symbole */
+.legende { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; align-items: center; }
+.symbol { display: inline-block; width: 26px; height: 15px; vertical-align: middle; margin-right: 6px; border: 1.5px solid; }
+.symbol.ereignis { background: #f6cfe2; border-color: #a3336b; clip-path: polygon(15% 0, 85% 0, 100% 50%, 85% 100%, 15% 100%, 0 50%); }
+.symbol.funktion { background: #cdeccd; border-color: #2e7d32; border-radius: 4px; }
+.symbol.org { background: #fff1a8; border-color: #a07c00; border-radius: 50%; }
+.symbol.info { background: #d8e7fb; border-color: #2f6db5; }
+.symbol.konnektor { width: 16px; height: 16px; border-radius: 50%; background: #fff; border-color: #333; }
+
+/* Kennzahl-Kacheln und Diagramme */
+.kachel {
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+}
+
+.kachel .wert { font-size: 40px; font-weight: 700; line-height: 1.1; color: var(--navy); }
+.kachel .name { font-size: 14px; color: var(--grau); text-transform: uppercase; letter-spacing: .05em; }
+.kachel .ziel { font-size: 14px; margin-top: 4px; }
+.kachel.erreicht { background: var(--gruen-hell); border-color: #b9dfbb; }
+.kachel.verfehlt { background: var(--rot-hell); border-color: #efc4c4; }
+.status-erreicht { color: var(--gruen); font-weight: 700; }
+.status-verfehlt { color: var(--rot); font-weight: 700; }
+
+.balken-diagramm { display: flex; flex-direction: column; gap: 9px; }
+.balken-zeile { display: grid; grid-template-columns: 170px 1fr 70px; align-items: center; gap: 10px; font-size: 14px; }
+.balken-spur { position: relative; height: 22px; background: #e9edf4; border-radius: 4px; }
+.balken { height: 100%; border-radius: 4px; background: var(--akzent); }
+.balken.unter-ziel { background: var(--rot); }
+.balken.ueber-ziel { background: var(--gruen); }
+.ziellinie { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--navy); }
+.balken-zeile:not(:first-child) .ziellinie::after { content: none; }
+.ziellinie::after {
+  content: attr(data-text);
+  position: absolute;
+  top: -16px;
+  left: 4px;
+  font-size: 11px;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.balken-wert { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* Ablauf mit Pfeilen (Vorgehen, Architektur) */
+.ablauf { display: flex; align-items: stretch; gap: 0; }
+.ablauf .schritt {
+  flex: 1;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 10px;
+  padding: 12px 12px;
+  font-size: 14.5px;
+}
+.ablauf .schritt strong { display: block; font-size: 15.5px; margin-bottom: 4px; }
+.ablauf .pfeil { align-self: center; padding: 0 6px; font-size: 22px; color: var(--akzent); }
+.ablauf .schritt.ki { background: var(--akzent-hell); border-color: #b6dfe0; }
+.ablauf .schritt.mensch { background: var(--gelb-hell); border-color: #ecd9a0; }
+
+/* Code und JSON */
+pre {
+  margin: 0;
+  background: #172033;
+  color: #e3e9f4;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+/* Glossar */
+.glossar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; }
+.glossar div { font-size: 14px; line-height: 1.38; border-bottom: 1px solid var(--linie); padding: 5px 0; }
+.glossar b { color: var(--navy); }
+
+/* Sprechernotizen (Taste N) */
+#notizen {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 34vh;
+  overflow: auto;
+  display: none;
+  background: #fffbe8;
+  border-top: 3px solid #e0b100;
+  padding: 12px 22px;
+  font-size: 16px;
+  line-height: 1.45;
+  z-index: 5;
+}
+#notizen.offen { display: block; }
+#notizen .sprecher { font-weight: 700; color: var(--akzent); margin-right: 8px; }
+.notizen { display: none; }
+
+#fortschritt { position: fixed; left: 0; top: 0; height: 4px; background: var(--akzent); z-index: 6; transition: width .2s; }
+
+#hilfe {
+  position: fixed;
+  right: 12px;
+  top: 8px;
+  font-size: 12px;
+  color: #8f9bb3;
+  z-index: 4;
+}
+
+/* Druck: jede Folie auf eine eigene Seite (Abgabe als PDF) */
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html, body { overflow: visible; background: #fff; height: auto; }
+  #buehne { position: static; transform: none !important; width: auto; height: auto; }
+  .folie { display: flex !important; position: relative; width: 1280px; height: 720px; break-after: page; }
+  #notizen, #fortschritt, #hilfe, #zoom { display: none !important; }
+}
