@@ -7,7 +7,7 @@ SLA mit drei KPIs (Pflichtschwerpunkt 1) und ein Ticketsystem mit KI im 1st Leve
 - **Präsentation:** [`praesentation/index.html`](praesentation/index.html) im Browser öffnen
   (← → blättern, `N` Sprechernotizen, `F` Vollbild, Klick auf eine EPK vergrößert sie).
   Als PDF: im Browser drucken, „Als PDF speichern“, Hintergrundgrafiken an.
-- **EPKs:** [`praesentation/epk/`](praesentation/epk/) – erzeugt mit `python praesentation/erzeuge_epk.py`
+- **EPKs:** [`praesentation/generiert/epk/`](praesentation/generiert/epk/) – erzeugt mit `python werkzeuge/erzeuge_epk.py`
 - **Demo:** `servicedesk.py` (unter Windows: Doppelklick auf `Demo starten.cmd`)
 
 ## Aufbau
@@ -20,8 +20,14 @@ SLA mit drei KPIs (Pflichtschwerpunkt 1) und ein Ticketsystem mit KI im 1st Leve
 | `kennzahlen.py` | KPIs: SLA-Einhaltungsquote, First Contact Resolution, Kundenzufriedenheit; Trefferquote |
 | `simulation.py` | Reproduzierbare Bearbeitungszeiten und Bewertungen für die Beispieltickets |
 | `daten/` | Tickets aus der Aufgabe (englisch) mit Soll-Zuordnung, SLA, Kategorien, Wissensartikel |
+| `praesentation/` | Folien: `index.html`, `css/`, `js/` (von Hand gepflegt) |
+| `praesentation/generiert/` | `daten.js` und `epk/*.svg` – erzeugt, **nie von Hand ändern** |
+| `werkzeuge/` | `erzeuge_epk.py`: zeichnet die EPKs |
 | `tests/` | Tests mit pytest |
 | `archiv/` | Erster Stand: regelbasierter Chatbot und Kurznotizen |
+
+Die erzeugten Dateien sind bewusst im Git: `daten.js` mit der Codex-Auswertung entsteht nur auf dem
+Rechner mit Codex-Zugang, und die Präsentation soll ohne Python direkt im Browser laufen.
 
 ## Voraussetzungen
 
@@ -38,7 +44,7 @@ python servicedesk.py
 
 Beim ersten Start legt das Programm `ticketsystem.db` mit den 53 Beispieltickets an.
 Menüpunkt 9 setzt die Datenbank zurück, Menüpunkt 8 schreibt die Daten für die Präsentation
-(`praesentation/daten.js`).
+(`praesentation/generiert/daten.js`).
 
 ## Testen
 
@@ -58,7 +64,7 @@ python -m pytest
    Steht dort `Schlüsselwortsuche`, nennt die Zeile `Hinweis:` darüber den Grund.
 5. Menüpunkt **5**, dann `f` → Status `beantwortet`.
 6. Menüpunkt **3**, dann **4** mit `N-002` → Priorität P1, Eskalation „ja“.
-7. Menüpunkt **7** mit `j` (dauert einige Minuten), danach **8** → `praesentation/daten.js`
+7. Menüpunkt **7** mit `j` (dauert einige Minuten), danach **8** → `praesentation/generiert/daten.js`
    enthält jetzt auch die Trefferquote von Codex. Diese Datei committen.
 8. `praesentation/index.html` öffnen und bis zur Folie „Qualitätssicherung“ blättern.
 9. Vor der Präsentation: Menüpunkt **9**, damit die Ticketnummern wieder bei `N-001` beginnen.

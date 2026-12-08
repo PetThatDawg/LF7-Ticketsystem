@@ -18,7 +18,7 @@ from simulation import simuliere_bearbeitung
 ORDNER = Path(__file__).parent
 DATENBANK_DATEI = ORDNER / "ticketsystem.db"
 DATEN_ORDNER = ORDNER / "daten"
-PRAESENTATIONSDATEN_DATEI = ORDNER / "praesentation" / "daten.js"
+PRAESENTATIONSDATEN_DATEI = ORDNER / "praesentation" / "generiert" / "daten.js"
 SIMULATIONS_SEED = 2026
 LINIE = "-" * 72
 
@@ -206,7 +206,7 @@ def exportiere_praesentationsdaten(verbindung, sla: dict) -> None:
     )
     bericht["erstellt"] = jetzt()
     inhalt = json.dumps(bericht, ensure_ascii=False, indent=2)
-    PRAESENTATIONSDATEN_DATEI.parent.mkdir(exist_ok=True)
+    PRAESENTATIONSDATEN_DATEI.parent.mkdir(parents=True, exist_ok=True)
     PRAESENTATIONSDATEN_DATEI.write_text(f"window.BERICHT = {inhalt};\n", encoding="utf-8")
     print(f"Gespeichert: {PRAESENTATIONSDATEN_DATEI}")
 

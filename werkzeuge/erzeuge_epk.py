@@ -1,6 +1,6 @@
-"""Zeichnet die drei EPKs als SVG-Dateien in praesentation/epk/.
+"""Zeichnet die drei EPKs als SVG-Dateien in praesentation/generiert/epk/.
 
-Start: python praesentation/erzeuge_epk.py
+Start: python werkzeuge/erzeuge_epk.py
 
 Jede EPK ist eine Liste von Elementen (Typ, Position, Text) und Kanten (von, nach, Knickpunkte).
 Die Kanten verlaufen nur waagerecht und senkrecht, so kreuzen sich keine Pfeile. Lange EPKs
@@ -9,7 +9,7 @@ werden zusätzlich in Ausschnitte geteilt, damit sie auf eine Folie passen.
 from html import escape
 from pathlib import Path
 
-AUSGABE_ORDNER = Path(__file__).parent / "epk"
+AUSGABE_ORDNER = Path(__file__).parent.parent / "praesentation" / "generiert" / "epk"
 
 # Größen und Farben angelehnt an die ARIS-Notation.
 BREITE, HOEHE = 184, 52
@@ -291,7 +291,7 @@ def epk_ki() -> tuple[dict, list[tuple], int, int]:
 
 
 def main() -> None:
-    AUSGABE_ORDNER.mkdir(exist_ok=True)
+    AUSGABE_ORDNER.mkdir(parents=True, exist_ok=True)
 
     elemente, kanten, breite, hoehe = epk_serviceanfrage()
     ausschnitte = {

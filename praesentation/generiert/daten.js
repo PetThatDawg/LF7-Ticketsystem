@@ -90,5 +90,5 @@ window.BERICHT = {
       "prioritaet": 56.6
     }
   ],
-  "erstellt": "08.12. 10:41"
+  "erstellt": "08.12. 11:03"
 };

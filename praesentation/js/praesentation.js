@@ -1,5 +1,5 @@
 // Präsentation LF6: Navigation, Skalierung, Notizen und Diagramme aus den Daten der Demo.
-// window.BERICHT kommt aus daten.js (erzeugt mit servicedesk.py → Menüpunkt 8).
+// window.BERICHT kommt aus generiert/daten.js (erzeugt mit servicedesk.py → Menüpunkt 8).
 
 const KATEGORIE_NAMEN = {
   konto: "Konto, Berechtigungen",
