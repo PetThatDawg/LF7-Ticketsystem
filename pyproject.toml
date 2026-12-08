@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+# Die Module liegen im Projektordner, die Tests in tests/.
+pythonpath = ["."]
+testpaths = ["tests"]
