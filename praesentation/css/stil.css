@@ -236,6 +236,30 @@ strong { color: var(--navy); }
   color: var(--navy);
 }
 
+/* ---------- Inhaltsverzeichnis ---------- */
+
+.agenda { display: flex; flex-direction: column; gap: 12px; }
+.agenda-eintrag {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  background: #ffffff;
+  border: 1px solid var(--linie);
+  box-shadow: var(--schatten);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .2s var(--kurve), border-color .2s ease;
+}
+.agenda-eintrag:hover { transform: translateX(6px); border-color: var(--akzent-mittel); }
+.agenda-nummer { font-size: 38px; font-weight: 800; line-height: 1; color: var(--akzent-hell); -webkit-text-stroke: 1.5px var(--akzent); }
+.agenda-text strong { display: block; font-size: 20px; }
+.agenda-text span { font-size: 14.5px; color: var(--grau); }
+.agenda-seite { font-size: 13px; color: var(--grau); white-space: nowrap; }
+
 /* ---------- Tabellen ---------- */
 
 table {

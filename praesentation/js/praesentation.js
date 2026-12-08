@@ -130,6 +130,14 @@ document.addEventListener("keydown", (ereignis) => {
   }
 });
 
+// Inhaltsverzeichnis: Klick springt zum Kapitel, die Foliennummer wird automatisch eingetragen.
+document.querySelectorAll("[data-sprung]").forEach((eintrag) => {
+  const ziel = folien.indexOf(document.getElementById(eintrag.dataset.sprung));
+  if (ziel < 0) return;
+  eintrag.querySelector(".agenda-seite").textContent = `ab Folie ${ziel + 1}`;
+  eintrag.addEventListener("click", () => zeigeFolie(ziel));
+});
+
 document.querySelectorAll("img.epk").forEach((bild) => {
   bild.addEventListener("click", () => {
     zoom.querySelector("img").src = bild.src;
