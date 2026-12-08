@@ -1,0 +1,65 @@
+[
+  {
+    "id": "konto",
+    "name": "Konto und Berechtigungen",
+    "standard_level": 1,
+    "standard_prioritaet": "P3",
+    "schluesselwoerter": ["password", "passwort", "kennwort", "login", "log", "locked", "gesperrt", "permissions", "permission", "berechtigung", "berechtigungen", "profile", "profil"]
+  },
+  {
+    "id": "email",
+    "name": "E-Mail und Outlook",
+    "standard_level": 1,
+    "standard_prioritaet": "P4",
+    "schluesselwoerter": ["email", "emails", "mail", "outlook", "signature", "signatur", "filters", "filter", "archiving", "archivieren", "synchronizing", "postfach"]
+  },
+  {
+    "id": "drucker",
+    "name": "Drucker",
+    "standard_level": 1,
+    "standard_prioritaet": "P3",
+    "schluesselwoerter": ["printer", "print", "drucker", "drucken", "druckauftrag", "warteschlange"]
+  },
+  {
+    "id": "netzwerk",
+    "name": "Netzwerk und Fernzugriff",
+    "standard_level": 1,
+    "standard_prioritaet": "P3",
+    "schluesselwoerter": ["network", "internet", "vpn", "connection", "remote", "drive", "wlan", "wifi", "netzwerk", "verbindung", "netzlaufwerk"]
+  },
+  {
+    "id": "software",
+    "name": "Software",
+    "standard_level": 1,
+    "standard_prioritaet": "P4",
+    "schluesselwoerter": ["software", "installing", "install", "uninstalling", "updating", "license", "browser", "programs", "conflicts", "compatibility", "application", "programm", "installieren", "lizenz"]
+  },
+  {
+    "id": "hardware",
+    "name": "Hardware und Peripherie",
+    "standard_level": 1,
+    "standard_prioritaet": "P3",
+    "schluesselwoerter": ["screen", "monitor", "resolution", "flickering", "mouse", "keyboard", "speakers", "bildschirm", "maus", "tastatur", "lautsprecher"]
+  },
+  {
+    "id": "datensicherung",
+    "name": "Datensicherung und Wiederherstellung",
+    "standard_level": 2,
+    "standard_prioritaet": "P3",
+    "schluesselwoerter": ["backup", "backing", "recovery", "recovering", "restore", "deleted", "migrating", "migration", "datensicherung", "wiederherstellen", "gelöscht"]
+  },
+  {
+    "id": "sicherheit",
+    "name": "IT-Sicherheit",
+    "standard_level": 2,
+    "standard_prioritaet": "P4",
+    "schluesselwoerter": ["antivirus", "virus", "security", "firewall", "compliance", "malware", "phishing", "sicherheit"]
+  },
+  {
+    "id": "infrastruktur",
+    "name": "Server und Infrastruktur",
+    "standard_level": 3,
+    "standard_prioritaet": "P2",
+    "schluesselwoerter": ["server", "outage", "segmentation", "database", "infrastructure", "virtual", "datenbank", "infrastruktur", "festplatte", "speicherplatz"]
+  }
+]

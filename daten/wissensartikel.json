@@ -1,0 +1,74 @@
+[
+  {
+    "id": "KB-001",
+    "kategorie": "konto",
+    "titel": "Passwort zurücksetzen",
+    "antwortvorlage": "Bitte öffnen Sie die Anmeldeseite und wählen Sie „Passwort vergessen“. Nach der Identitätsprüfung legen Sie ein neues Passwort fest. Wir fragen Sie niemals nach Ihrem Passwort oder einem Einmalcode."
+  },
+  {
+    "id": "KB-002",
+    "kategorie": "konto",
+    "titel": "Zusätzliche Berechtigungen beantragen",
+    "antwortvorlage": "Zusätzliche Berechtigungen brauchen die Freigabe Ihrer Führungskraft. Bitte nennen Sie die Anwendung und die benötigte Rolle. Nach der Freigabe richtet der 2nd Level die Berechtigung ein."
+  },
+  {
+    "id": "KB-003",
+    "kategorie": "email",
+    "titel": "E-Mail-Konto, Signatur und Filter einrichten",
+    "antwortvorlage": "Die Einrichtung von Postfach, Signatur und Filtern erklärt die Anleitung im Intranet unter „Hilfe“ → „E-Mail“. Wenn Sie neu im Unternehmen sind, wird Ihr Postfach automatisch angelegt; Sie melden sich mit Ihrem Firmenkonto an."
+  },
+  {
+    "id": "KB-004",
+    "kategorie": "email",
+    "titel": "Outlook-Profil und Synchronisation reparieren",
+    "antwortvorlage": "Bitte schließen Sie Outlook und starten Sie es neu. Bleibt das Problem, legen wir gemeinsam ein neues Outlook-Profil an. Dafür meldet sich der 2nd Level per Fernwartung bei Ihnen."
+  },
+  {
+    "id": "KB-005",
+    "kategorie": "drucker",
+    "titel": "Netzwerkdrucker verbinden und Druckwarteschlange leeren",
+    "antwortvorlage": "Bitte prüfen Sie, ob der Drucker eingeschaltet und online ist. Löschen Sie hängende Aufträge unter „Einstellungen“ → „Drucker“ → „Warteschlange öffnen“. Den Drucker fügen Sie über das Softwarecenter hinzu; der Treiber wird automatisch installiert."
+  },
+  {
+    "id": "KB-006",
+    "kategorie": "netzwerk",
+    "titel": "Netzwerkverbindung prüfen",
+    "antwortvorlage": "Bitte prüfen Sie Kabel bzw. WLAN und starten Sie den Rechner neu. Funktioniert die Verbindung danach nicht, nennen Sie uns bitte Ihren Standort und seit wann der Fehler auftritt."
+  },
+  {
+    "id": "KB-007",
+    "kategorie": "netzwerk",
+    "titel": "VPN, Remotedesktop und Netzlaufwerke",
+    "antwortvorlage": "Den VPN-Client und die Anleitung für Remotedesktop finden Sie im Softwarecenter. Netzlaufwerke werden nach der Anmeldung automatisch verbunden. Fehlt ein Laufwerk, prüft der 2nd Level Ihre Berechtigungen."
+  },
+  {
+    "id": "KB-008",
+    "kategorie": "software",
+    "titel": "Software installieren, aktualisieren oder entfernen",
+    "antwortvorlage": "Freigegebene Software installieren, aktualisieren und entfernen Sie selbst über das Softwarecenter. Lizenzen werden dabei automatisch aktiviert. Fehlt ein Programm im Softwarecenter, stellen Sie bitte einen Antrag mit Begründung."
+  },
+  {
+    "id": "KB-009",
+    "kategorie": "hardware",
+    "titel": "Bildschirm, Maus, Tastatur und Lautsprecher",
+    "antwortvorlage": "Bitte prüfen Sie die Kabelverbindungen und starten Sie den Rechner neu. Die Bildschirmauflösung stellen Sie unter „Einstellungen“ → „Anzeige“ auf den empfohlenen Wert. Ist ein Gerät defekt, tauscht der 2nd Level es aus."
+  },
+  {
+    "id": "KB-010",
+    "kategorie": "datensicherung",
+    "titel": "Daten sichern und wiederherstellen",
+    "antwortvorlage": "Ihre Daten auf dem Netzlaufwerk werden täglich gesichert. Gelöschte Dateien können Sie oft selbst über „Vorgängerversionen“ wiederherstellen. Andernfalls nennen Sie uns bitte Pfad, Dateiname und ungefähres Löschdatum."
+  },
+  {
+    "id": "KB-011",
+    "kategorie": "sicherheit",
+    "titel": "Virenscan und Sicherheitsupdates",
+    "antwortvorlage": "Virenscans und Sicherheitsupdates laufen automatisch. Einen zusätzlichen Scan starten Sie unter „Windows-Sicherheit“ → „Viren- und Bedrohungsschutz“. Bei einem Verdacht auf einen Angriff melden Sie sich bitte sofort telefonisch."
+  },
+  {
+    "id": "KB-012",
+    "kategorie": "infrastruktur",
+    "titel": "Störung an Server oder Infrastruktur",
+    "antwortvorlage": "Vielen Dank für Ihre Meldung. Das Fachteam ist informiert und arbeitet an der Störung. Wir melden uns mit einem Zwischenstand."
+  }
+]

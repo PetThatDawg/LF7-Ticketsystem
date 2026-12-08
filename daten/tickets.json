@@ -1,0 +1,797 @@
+[
+  {
+    "id": "T-001",
+    "quelle": "E-Mail",
+    "eingang": "04.06. 09:15",
+    "absender": "Jens Müller",
+    "betreff": "Help resetting my password",
+    "text": "Hi IT Team,\nI forgot my password and can no longer log in to my user account. Could you please help me reset my password?\nThank you in advance.\nBest regards,\nJens Müller",
+    "soll": {
+      "kategorie": "konto",
+      "level": 1,
+      "prioritaet": "P3",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-002",
+    "quelle": "E-Mail",
+    "eingang": "04.06. 10:30",
+    "absender": "Anna Schmidt",
+    "betreff": "Assistance setting up my email account",
+    "text": "Dear IT Department,\nI am new to the company and need help setting up my email account. Could you please help me with this?\nThank you.\nKind regards,\nAnna Schmidt",
+    "soll": {
+      "kategorie": "email",
+      "level": 1,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-003",
+    "quelle": "E-Mail",
+    "eingang": "04.06. 11:45",
+    "absender": "Markus Weber",
+    "betreff": "Issues accessing the network printer",
+    "text": "Dear IT Team,\nI am having trouble accessing the network printer. Could you please help me resolve this issue?\nThank you.\nSincerely,\nMarkus Weber",
+    "soll": {
+      "kategorie": "drucker",
+      "level": 1,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-004",
+    "quelle": "E-Mail",
+    "eingang": "04.06. 13:00",
+    "absender": "Laura Fischer",
+    "betreff": "Assistance installing software",
+    "text": "Hi everyone,\nI need help installing standard software on my computer. Could you please help me with this?\nThank you.\nBest regards,\nLaura Fischer",
+    "soll": {
+      "kategorie": "software",
+      "level": 1,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-005",
+    "quelle": "E-Mail",
+    "eingang": "04.06. 14:15",
+    "absender": "Thomas Becker",
+    "betreff": "Internet connection issues",
+    "text": "Hi IT Team,\nI am having issues with my internet connection. Could you please help me fix the problem?\nThank you. Best regards,\nThomas Becker",
+    "soll": {
+      "kategorie": "netzwerk",
+      "level": 1,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-006",
+    "quelle": "E-Mail",
+    "eingang": "04.06. 15:30",
+    "absender": "Julia Schneider",
+    "betreff": "Assistance setting up a VPN connection",
+    "text": "Hi IT Support,\nI need help setting up a VPN connection so I can work from home. Could you please help me with this?\nThank you.\nKind regards,\nJulia Schneider",
+    "soll": {
+      "kategorie": "netzwerk",
+      "level": 2,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-007",
+    "quelle": "E-Mail",
+    "eingang": "04.06. 16:45",
+    "absender": "Michael Wagner",
+    "betreff": "Screen resolution issues",
+    "text": "Dear IT Team,\nI am having issues with my monitor's screen resolution. Could you please help me set the right resolution?\nThank you.\nBest regards,\nMichael Wagner",
+    "soll": {
+      "kategorie": "hardware",
+      "level": 1,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-008",
+    "quelle": "E-Mail",
+    "eingang": "05.06. 09:00",
+    "absender": "Sarah Meyer",
+    "betreff": "Email synchronization issues",
+    "text": "Hi IT Department,\nI am having trouble synchronizing my emails across different devices. Could you please help me with this?\nThank you.\nBest regards,\nSarah Meyer",
+    "soll": {
+      "kategorie": "email",
+      "level": 2,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-009",
+    "quelle": "E-Mail",
+    "eingang": "05.06. 10:15",
+    "absender": "Peter Schulz",
+    "betreff": "Assistance backing up data",
+    "text": "Hi IT Team,\nI need help backing up my data. Could you please help me with this?\nThank you.\nBest regards,\nPeter Schulz",
+    "soll": {
+      "kategorie": "datensicherung",
+      "level": 1,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-010",
+    "quelle": "E-Mail",
+    "eingang": "05.06. 11:30",
+    "absender": "Maria Hoffmann",
+    "betreff": "Assistance updating software",
+    "text": "Dear IT Department,\nI need help updating software on my computer. Could you please help me with this?\nThank you.\nKind regards,\nMaria Hoffmann",
+    "soll": {
+      "kategorie": "software",
+      "level": 1,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-011",
+    "quelle": "E-Mail",
+    "eingang": "05.06. 12:45",
+    "absender": "Andreas Schäfer",
+    "betreff": "Print queue issues",
+    "text": "Dear IT Team,\nA print job is stuck in the queue and I cannot print. Could you please help me resolve this issue?\nThank you.\nBest regards,\nAndreas Schäfer",
+    "soll": {
+      "kategorie": "drucker",
+      "level": 1,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-012",
+    "quelle": "E-Mail",
+    "eingang": "05.06. 14:00",
+    "absender": "Lisa Bauer",
+    "betreff": "Mouse/keyboard issues",
+    "text": "Hi IT Support,\nMy mouse or keyboard is not working properly. Could you please help me fix the problem?\nThank you.\nBest regards,\nLisa Bauer",
+    "soll": {
+      "kategorie": "hardware",
+      "level": 1,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-013",
+    "quelle": "E-Mail",
+    "eingang": "05.06. 15:15",
+    "absender": "Frank Koch",
+    "betreff": "Assistance connecting a network drive",
+    "text": "Hi IT Team,\nI need help connecting a network drive. Could you please help me with this?\nThank you.\nBest regards,\nFrank Koch",
+    "soll": {
+      "kategorie": "netzwerk",
+      "level": 1,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-014",
+    "quelle": "E-Mail",
+    "eingang": "05.06. 16:30",
+    "absender": "Sandra Richter",
+    "betreff": "Assistance setting up my email signature",
+    "text": "Dear IT Department,\nI need help setting up my email signature. Could you please help me with this?\nThank you.\nKind regards,\nSandra Richter",
+    "soll": {
+      "kategorie": "email",
+      "level": 1,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-015",
+    "quelle": "E-Mail",
+    "eingang": "06.06. 09:00",
+    "absender": "Stefan Klein",
+    "betreff": "Flickering screen issues",
+    "text": "Dear IT Team,\nMy screen is flickering and I need help fixing the problem. Could you please help me with this?\nThank you.\nBest regards,\nStefan Klein",
+    "soll": {
+      "kategorie": "hardware",
+      "level": 2,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-016",
+    "quelle": "E-Mail",
+    "eingang": "06.06. 10:15",
+    "absender": "Claudia Wolf",
+    "betreff": "Assistance uninstalling software",
+    "text": "Hi IT Support,\nI need help uninstalling software on my computer. Could you please help me with this?\nThank you.\nBest regards,\nClaudia Wolf",
+    "soll": {
+      "kategorie": "software",
+      "level": 1,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-017",
+    "quelle": "E-Mail",
+    "eingang": "06.06. 11:30",
+    "absender": "Patrick Neumann",
+    "betreff": "Assistance running an antivirus scan",
+    "text": "Hi IT Team,\nI need help running an antivirus scan on my computer. Could you please help me with this?\nThank you.\nBest regards,\nPatrick Neumann",
+    "soll": {
+      "kategorie": "sicherheit",
+      "level": 1,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-018",
+    "quelle": "E-Mail",
+    "eingang": "06.06. 12:45",
+    "absender": "Melanie Schwarz",
+    "betreff": "Assistance installing a printer driver",
+    "text": "Dear IT Department,\nI need help installing a printer driver for my network printer. Could you please help me with this?\nThank you.\nKind regards,\nMelanie Schwarz",
+    "soll": {
+      "kategorie": "drucker",
+      "level": 1,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-019",
+    "quelle": "E-Mail",
+    "eingang": "06.06. 14:00",
+    "absender": "Oliver Zimmermann",
+    "betreff": "Speaker issues",
+    "text": "Hi IT Support,\nMy speakers are not working properly. Could you please help me fix the problem?\nThank you.\nBest regards,\nOliver Zimmermann",
+    "soll": {
+      "kategorie": "hardware",
+      "level": 1,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-020",
+    "quelle": "E-Mail",
+    "eingang": "06.06. 15:15",
+    "absender": "Christina Krüger",
+    "betreff": "Assistance adjusting web browser settings",
+    "text": "Hi IT Team,\nI need help adjusting my web browser settings. Could you please help me with this?\nThank you.\nBest regards,\nChristina Krüger",
+    "soll": {
+      "kategorie": "software",
+      "level": 1,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-021",
+    "quelle": "E-Mail",
+    "eingang": "06.06. 16:30",
+    "absender": "Christian Hofmann",
+    "betreff": "Add and configure network printer",
+    "text": "Dear IT Department,\nI need help adding and configuring a network printer. Could you please help me with this?\nThank you.\nKind regards,\nChristian Hofmann",
+    "soll": {
+      "kategorie": "drucker",
+      "level": 1,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-022",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 09:00",
+    "absender": "Daniela Hartmann",
+    "betreff": "Managing user permissions",
+    "text": "Dear IT Team,\nI need special user permissions for an application. Could you please help me obtain these permissions?\nThank you.\nBest regards,\nDaniela Hartmann",
+    "soll": {
+      "kategorie": "konto",
+      "level": 2,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-023",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 10:15",
+    "absender": "Alexander Lorenz",
+    "betreff": "Resolving software conflicts",
+    "text": "Hi IT Support,\nI am experiencing conflicts between two installed programs. Could you please help me resolve these conflicts?\nThank you.\nBest regards,\nAlexander Lorenz",
+    "soll": {
+      "kategorie": "software",
+      "level": 2,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-024",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 11:30",
+    "absender": "Katharina Lange",
+    "betreff": "Recurring network connection issues",
+    "text": "Hi IT Team,\nI am having recurring issues with my network connection. Could you please help me fix these issues?\nThank you.\nBest regards,\nKatharina Lange",
+    "soll": {
+      "kategorie": "netzwerk",
+      "level": 2,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-025",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 12:45",
+    "absender": "Benjamin Simon",
+    "betreff": "Assistance setting up a Remote Desktop connection",
+    "text": "Dear IT Department,\nI need help setting up a Remote Desktop connection. Could you please help me with this?\nThank you.\nKind regards,\nBenjamin Simon",
+    "soll": {
+      "kategorie": "netzwerk",
+      "level": 2,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-026",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 14:00",
+    "absender": "Johanna Walter",
+    "betreff": "Outlook profile issues",
+    "text": "Dear IT Team,\nI am having issues with my Outlook profile and need it repaired. Could you please help me with this?\nThank you.\nBest regards,\nJohanna Walter",
+    "soll": {
+      "kategorie": "email",
+      "level": 2,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-027",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 15:15",
+    "absender": "Tobias Frank",
+    "betreff": "Assistance with data recovery",
+    "text": "Hi IT Support,\nI accidentally deleted data and need help recovering it. Could you please help me with this?\nThank you.\nBest regards,\nTobias Frank",
+    "soll": {
+      "kategorie": "datensicherung",
+      "level": 2,
+      "prioritaet": "P3",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-028",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 16:30",
+    "absender": "Nadine Böhm",
+    "betreff": "Managing the network print queue",
+    "text": "Hi IT Team,\nI am having issues with the network print queue. Could you please help me manage it?\nThank you.\nBest regards,\nNadine Böhm",
+    "soll": {
+      "kategorie": "drucker",
+      "level": 2,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-029",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 17:45",
+    "absender": "Florian Berger",
+    "betreff": "Assistance with email archiving",
+    "text": "Dear IT Department,\nI need help archiving my emails. Could you please help me with this?\nThank you.\nKind regards,\nFlorian Berger",
+    "soll": {
+      "kategorie": "email",
+      "level": 1,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-030",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 18:00",
+    "absender": "Sabrina Roth",
+    "betreff": "Configuring security software",
+    "text": "Dear IT Team,\nI need help configuring my security software. Could you please help me with this?\nThank you.\nBest regards,\nSabrina Roth",
+    "soll": {
+      "kategorie": "sicherheit",
+      "level": 2,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-031",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 18:15",
+    "absender": "Dennis Fuchs",
+    "betreff": "Network access issues",
+    "text": "Hi IT Support,\nI am having trouble accessing a specific network resource. Could you please help me resolve this issue?\nThank you.\nBest regards,\nDennis Fuchs",
+    "soll": {
+      "kategorie": "netzwerk",
+      "level": 2,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-032",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 18:30",
+    "absender": "Melanie Arnold",
+    "betreff": "Activating a software license",
+    "text": "Hi IT Team,\nI need help activating a software license. Could you please help me with this?\nThank you.\nBest regards,\nMelanie Arnold",
+    "soll": {
+      "kategorie": "software",
+      "level": 1,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-033",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 18:45",
+    "absender": "Markus Busch",
+    "betreff": "Assistance with data migration",
+    "text": "Dear IT Department,\nI need help migrating my data to a new computer. Could you please help me with this?\nThank you.\nKind regards,\nMarkus Busch",
+    "soll": {
+      "kategorie": "datensicherung",
+      "level": 2,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-034",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 19:00",
+    "absender": "Claudia Pfeiffer",
+    "betreff": "Maintenance of a network printer",
+    "text": "Dear IT Team,\nOur network printer needs maintenance and cleaning. Could you please help me with this?\nThank you.\nBest regards,\nClaudia Pfeiffer",
+    "soll": {
+      "kategorie": "drucker",
+      "level": 2,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-035",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 19:15",
+    "absender": "Felix Wolf",
+    "betreff": "Assistance setting up email filters",
+    "text": "Hi IT Support,\nI need help setting up email filters. Could you please help me with this?\nThank you.\nBest regards,\nFelix Wolf",
+    "soll": {
+      "kategorie": "email",
+      "level": 1,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-036",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 19:30",
+    "absender": "Christina König",
+    "betreff": "Slow network speed issues",
+    "text": "Hi IT Team,\nI am experiencing slow network speeds. Could you please help me fix the problem?\nThank you.\nBest regards,\nChristina König",
+    "soll": {
+      "kategorie": "netzwerk",
+      "level": 2,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-037",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 19:45",
+    "absender": "Michael Schröder",
+    "betreff": "Assistance configuring firewall settings",
+    "text": "Dear IT Department,\nI need help configuring the firewall settings. Could you please help me with this?\nThank you.\nKind regards,\nMichael Schröder",
+    "soll": {
+      "kategorie": "sicherheit",
+      "level": 2,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-038",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 20:00",
+    "absender": "Laura Braun",
+    "betreff": "Software compatibility issues",
+    "text": "Dear IT Team,\nI am having compatibility issues with a piece of software on my system. Could you please help me resolve this issue?\nThank you.\nBest regards,\nLaura Braun",
+    "soll": {
+      "kategorie": "software",
+      "level": 2,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-039",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 20:15",
+    "absender": "Peter Weiß",
+    "betreff": "Windows user profile issues",
+    "text": "Hi IT Support,\nI am having issues with my Windows user profile. Could you please help me fix the problem?\nThank you.\nBest regards,\nPeter Weiß",
+    "soll": {
+      "kategorie": "konto",
+      "level": 2,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-040",
+    "quelle": "E-Mail",
+    "eingang": "07.06. 20:30",
+    "absender": "Anna Jung",
+    "betreff": "Assistance installing security updates",
+    "text": "Hi IT Team,\nI need help installing security updates on my computer. Could you please help me with this?\nThank you.\nBest regards,\nAnna Jung",
+    "soll": {
+      "kategorie": "sicherheit",
+      "level": 1,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-041",
+    "quelle": "E-Mail",
+    "eingang": "04.06. 09:00",
+    "absender": "Thomas Becker",
+    "betreff": "Urgent: Server outage",
+    "text": "Dear IT Team,\nAn important company server has gone down and needs to be restored as soon as possible. Could you please provide immediate assistance?\nThank you.\nBest regards,\nThomas Becker",
+    "soll": {
+      "kategorie": "infrastruktur",
+      "level": 3,
+      "prioritaet": "P1",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-042",
+    "quelle": "E-Mail",
+    "eingang": "04.06. 10:30",
+    "absender": "Julia Schneider",
+    "betreff": "Implementing network segmentation",
+    "text": "Hi IT Support,\nWe need assistance implementing complex network segmentation. Could you please help us with this?\nThank you.\nBest regards,\nJulia Schneider",
+    "soll": {
+      "kategorie": "infrastruktur",
+      "level": 3,
+      "prioritaet": "P4",
+      "typ": "Change",
+      "change_erforderlich": true
+    }
+  },
+  {
+    "id": "T-043",
+    "quelle": "E-Mail",
+    "eingang": "04.06. 12:00",
+    "absender": "Michael Wagner",
+    "betreff": "Database optimization and performance tuning",
+    "text": "Hi IT Team,\nOur company database requires optimization and performance tuning. Could you please help us with this?\nThank you.\nBest regards,\nMichael Wagner",
+    "soll": {
+      "kategorie": "infrastruktur",
+      "level": 3,
+      "prioritaet": "P3",
+      "typ": "Change",
+      "change_erforderlich": true
+    }
+  },
+  {
+    "id": "T-044",
+    "quelle": "E-Mail",
+    "eingang": "04.06. 13:30",
+    "absender": "Sarah Meyer",
+    "betreff": "Conducting a network security analysis",
+    "text": "Dear IT Department,\nWe need a comprehensive network security analysis. Could you please support us with this?\nThank you.\nKind regards,\nSarah Meyer",
+    "soll": {
+      "kategorie": "sicherheit",
+      "level": 3,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-045",
+    "quelle": "E-Mail",
+    "eingang": "04.06. 15:00",
+    "absender": "Peter Schulz",
+    "betreff": "Setting up and configuring a virtual server",
+    "text": "Dear IT Team,\nWe need assistance setting up and configuring a new virtual server. Could you please help us with this?\nThank you.\nBest regards,\nPeter Schulz",
+    "soll": {
+      "kategorie": "infrastruktur",
+      "level": 3,
+      "prioritaet": "P4",
+      "typ": "Change",
+      "change_erforderlich": true
+    }
+  },
+  {
+    "id": "T-046",
+    "quelle": "E-Mail",
+    "eingang": "04.06. 16:30",
+    "absender": "Maria Hoffmann",
+    "betreff": "Advanced data recovery required",
+    "text": "Hi IT Support,\nFollowing severe data loss, we require advanced data recovery measures. Could you please help us with this?\nThank you.\nBest regards,\nMaria Hoffmann",
+    "soll": {
+      "kategorie": "datensicherung",
+      "level": 3,
+      "prioritaet": "P2",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-047",
+    "quelle": "E-Mail",
+    "eingang": "05.06. 09:00",
+    "absender": "Andreas Schäfer",
+    "betreff": "Performance optimization of a business application",
+    "text": "Hi IT Team,\nOne of our business applications requires performance optimization and troubleshooting. Could you please support us with this?\nThank you.\nBest regards,\nAndreas Schäfer",
+    "soll": {
+      "kategorie": "software",
+      "level": 3,
+      "prioritaet": "P2",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-048",
+    "quelle": "E-Mail",
+    "eingang": "05.06. 10:30",
+    "absender": "Lisa Bauer",
+    "betreff": "Network infrastructure upgrade",
+    "text": "Dear IT Department,\nWe need a comprehensive upgrade of our network infrastructure. Could you please help us with this?\nThank you.\nKind regards,\nLisa Bauer",
+    "soll": {
+      "kategorie": "infrastruktur",
+      "level": 3,
+      "prioritaet": "P4",
+      "typ": "Change",
+      "change_erforderlich": true
+    }
+  },
+  {
+    "id": "T-049",
+    "quelle": "E-Mail",
+    "eingang": "05.06. 12:00",
+    "absender": "Frank Koch",
+    "betreff": "Creating a compliance report",
+    "text": "Dear IT Team,\nWe need a compliance report for IT security standards. Could you please support us with this?\nThank you.\nBest regards,\nFrank Koch",
+    "soll": {
+      "kategorie": "sicherheit",
+      "level": 3,
+      "prioritaet": "P4",
+      "typ": "Service Request",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "T-050",
+    "quelle": "E-Mail",
+    "eingang": "05.06. 13:30",
+    "absender": "Sandra Richter",
+    "betreff": "Advanced firewall configuration",
+    "text": "Hi IT Support,\nWe need an advanced firewall configuration for our complex network. Could you please help us with this?\nThank you.\nBest regards,\nSandra Richter",
+    "soll": {
+      "kategorie": "sicherheit",
+      "level": 3,
+      "prioritaet": "P4",
+      "typ": "Change",
+      "change_erforderlich": true
+    }
+  },
+  {
+    "id": "M-001",
+    "quelle": "Monitoring",
+    "eingang": "04.06. 08:52",
+    "absender": "Monitoring-System",
+    "betreff": "Monitoring: Server SRV-ERP nicht erreichbar",
+    "text": "Der Server SRV-ERP antwortet seit 5 Minuten nicht auf Ping und HTTP-Prüfung. Betroffen: ERP-System, alle Standorte.",
+    "soll": {
+      "kategorie": "infrastruktur",
+      "level": 3,
+      "prioritaet": "P1",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "M-002",
+    "quelle": "Monitoring",
+    "eingang": "05.06. 07:30",
+    "absender": "Monitoring-System",
+    "betreff": "Monitoring: Festplatte auf Fileserver FS01 zu 92 % belegt",
+    "text": "Der freie Speicherplatz auf Laufwerk D: von FS01 liegt unter dem Schwellwert von 10 %. Trend: voll in ca. 6 Tagen.",
+    "soll": {
+      "kategorie": "infrastruktur",
+      "level": 2,
+      "prioritaet": "P3",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  },
+  {
+    "id": "M-003",
+    "quelle": "Monitoring",
+    "eingang": "06.06. 06:15",
+    "absender": "Monitoring-System",
+    "betreff": "Monitoring: Nächtliche Datensicherung fehlgeschlagen",
+    "text": "Der Backup-Job „Nightly-Fileserver“ ist mit Fehlercode 0x80070070 abgebrochen. Letzte erfolgreiche Sicherung: vor 2 Tagen.",
+    "soll": {
+      "kategorie": "datensicherung",
+      "level": 2,
+      "prioritaet": "P2",
+      "typ": "Incident",
+      "change_erforderlich": false
+    }
+  }
+]
