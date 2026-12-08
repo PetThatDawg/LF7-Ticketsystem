@@ -24,9 +24,78 @@ let aktuelleFolie = 0;
 function zeigeFolie(nummer) {
   aktuelleFolie = Math.max(0, Math.min(folien.length - 1, nummer));
   folien.forEach((folie, index) => folie.classList.toggle("aktiv", index === aktuelleFolie));
-  document.getElementById("fortschritt").style.width = `${((aktuelleFolie + 1) / folien.length) * 100}%`;
   history.replaceState(null, "", `#${aktuelleFolie + 1}`);
+  aktualisiereKapitelleiste();
+  zaehleZahlenHoch(folien[aktuelleFolie]);
   zeigeNotizen();
+}
+
+// ---------- Kapitelleiste ----------
+// Jede Folie gehört zum Kapitel der letzten Kapitelfolie davor; Folien davor gehören zu „Einstieg“.
+
+const kapitelJeFolie = [];
+const kapitelListe = ["Einstieg"];
+folien.forEach((folie) => {
+  if (folie.dataset.kapitel) kapitelListe.push(folie.dataset.kapitel);
+  kapitelJeFolie.push(kapitelListe[kapitelListe.length - 1]);
+});
+
+const kapitelleiste = document.getElementById("kapitelleiste");
+const segmente = kapitelListe.map((name) => {
+  const segment = element("div", "kapitel-segment");
+  const spur = element("div", "spur");
+  spur.append(element("div", "fuellung"));
+  segment.append(spur, element("span", "", name));
+  kapitelleiste.append(segment);
+  return segment;
+});
+
+function aktualisiereKapitelleiste() {
+  const folie = folien[aktuelleFolie];
+  kapitelleiste.classList.toggle("versteckt", folie.classList.contains("titel"));
+  const aktuellesKapitel = kapitelListe.indexOf(kapitelJeFolie[aktuelleFolie]);
+  const folienImKapitel = kapitelJeFolie.map((kapitel, index) => ({ kapitel, index }))
+    .filter((eintrag) => eintrag.kapitel === kapitelJeFolie[aktuelleFolie]);
+  const position = folienImKapitel.findIndex((eintrag) => eintrag.index === aktuelleFolie) + 1;
+
+  segmente.forEach((segment, index) => {
+    segment.classList.toggle("erledigt", index < aktuellesKapitel);
+    segment.classList.toggle("aktuell", index === aktuellesKapitel);
+    const fuellung = segment.querySelector(".fuellung");
+    fuellung.style.width = index === aktuellesKapitel ? `${(position / folienImKapitel.length) * 100}%` : "";
+  });
+}
+
+// ---------- Animationen ----------
+
+const bewegungReduziert = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Zahlen mit data-zielwert zählen beim Aufrufen der Folie von 0 hoch.
+function zaehleZahlenHoch(folie) {
+  folie.querySelectorAll("[data-zielwert]").forEach((feld) => {
+    const ziel = Number(feld.dataset.zielwert);
+    if (bewegungReduziert) {
+      feld.textContent = prozent(ziel);
+      return;
+    }
+    const start = performance.now();
+    const dauer = 1100;
+    function schritt(jetzt) {
+      const fortschritt = Math.min(1, (jetzt - start) / dauer);
+      const gebremst = 1 - Math.pow(1 - fortschritt, 3);
+      feld.textContent = prozent(ziel * gebremst);
+      if (fortschritt < 1) requestAnimationFrame(schritt);
+    }
+    requestAnimationFrame(schritt);
+  });
+}
+
+// Kinder eines .gestaffelt-Containers bekommen ihre Position als --i (für die Verzögerung im CSS).
+// Erst nach fuelleDiagramme aufrufen, weil dort weitere Kinder (Kacheln) entstehen.
+function setzeStaffelung() {
+  document.querySelectorAll(".gestaffelt").forEach((container) => {
+    Array.from(container.children).forEach((kind, index) => kind.style.setProperty("--i", index));
+  });
 }
 
 function zeigeNotizen() {
@@ -107,15 +176,39 @@ function balkenDiagramm(id, eintraege, optionen = {}) {
   }
 }
 
-function kachel(id, name, wert, ziel) {
-  const erreicht = wert !== null && wert >= ziel;
-  const box = element("div", `kachel ${erreicht ? "erreicht" : "verfehlt"}`);
-  box.append(
-    element("div", "name", name),
-    element("div", "wert", prozent(wert)),
-    element("div", `ziel status-${erreicht ? "erreicht" : "verfehlt"}`,
-            `Ziel mind. ${ziel} % · ${erreicht ? "erreicht" : "verfehlt"}`),
-  );
+// Ring als SVG: Bogen = Wert, Strich = Ziel. ziel === null bedeutet „ohne Ziel“ (neutrale Farbe).
+function ring(wert, ziel) {
+  const radius = 40;
+  const umfang = 2 * Math.PI * radius;
+  const zustand = ziel === null ? "neutral" : (wert >= ziel ? "erreicht" : "verfehlt");
+  const winkel = ziel === null ? null : (ziel / 100) * 2 * Math.PI;
+  const zielmarke = winkel === null ? "" :
+    `<line class="zielmarke" x1="${50 + 33 * Math.cos(winkel)}" y1="${50 + 33 * Math.sin(winkel)}"
+           x2="${50 + 47 * Math.cos(winkel)}" y2="${50 + 47 * Math.sin(winkel)}"/>`;
+  const offset = umfang * (1 - (wert ?? 0) / 100);
+  const vorlage = document.createElement("template");
+  vorlage.innerHTML = `<svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="hintergrund" cx="50" cy="50" r="${radius}"/>
+      <circle class="wertbogen ${zustand}" cx="50" cy="50" r="${radius}"
+              style="stroke-dasharray:${umfang};stroke-dashoffset:${offset};--umfang:${umfang}"/>
+      ${zielmarke}
+    </svg>`;
+  return vorlage.content.firstElementChild;
+}
+
+function kachel(id, name, wert, ziel, untertitel) {
+  const ohneZiel = ziel === null;
+  const erreicht = !ohneZiel && wert !== null && wert >= ziel;
+  const box = element("div", "kachel");
+  const text = element("div");
+  const zahl = element("div", "wert", prozent(wert));
+  if (wert !== null) zahl.dataset.zielwert = wert;
+  const zeile = ohneZiel
+    ? element("div", "ziel", untertitel)
+    : element("div", `ziel status-${erreicht ? "erreicht" : "verfehlt"}`,
+              `Ziel mind. ${ziel} % · ${erreicht ? "erreicht" : "verfehlt"}`);
+  text.append(element("div", "name", name), zahl, zeile);
+  box.append(ring(wert, ziel), text);
   document.getElementById(id)?.append(box);
   return erreicht;
 }
@@ -230,11 +323,8 @@ function fuelleDiagramme(bericht) {
     kachel(id, name, wert, zielwert);
   });
   const besteTreffer = Math.max(...treffer.map((eintrag) => eintrag.kategorie ?? 0), 0);
-  const trefferKachel = element("div", "kachel");
-  trefferKachel.append(element("div", "name", "Trefferquote Kategorie"),
-                       element("div", "wert", prozent(besteTreffer)),
-                       element("div", "ziel", `${anzahl} Tickets ausgewertet`));
-  kacheln.append(trefferKachel);
+  kacheln.append(Object.assign(element("div"), { id: "ergebnis-treffer" }));
+  kachel("ergebnis-treffer", "Trefferquote Kategorie", besteTreffer, null, `${anzahl} Tickets ausgewertet`);
 
   const verfehlt = ergebnisse.filter(([, wert, zielwert]) => wert === null || wert < zielwert).map(([name]) => name);
   setzeText("text-naechste-schritte", verfehlt.length
@@ -257,6 +347,11 @@ if (window.BERICHT) {
     feld.textContent = "Keine Daten: servicedesk.py starten und Menüpunkt 8 ausführen.";
   });
 }
+
+setzeStaffelung();
+
+// Die Bedienhilfe verschwindet nach ein paar Sekunden.
+setTimeout(() => document.getElementById("hilfe").classList.add("weg"), 4500);
 
 window.addEventListener("resize", skaliere);
 skaliere();

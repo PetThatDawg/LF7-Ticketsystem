@@ -7,8 +7,29 @@
 <link rel="stylesheet" href="css/stil.css">
 </head>
 <body>
-<div id="fortschritt"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-warnung" viewBox="0 0 24 24"><path d="M12 3 22 20H2Z"/><line x1="12" y1="10" x2="12" y2="14"/><line x1="12" y1="17" x2="12" y2="17.5"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.5 14.2c3 .2 5.5 2.1 5.5 5"/></symbol>
+  <symbol id="i-ebenen" viewBox="0 0 24 24"><polygon points="12 2 22 7 12 12 2 7"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></symbol>
+  <symbol id="i-puls" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+  <symbol id="i-hoch" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+  <symbol id="i-ki" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="5"/><line x1="15" y1="2" x2="15" y2="5"/><line x1="9" y1="19" x2="9" y2="22"/><line x1="15" y1="19" x2="15" y2="22"/><line x1="2" y1="9" x2="5" y2="9"/><line x1="2" y1="15" x2="5" y2="15"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="19" y1="15" x2="22" y2="15"/></symbol>
+  <symbol id="i-schild" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5Z"/></symbol>
+  <symbol id="i-mensch" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><polyline points="16 11 18 13 22 9"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-messen" viewBox="0 0 24 24"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="9"/><line x1="18" y1="20" x2="18" y2="4"/></symbol>
+  <symbol id="i-dokument" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.5" y2="6.5"/><line x1="6" y1="17.5" x2="6.5" y2="17.5"/></symbol>
+  <symbol id="i-datenbank" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.5 10 19 14 21 14 12.5 22 3"/></symbol>
+  <symbol id="i-start" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20"/></symbol>
+  <symbol id="i-auge" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-speichern" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><polyline points="17 21 17 13 7 13 7 21"/></symbol>
+</svg>
 <main id="buehne">
+<nav id="kapitelleiste"></nav>
 
 <!-- ============================== Einstieg ============================== -->
 
@@ -16,7 +37,9 @@
   <div class="kapitel">Lernfeld 6 · Serviceanfragen bearbeiten · IT5bgh</div>
   <h1>Serviceanfragen professionell bearbeiten</h1>
   <p>Support-Struktur, Prozesse, SLA und KI-Unterstützung für die IT-Solution GmbH</p>
-  <p class="klein" style="color:#b8c7de; margin-top:30px">Pflichtschwerpunkt 1: EPK und KPIs · Pflichtschwerpunkt 2: Option 1 – KI im Support</p>
+  <p class="klein" style="color:#b8c7de">Pflichtschwerpunkt 1: EPK und KPIs · Pflichtschwerpunkt 2: Option 1 – KI im Support</p>
+  <div><span class="gruppe"><svg class="icon"><use href="#i-team"/></svg> Gruppe 4</span></div>
+  <div class="team"><span>Vorname Nachname</span><span>Vorname Nachname</span><span>Vorname Nachname</span><span>Vorname Nachname</span></div>
   <div class="fuss"><span>IT-Solution GmbH</span><span class="seitenzahl"></span></div>
   <aside class="notizen">Kurz vorstellen: wer wir sind, was wir zeigen. Ablauf: erst das Problem, dann unsere Lösung Schritt für Schritt, dann die Ergebnisse, am Ende die Live-Demo. Fragen gern zwischendurch.</aside>
 </section>
@@ -24,9 +47,9 @@
 <section class="folie" data-sprecher="Prozess">
   <div class="kapitel">Ausgangssituation</div>
   <h1>Das Problem: Services absichern, Qualität garantieren</h1>
-  <div class="inhalt spalten">
+  <div class="inhalt spalten gestaffelt zentriert">
     <div class="karte">
-      <h2>Pflichtschwerpunkt 1 (50 %)</h2>
+      <h2><span class="abzeichen"><svg class="icon"><use href="#i-ebenen"/></svg></span>Pflichtschwerpunkt 1 (50 %)</h2>
       <ul>
         <li>Struktur für <strong>1st, 2nd und 3rd Level Support</strong></li>
         <li>Größere Änderungen an Prozessen oder Infrastruktur: <strong>Expert:innen prüfen die Wirtschaftlichkeit</strong></li>
@@ -36,7 +59,7 @@
       </ul>
     </div>
     <div class="karte">
-      <h2>Pflichtschwerpunkt 2 (50 %) – Option 1</h2>
+      <h2><span class="abzeichen"><svg class="icon"><use href="#i-ki"/></svg></span>Pflichtschwerpunkt 2 (50 %) – Option 1</h2>
       <ul>
         <li>Eine <strong>KI auswählen</strong> und den sinnvollen <strong>Servicelevel</strong> bestimmen</li>
         <li>KI in den <strong>Serviceprozess aus PS1</strong> integrieren</li>
@@ -53,8 +76,8 @@
 <section class="folie" data-sprecher="Prozess">
   <div class="kapitel">Vorgehen</div>
   <h1>Unser Weg zur Lösung</h1>
-  <div class="inhalt">
-    <div class="ablauf" style="margin-top:20px">
+  <div class="inhalt mittig">
+    <div class="ablauf gestaffelt">
       <div class="schritt"><strong>1 · Tickets analysieren</strong>50 Lehrer-Tickets und 3 Monitoring-Alarme eingeordnet</div>
       <div class="pfeil">→</div>
       <div class="schritt"><strong>2 · Support-Struktur</strong>1st, 2nd, 3rd Level mit klaren Aufgaben</div>
@@ -67,13 +90,13 @@
       <div class="pfeil">→</div>
       <div class="schritt mensch"><strong>6 · Demo</strong>Ticketsystem mit KI, live</div>
     </div>
-    <div class="spalten" style="margin-top:34px">
+    <div class="spalten gestaffelt" style="margin-top:34px">
       <div class="karte akzent">
-        <h3>Ein roter Faden</h3>
+        <h3><span class="abzeichen"><svg class="icon"><use href="#i-messen"/></svg></span>Ein roter Faden</h3>
         <p>Die KPIs in dieser Präsentation werden von unserem Programm aus der Ticket-Datenbank berechnet – dieselben Daten, die wir am Ende live zeigen.</p>
       </div>
       <div class="karte hinweis">
-        <h3>Ehrlich gekennzeichnet</h3>
+        <h3><span class="abzeichen"><svg class="icon"><use href="#i-warnung"/></svg></span>Ehrlich gekennzeichnet</h3>
         <p>Die Tickets stammen aus der Aufgabe. Bearbeitungszeiten und Bewertungen sind <strong>simulierte Beispieldaten</strong> (reproduzierbar), weil es keinen echten Betrieb gibt.</p>
       </div>
     </div>
@@ -83,6 +106,14 @@
 </section>
 
 <!-- ============================== PS1: Struktur ============================== -->
+
+<section class="folie kapitel-folie" data-kapitel="Prozesse" data-sprecher="Prozess">
+  <div class="nummer">01</div>
+  <h1>Support-Struktur und Prozesse</h1>
+  <ul class="gestaffelt"><li>Analyse der Tickets</li><li>1st, 2nd und 3rd Level</li><li>EPK Serviceanfrage</li><li>Change Management</li><li>Modellierungsregeln</li></ul>
+  <div class="fuss"><span>Kapitel 01</span><span class="seitenzahl"></span></div>
+  <aside class="notizen">Erster großer Block: Wer bearbeitet was, und wie läuft eine Serviceanfrage ab?</aside>
+</section>
 
 <section class="folie" data-sprecher="Prozess">
   <div class="kapitel">PS1 · Analyse</div>
@@ -112,10 +143,10 @@
       <tr><td><strong>2nd Level</strong><br>Fachsupport</td><td>Tiefere Analyse, Vor-Ort-Einsatz, Berechtigungen, Hardwaretausch, Wissensartikel pflegen</td><td>VPN einrichten, Outlook-Profil reparieren, Daten wiederherstellen, Softwarekonflikte</td><td>Expertenwissen nötig oder Änderung an Infrastruktur</td></tr>
       <tr><td><strong>3rd Level</strong><br>Expert:innen, Hersteller</td><td>Ursachenanalyse, komplexe Systeme, Changes planen und umsetzen</td><td>Serverausfall (P1), Netzwerksegmentierung, Firewall-Konzept, Datenbank-Tuning</td><td>Change nötig → Wirtschaftlichkeitsprüfung im Change Management</td></tr>
     </table>
-    <div class="spalten-3" style="margin-top:16px">
-      <div class="karte"><h3>Funktionale Eskalation</h3><p>Weitergabe an das nächste Level mit mehr Fachwissen.</p></div>
-      <div class="karte"><h3>Hierarchische Eskalation</h3><p>P1 oder drohende SLA-Verletzung: Serviceleitung wird informiert.</p></div>
-      <div class="karte"><h3>Monitoring</h3><p>Alarme erzeugen automatisch Tickets – oft bevor Kund:innen es merken.</p></div>
+    <div class="spalten-3 gestaffelt" style="margin-top:16px">
+      <div class="karte"><h3><span class="abzeichen"><svg class="icon"><use href="#i-hoch"/></svg></span>Funktionale Eskalation</h3><p>Weitergabe an das nächste Level mit mehr Fachwissen.</p></div>
+      <div class="karte"><h3><span class="abzeichen"><svg class="icon"><use href="#i-team"/></svg></span>Hierarchische Eskalation</h3><p>P1 oder drohende SLA-Verletzung: Serviceleitung wird informiert.</p></div>
+      <div class="karte"><h3><span class="abzeichen"><svg class="icon"><use href="#i-puls"/></svg></span>Monitoring</h3><p>Alarme erzeugen automatisch Tickets – oft bevor Kund:innen es merken.</p></div>
     </div>
   </div>
   <div class="fuss"><span>Struktur nach ITIL (Service Desk, Incident, Service Request, Change)</span><span class="seitenzahl"></span></div>
@@ -132,13 +163,13 @@
     <div>
       <div class="karte">
         <h3>Notation</h3>
-        <div class="legende" style="flex-direction:column; align-items:flex-start">
+        <div class="legende">
           <span><span class="symbol ereignis"></span>Ereignis (Zustand)</span>
           <span><span class="symbol funktion"></span>Funktion (Tätigkeit)</span>
           <span><span class="symbol konnektor"></span>Konnektor XOR</span>
           <span><span class="symbol org"></span>Organisationseinheit</span>
           <span><span class="symbol info"></span>Informationsobjekt</span>
-          <span><span class="symbol funktion" style="box-shadow:4px -4px 0 -1px #cdeccd, 4px -4px 0 0 #2e7d32"></span>Prozesswegweiser</span>
+          <span><span class="symbol wegweiser"></span>Prozesswegweiser</span>
         </div>
       </div>
       <div class="karte" style="margin-top:14px">
@@ -241,6 +272,14 @@
 </section>
 
 <!-- ============================== PS1: SLA und KPIs ============================== -->
+
+<section class="folie kapitel-folie" data-kapitel="SLA & KPIs" data-sprecher="Prozess">
+  <div class="nummer">02</div>
+  <h1>SLA, KPIs und Glossar</h1>
+  <ul class="gestaffelt"><li>Prioritäten und Fristen</li><li>SLA-Einhaltungsquote</li><li>First Contact Resolution</li><li>Kundenzufriedenheit</li><li>Glossar</li></ul>
+  <div class="fuss"><span>Kapitel 02</span><span class="seitenzahl"></span></div>
+  <aside class="notizen">Zweiter Block: Was garantieren wir dem Kunden, und wie messen wir es?</aside>
+</section>
 
 <section class="folie" data-sprecher="Prozess">
   <div class="kapitel">PS1 · SLA</div>
@@ -421,6 +460,14 @@
 
 <!-- ============================== PS2: KI ============================== -->
 
+<section class="folie kapitel-folie" data-kapitel="KI im Support" data-sprecher="Technik">
+  <div class="nummer">03</div>
+  <h1>KI im Support</h1>
+  <ul class="gestaffelt"><li>Auswahl der KI</li><li>Servicelevel</li><li>Integration in den Prozess</li><li>Technische Anbindung</li><li>Prompts</li><li>Qualität und Kontrolle</li><li>Reflexion</li></ul>
+  <div class="fuss"><span>Kapitel 03</span><span class="seitenzahl"></span></div>
+  <aside class="notizen">Dritter Block, Pflichtschwerpunkt 2: Wie unterstützt eine KI den Serviceprozess aus PS1?</aside>
+</section>
+
 <section class="folie" data-sprecher="Technik">
   <div class="kapitel">PS2 · KI-Auswahl</div>
   <h1>Welche KI? Vergleich und Entscheidung</h1>
@@ -445,9 +492,9 @@
 <section class="folie" data-sprecher="Technik">
   <div class="kapitel">PS2 · Servicelevel</div>
   <h1>Auf welchem Level ist KI sinnvoll?</h1>
-  <div class="inhalt spalten-3">
+  <div class="inhalt spalten-3 gestaffelt zentriert">
     <div class="karte gut">
-      <h2>1st Level: ja – Hauptnutzen</h2>
+      <h2><span class="abzeichen"><svg class="icon"><use href="#i-check"/></svg></span>1st Level: ja – Hauptnutzen</h2>
       <ul>
         <li>Viele gleichartige Anfragen (Passwort, Drucker, E-Mail)</li>
         <li>Antworten stehen in Wissensartikeln</li>
@@ -457,7 +504,7 @@
       <p class="klein">Ziel: höhere FCR, schnellere Erstreaktion</p>
     </div>
     <div class="karte hinweis">
-      <h2>2nd Level: als Assistent</h2>
+      <h2><span class="abzeichen"><svg class="icon"><use href="#i-mensch"/></svg></span>2nd Level: als Assistent</h2>
       <ul>
         <li>Ticketverlauf zusammenfassen</li>
         <li>Ähnliche gelöste Tickets finden</li>
@@ -466,7 +513,7 @@
       <p class="klein">Diagnose und Entscheidung bleiben beim Menschen</p>
     </div>
     <div class="karte schlecht">
-      <h2>3rd Level und Change: nein</h2>
+      <h2><span class="abzeichen"><svg class="icon"><use href="#i-x"/></svg></span>3rd Level und Change: nein</h2>
       <ul>
         <li>Einzelfälle, wenig Trainingsbeispiele</li>
         <li>Eingriffe in Infrastruktur, hohes Risiko</li>
@@ -484,7 +531,7 @@
   <h1>KI in der EPK: Verfeinerung von „Ticket kategorisieren und priorisieren“</h1>
   <div class="inhalt breit-schmal">
     <div class="epk-rahmen"><img class="epk" src="generiert/epk/ki.svg" alt="EPK KI-gestützte Ticketvorbereitung"></div>
-    <div>
+    <div class="gestaffelt">
       <div class="karte">
         <h3>Wo steckt die KI im Hauptprozess?</h3>
         <p>Genau in der Funktion <strong>„Ticket kategorisieren und priorisieren“</strong> des 1st Levels. Der Rest der EPK aus PS1 bleibt gleich.</p>
@@ -510,18 +557,18 @@
   <div class="kapitel">PS2 · Technische Anbindung</div>
   <h1>Wie die KI an das Ticketsystem angebunden ist</h1>
   <div class="inhalt">
-    <div class="ablauf">
-      <div class="schritt"><strong>Ticketsystem</strong>SQLite-Datenbank: Tickets, Vorschläge, Status</div>
+    <div class="ablauf gestaffelt">
+      <div class="schritt"><svg class="icon"><use href="#i-datenbank"/></svg><strong>Ticketsystem</strong>SQLite-Datenbank: Tickets, Vorschläge, Status</div>
       <div class="pfeil">→</div>
-      <div class="schritt"><strong>Pseudonymisieren</strong>Name, E-Mail, Telefon werden ersetzt</div>
+      <div class="schritt"><svg class="icon"><use href="#i-filter"/></svg><strong>Pseudonymisieren</strong>Name, E-Mail, Telefon werden ersetzt</div>
       <div class="pfeil">→</div>
-      <div class="schritt ki"><strong>KI fragen</strong>System-Prompt + Wissensartikel + Ticket als JSON</div>
+      <div class="schritt ki"><svg class="icon"><use href="#i-ki"/></svg><strong>KI fragen</strong>System-Prompt + Wissensartikel + Ticket als JSON</div>
       <div class="pfeil">→</div>
-      <div class="schritt"><strong>Antwort prüfen</strong>JSON, erlaubte Werte, Artikel existiert?</div>
+      <div class="schritt"><svg class="icon"><use href="#i-schild"/></svg><strong>Antwort prüfen</strong>JSON, erlaubte Werte, Artikel existiert?</div>
       <div class="pfeil">→</div>
-      <div class="schritt"><strong>Entwurf speichern</strong>Status „in Prüfung“</div>
+      <div class="schritt"><svg class="icon"><use href="#i-speichern"/></svg><strong>Entwurf speichern</strong>Status „in Prüfung“</div>
       <div class="pfeil">→</div>
-      <div class="schritt mensch"><strong>Service Desk</strong>freigeben, bearbeiten oder ablehnen</div>
+      <div class="schritt mensch"><svg class="icon"><use href="#i-mensch"/></svg><strong>Service Desk</strong>freigeben, bearbeiten oder ablehnen</div>
     </div>
     <table style="margin-top:16px">
       <tr><th style="width:18%">Baustein</th><th>Demo (heute)</th><th>Betrieb (Ziel)</th></tr>
@@ -642,15 +689,15 @@ Erwartete Antwort:
   <div class="kapitel">PS2 · Qualitätssicherung</div>
   <h1>Wie stellen wir die Richtigkeit sicher?</h1>
   <div class="inhalt breit-schmal">
-    <div class="spalten" style="gap:14px">
-      <div class="karte"><h3>1 · Vorher: Prompt</h3><p style="margin:0">Nur Wissensartikel, feste Regeln, festes JSON-Format.</p></div>
-      <div class="karte"><h3>2 · Automatisch: Prüfung</h3><p style="margin:0">Gültiges JSON? Kategorie und Priorität erlaubt? Artikel-ID existiert? Sonst Ersatzlösung.</p></div>
-      <div class="karte"><h3>3 · Mensch: Freigabe</h3><p style="margin:0">Kein Entwurf geht ohne Prüfung raus („Human in the Loop“).</p></div>
-      <div class="karte"><h3>4 · Code: feste Regeln</h3><p style="margin:0">P1, Level 3 und Changes eskaliert das Programm immer – auch wenn die KI es vergisst.</p></div>
+    <div class="spalten gestaffelt gleich-hoch" style="gap:14px">
+      <div class="karte"><h3><span class="abzeichen"><svg class="icon"><use href="#i-dokument"/></svg></span>1 · Vorher: Prompt</h3><p style="margin:0">Nur Wissensartikel, feste Regeln, festes JSON-Format.</p></div>
+      <div class="karte"><h3><span class="abzeichen"><svg class="icon"><use href="#i-schild"/></svg></span>2 · Automatisch: Prüfung</h3><p style="margin:0">Gültiges JSON? Kategorie und Priorität erlaubt? Artikel-ID existiert? Sonst Ersatzlösung.</p></div>
+      <div class="karte"><h3><span class="abzeichen"><svg class="icon"><use href="#i-mensch"/></svg></span>3 · Mensch: Freigabe</h3><p style="margin:0">Kein Entwurf geht ohne Prüfung raus („Human in the Loop“).</p></div>
+      <div class="karte"><h3><span class="abzeichen"><svg class="icon"><use href="#i-code"/></svg></span>4 · Code: feste Regeln</h3><p style="margin:0">P1, Level 3 und Changes eskaliert das Programm immer – auch wenn die KI es vergisst.</p></div>
     </div>
     <div>
       <div class="karte akzent">
-        <h3>5 · Messen: Trefferquote</h3>
+        <h3><span class="abzeichen"><svg class="icon"><use href="#i-messen"/></svg></span>5 · Messen: Trefferquote</h3>
         <p class="klein">Vergleich mit unserer Soll-Zuordnung der 53 Tickets</p>
         <div id="diagramm-treffer" class="balken-diagramm"></div>
         <p id="text-treffer" class="klein" style="margin:10px 0 0"></p>
@@ -702,9 +749,9 @@ Erwartete Antwort:
 <section class="folie" data-sprecher="Technik">
   <div class="kapitel">PS2 · Kritische Reflexion</div>
   <h1>Wann ist KI im Support geeignet – und wann nicht?</h1>
-  <div class="inhalt spalten">
+  <div class="inhalt spalten gestaffelt">
     <div class="karte gut">
-      <h2>Geeignet</h2>
+      <h2><span class="abzeichen"><svg class="icon"><use href="#i-check"/></svg></span>Geeignet</h2>
       <ul>
         <li>Häufige, gleichartige Anfragen mit dokumentierter Lösung</li>
         <li>Einordnen, Priorisieren, Zusammenfassen, Übersetzen</li>
@@ -713,7 +760,7 @@ Erwartete Antwort:
       </ul>
     </div>
     <div class="karte schlecht">
-      <h2>Nicht geeignet</h2>
+      <h2><span class="abzeichen"><svg class="icon"><use href="#i-x"/></svg></span>Nicht geeignet</h2>
       <ul>
         <li>Entscheidungen mit Verantwortung: Freigaben, Berechtigungen, Changes</li>
         <li>Sicherheitsvorfälle und P1-Ausfälle</li>
@@ -732,9 +779,9 @@ Erwartete Antwort:
 <section class="folie" data-sprecher="Technik">
   <div class="kapitel">PS2 · Voraussetzungen</div>
   <h1>Was muss erfüllt sein, damit KI im Support funktioniert?</h1>
-  <div class="inhalt spalten-3">
+  <div class="inhalt spalten-3 gestaffelt zentriert">
     <div class="karte">
-      <h2>Organisatorisch</h2>
+      <h2><span class="abzeichen"><svg class="icon"><use href="#i-team"/></svg></span>Organisatorisch</h2>
       <ul>
         <li>Gepflegte Wissensdatenbank – die KI ist nur so gut wie ihre Quellen</li>
         <li>Klare Kategorien und Prioritätsregeln</li>
@@ -742,7 +789,7 @@ Erwartete Antwort:
       </ul>
     </div>
     <div class="karte">
-      <h2>Rechtlich</h2>
+      <h2><span class="abzeichen"><svg class="icon"><use href="#i-dokument"/></svg></span>Rechtlich</h2>
       <ul>
         <li>DSGVO: Datenminimierung, Personendaten entfernen</li>
         <li>Auftragsverarbeitungsvertrag (AVV) mit dem Anbieter</li>
@@ -750,7 +797,7 @@ Erwartete Antwort:
       </ul>
     </div>
     <div class="karte">
-      <h2>Technisch</h2>
+      <h2><span class="abzeichen"><svg class="icon"><use href="#i-server"/></svg></span>Technisch</h2>
       <ul>
         <li>Ticketsystem mit API oder Webhooks</li>
         <li>Backend-Dienst, API-Schlüssel sicher gespeichert</li>
@@ -764,14 +811,22 @@ Erwartete Antwort:
 
 <!-- ============================== Ergebnisse und Demo ============================== -->
 
+<section class="folie kapitel-folie" data-kapitel="Ergebnisse & Demo" data-sprecher="Alle">
+  <div class="nummer">04</div>
+  <h1>Ergebnisse und Live-Demo</h1>
+  <ul class="gestaffelt"><li>KPIs auf einen Blick</li><li>Nächste Schritte</li><li>Live-Demo</li></ul>
+  <div class="fuss"><span>Kapitel 04</span><span class="seitenzahl"></span></div>
+  <aside class="notizen">Letzter Block: Was haben wir erreicht? Danach zeigen wir das Programm live.</aside>
+</section>
+
 <section class="folie" data-sprecher="Alle">
   <div class="kapitel">Ergebnisse</div>
   <h1>Ergebnisse auf einen Blick</h1>
   <div class="inhalt">
-    <div class="spalten-4" id="kacheln-ergebnis"></div>
-    <div class="spalten" style="margin-top:18px">
+    <div class="spalten-4 gestaffelt" id="kacheln-ergebnis"></div>
+    <div class="spalten gestaffelt" style="margin-top:18px">
       <div class="karte">
-        <h3>Umgesetzt</h3>
+        <h3><span class="abzeichen"><svg class="icon"><use href="#i-check"/></svg></span>Umgesetzt</h3>
         <ul style="margin:0">
           <li>Support-Struktur mit drei Levels und Monitoring</li>
           <li>3 EPKs: Serviceanfrage, Change Management, KI-Vorbereitung</li>
@@ -780,7 +835,7 @@ Erwartete Antwort:
         </ul>
       </div>
       <div class="karte akzent">
-        <h3>Nächste Schritte</h3>
+        <h3><span class="abzeichen"><svg class="icon"><use href="#i-hoch"/></svg></span>Nächste Schritte</h3>
         <p id="text-naechste-schritte" style="margin:0"></p>
       </div>
     </div>
@@ -792,9 +847,9 @@ Erwartete Antwort:
 <section class="folie" data-sprecher="Technik">
   <div class="kapitel">Live-Demo</div>
   <h1>Live-Demo: Ticketsystem mit KI im 1st Level</h1>
-  <div class="inhalt spalten">
+  <div class="inhalt spalten gestaffelt">
     <div class="karte">
-      <h2>Ablauf</h2>
+      <h2><span class="abzeichen"><svg class="icon"><use href="#i-start"/></svg></span>Ablauf</h2>
       <ol>
         <li><strong>2</strong> Ticket erfassen: Beispielticket <code>T-003</code> (Drucker)</li>
         <li><strong>4</strong> Mit KI vorbereiten: Text ohne Namen, Vorschlag von Codex</li>
@@ -806,7 +861,7 @@ Erwartete Antwort:
     </div>
     <div>
       <div class="karte akzent">
-        <h3>Worauf achten?</h3>
+        <h3><span class="abzeichen"><svg class="icon"><use href="#i-auge"/></svg></span>Worauf achten?</h3>
         <ul style="margin:0">
           <li>Der Name verschwindet, bevor die KI das Ticket sieht</li>
           <li>Die Quelle steht dabei: „Codex“ oder „Schlüsselwortsuche“</li>
@@ -834,7 +889,7 @@ Erwartete Antwort:
 
 <div id="zoom"><img alt="Vergrößerte EPK"></div>
 <div id="notizen"></div>
-<div id="hilfe">← → blättern · N Notizen · F Vollbild</div>
+<div id="hilfe">← → blättern · N Sprechernotizen · F Vollbild · Klick auf EPK vergrößert</div>
 
 <script src="generiert/daten.js"></script>
 <script src="js/praesentation.js"></script>
