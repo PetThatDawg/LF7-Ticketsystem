@@ -138,6 +138,9 @@ strong { color: var(--navy); }
 .spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
 .spalten-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
 .spalten-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: start; }
+.kpi-uebersicht .kachel { box-shadow: none; border: none; padding: 0 0 10px; margin-bottom: 10px; border-bottom: 1px solid var(--linie); border-radius: 0; }
+.kpi-uebersicht p { margin: 0 0 7px; font-size: 14.5px; }
+.kpi-uebersicht .hebel { margin: 10px 0 0; padding: 8px 10px; background: var(--akzent-hell); border-radius: 8px; }
 .breit-schmal { display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px; align-items: start; }
 .breit-schmal > .epk-rahmen { align-self: stretch; }
 .gleich-hoch { align-items: stretch; }

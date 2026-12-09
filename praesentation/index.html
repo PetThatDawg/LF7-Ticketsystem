@@ -51,12 +51,12 @@
     <nav class="agenda gestaffelt">
       <a class="agenda-eintrag" data-sprung="ausgangssituation">
         <span class="agenda-nummer">00</span>
-        <span class="agenda-text"><strong>Einstieg</strong><span>Ausgangssituation · Vorgehen</span></span>
+        <span class="agenda-text"><strong>Einstieg</strong><span>Ausgangssituation</span></span>
         <span class="agenda-seite"></span>
       </a>
       <a class="agenda-eintrag" data-sprung="kapitel-prozesse">
         <span class="agenda-nummer">01</span>
-        <span class="agenda-text"><strong>Support-Struktur und Prozesse</strong><span>Ticketanalyse · 1st, 2nd, 3rd Level · EPKs · Change Management</span></span>
+        <span class="agenda-text"><strong>Support-Struktur und Prozesse</strong><span>1st, 2nd, 3rd Level · EPKs · Change Management</span></span>
         <span class="agenda-seite"></span>
       </a>
       <a class="agenda-eintrag" data-sprung="kapitel-kpis">
@@ -76,7 +76,7 @@
       </a>
       <a class="agenda-eintrag anhang" data-sprung="anhang-glossar">
         <span class="agenda-nummer">A</span>
-        <span class="agenda-text"><strong>Anhang: Glossar</strong><span>Begriffe zu EPK · SLA, KPIs und ITIL</span></span>
+        <span class="agenda-text"><strong>Anhang: Glossar und Backup</strong><span>Glossar · Ticketanalyse · EPK-Modellierungsregeln · KPI-Details</span></span>
         <span class="agenda-seite"></span>
       </a>
     </nav>
@@ -114,64 +114,14 @@
   <aside class="notizen">Die IT-Solution GmbH bietet IT-Services an. Kunden verlangen garantierte Qualität im SLA. Dafür braucht es eine klare Support-Struktur, definierte Prozesse und messbare Kennzahlen. Als Material haben wir 50 echte Beispieltickets bekommen – die nutzen wir durchgehend.</aside>
 </section>
 
-<section class="folie" data-sprecher="Prozess">
-  <div class="kapitel">Vorgehen</div>
-  <h1>Unser Weg zur Lösung</h1>
-  <div class="inhalt mittig">
-    <div class="ablauf gestaffelt">
-      <div class="schritt"><strong>1 · Tickets analysieren</strong>50 Lehrer-Tickets und 3 Monitoring-Alarme eingeordnet</div>
-      <div class="pfeil">→</div>
-      <div class="schritt"><strong>2 · Support-Struktur</strong>1st, 2nd, 3rd Level mit klaren Aufgaben</div>
-      <div class="pfeil">→</div>
-      <div class="schritt"><strong>3 · Prozesse als EPK</strong>Serviceanfrage, Change Management</div>
-      <div class="pfeil">→</div>
-      <div class="schritt"><strong>4 · SLA und KPIs</strong>Fristen, Ziele, drei Kennzahlen</div>
-      <div class="pfeil">→</div>
-      <div class="schritt ki"><strong>5 · KI-Konzept</strong>Auswahl, Integration, Prompts, Qualität</div>
-      <div class="pfeil">→</div>
-      <div class="schritt mensch"><strong>6 · Demo</strong>Ticketsystem mit KI, live</div>
-    </div>
-    <div class="spalten gestaffelt" style="margin-top:34px">
-      <div class="karte akzent">
-        <h3><span class="abzeichen"><svg class="icon"><use href="#i-messen"/></svg></span>Ein roter Faden</h3>
-        <p>Unser Ticketsystem (Python, SQLite) berechnet die KPIs mit <code>kennzahlen.py</code> aus der Datenbank – dieselben Daten, die wir am Ende live zeigen.</p>
-      </div>
-      <div class="karte hinweis">
-        <h3><span class="abzeichen"><svg class="icon"><use href="#i-warnung"/></svg></span>Ehrlich gekennzeichnet</h3>
-        <p>Die Tickets stammen aus der Aufgabe. Bearbeitungszeiten und Bewertungen sind <strong>simulierte Beispieldaten</strong> (reproduzierbar), weil es keinen echten Betrieb gibt.</p>
-      </div>
-    </div>
-  </div>
-  <div class="fuss"><span>Vorgehen</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Wir sind von außen nach innen vorgegangen: Was kommt vom Kunden rein (Tickets)? Wer bearbeitet es (Struktur)? Wie läuft es ab (EPK)? Wie messen wir Qualität (SLA, KPIs)? Wie hilft KI? Wichtig: Die Zeiten sind simuliert – das sagen wir offen.</aside>
-</section>
-
 <!-- ============================== PS1: Struktur ============================== -->
 
 <section class="folie kapitel-folie" id="kapitel-prozesse" data-kapitel="Prozesse" data-sprecher="Prozess">
   <div class="nummer">01</div>
   <h1>Support-Struktur und Prozesse</h1>
-  <ul class="gestaffelt"><li>Analyse der Tickets</li><li>1st, 2nd und 3rd Level</li><li>EPK Serviceanfrage</li><li>Change Management</li><li>Modellierungsregeln</li></ul>
+  <ul class="gestaffelt"><li>1st, 2nd und 3rd Level</li><li>EPK Serviceanfrage</li><li>Change Management</li></ul>
   <div class="fuss"><span>Kapitel 01</span><span class="seitenzahl"></span></div>
   <aside class="notizen">Erster großer Block: Wer bearbeitet was, und wie läuft eine Serviceanfrage ab?</aside>
-</section>
-
-<section class="folie" data-sprecher="Prozess">
-  <div class="kapitel">PS1 · Analyse</div>
-  <h1>Was steckt in den Tickets?</h1>
-  <div class="inhalt spalten">
-    <div class="karte">
-      <h3>Tickets je Support-Level</h3><div id="diagramm-level" class="balken-diagramm"></div>
-      <h3 style="margin-top:16px">Tickets je Art (ITIL)</h3><div id="diagramm-typ" class="balken-diagramm"></div>
-      <h3 style="margin-top:16px">Tickets je Eingangskanal</h3><div id="diagramm-quelle" class="balken-diagramm"></div>
-    </div>
-    <div class="karte"><h3>Tickets je Kategorie</h3><div id="diagramm-kategorie" class="balken-diagramm"></div></div>
-  </div>
-  <div class="karte akzent" style="margin-top:16px">
-    <p id="text-analyse" style="margin:0"></p>
-  </div>
-  <div class="fuss"><span>Quelle: daten/tickets.json, ausgewertet von servicedesk.py</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Jedes Ticket haben wir einem Level, einer Art und einer Priorität zugeordnet (Soll-Zuordnung). Incident = Störung, Service Request = Standardanfrage, Change = Änderung. Die drei Monitoring-Alarme haben wir ergänzt, weil die Aufgabe Monitoring als Ticketquelle verlangt.</aside>
 </section>
 
 <section class="folie" data-sprecher="Prozess">
@@ -226,7 +176,7 @@
     </div>
   </div>
   <div class="fuss"><span>Erweiterte EPK (eEPK), Notation nach ARIS</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Der ganze Prozess auf einen Blick – zum Erklären auf die EPK klicken. Die gestrichelten Rahmen zeigen die Support-Level; sie sind nur eine Lesehilfe, in der EPK selbst zeigen die Organisationseinheiten, wer die Funktion ausführt.
+  <aside class="notizen">Der ganze Prozess auf einen Blick – zum Erklären auf die EPK klicken. Modellierungsregeln und ITIL-Bezug stehen als Backup im Anhang. Die gestrichelten Rahmen zeigen die Support-Level; sie sind nur eine Lesehilfe, in der EPK selbst zeigen die Organisationseinheiten, wer die Funktion ausführt.
 1) Eingang: Zwei Startereignisse, verbunden mit XOR – Kunde oder Monitoring, beides landet im selben Ticketsystem. Nach dem Priorisieren entscheidet ein XOR: P1 geht sofort zum 3rd Level, alles andere bearbeitet zuerst der 1st Level mit der Wissensdatenbank.
 2) Eskalation: Jede Entscheidung trifft eine Funktion, nie ein Ereignis – deshalb steht vor jedem XOR-Split eine Funktion. Der P1-Weg und der Weg aus dem 2nd Level laufen über ein XOR in den 3rd Level.
 3) Abschluss: Braucht die Lösung eine Änderung an Prozessen oder Infrastruktur, verweist der Prozesswegweiser auf den Teilprozess Change Management. Am Ende teilt immer der 1st Level die Lösung mit, holt die Bestätigung ein und dokumentiert – deshalb taucht der 1st-Level-Rahmen oben und unten auf (Single Point of Contact).</aside>
@@ -258,40 +208,6 @@
   <aside class="notizen">Die Aufgabe verlangt ausdrücklich die Wirtschaftlichkeitsprüfung. Wir haben sie als eigene Funktion modelliert, verantwortlich ist das Change Advisory Board. Abgelehnte Changes enden nicht im Nichts: Es gibt einen dokumentierten Workaround. Rechnung bitte einmal laut vorrechnen.
 Die Zahlen sind Annahmen für das Beispiel: 500 Tickets pro Monat, 6 Minuten Ersparnis pro Ticket durch einheitliche Erfassung, 50 € pro Stunde als interner Kostensatz (Lohn plus Nebenkosten), 650 € pro Monat für Lizenzen, Betrieb und Wartung, 6.500 € einmalig für Einführung, Einrichtung und Schulung. Im echten Change werden sie im Pilot gemessen – dafür ist das Review da.
 CAB = Change Advisory Board: Change Manager, Expert:innen aus dem 3rd Level und Vertretung des Fachbereichs bewerten den Change gemeinsam.</aside>
-</section>
-
-<section class="folie" data-sprecher="Prozess">
-  <div class="kapitel">PS1 · EPK · Qualität</div>
-  <h1>Modellierungsregeln, die wir eingehalten haben</h1>
-  <div class="inhalt spalten">
-    <table>
-      <tr><th>Regel</th><th>Umsetzung in unseren EPKs</th></tr>
-      <tr><td>Ereignis-Funktion-Wechsel</td><td>Nie zwei Funktionen oder zwei Ereignisse direkt hintereinander</td></tr>
-      <tr><td>Ereignisse = Zustände</td><td>„Ticket ist erfasst“, nicht „Ticket erfassen“</td></tr>
-      <tr><td>Entscheidung nur nach Funktion</td><td>Jeder XOR-Split folgt auf eine Funktion</td></tr>
-      <tr><td>Passende Konnektoren</td><td>XOR, weil immer genau ein Weg gilt; Zusammenführung mit demselben Typ</td></tr>
-      <tr><td>Start und Ende</td><td>Prozess beginnt und endet mit Ereignissen</td></tr>
-      <tr><td>Verantwortung</td><td>Jede Funktion hat eine Organisationseinheit</td></tr>
-      <tr><td>Saubere Darstellung</td><td>Keine gekreuzten Pfeile, einheitliche Größen und Farben</td></tr>
-    </table>
-    <div>
-      <div class="karte">
-        <h3>Branchenstandard ITIL</h3>
-        <ul>
-          <li>Service Desk als Single Point of Contact</li>
-          <li>Incident, Service Request und Change getrennt</li>
-          <li>Priorität aus Auswirkung und Dringlichkeit</li>
-          <li>Change Advisory Board für Änderungen</li>
-          <li>Wissensdatenbank wächst mit jedem Ticket</li>
-        </ul>
-      </div>
-      <div class="karte hinweis" style="margin-top:14px">
-        <p style="margin:0"><strong>Bewusst weggelassen:</strong> Wiedereröffnen eines Tickets und SLA-Warnung bei 75 % der Frist laufen im Ticketsystem automatisch und würden die EPK unnötig verkomplizieren.</p>
-      </div>
-    </div>
-  </div>
-  <div class="fuss"><span>EPKs erzeugt mit werkzeuge/erzeuge_epk.py</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Diese Folie zeigt, dass wir die Regeln kennen. Typischer Fehler: Entscheidung direkt nach einem Ereignis – ein Ereignis ist ein Zustand und kann nicht entscheiden. Das Weglassen von Details war eine bewusste Entscheidung für Lesbarkeit.</aside>
 </section>
 
 <!-- ============================== PS1: SLA und KPIs ============================== -->
@@ -343,87 +259,36 @@ CAB = Change Advisory Board: Change Manager, Expert:innen aus dem 3rd Level und 
 </section>
 
 <section class="folie" data-sprecher="Prozess">
-  <div class="kapitel">PS1 · KPI 1 von 3</div>
-  <h1>SLA-Einhaltungsquote</h1>
-  <div class="inhalt breit-schmal">
-    <div>
-      <div class="karte">
-        <p><strong>Definition:</strong> Anteil der Tickets, bei denen Erstreaktion <em>und</em> Lösung innerhalb der Frist ihrer Priorität lagen.</p>
-        <p><strong>Formel:</strong> Tickets in Frist ÷ abgeschlossene Tickets × 100</p>
-        <p><strong>Datenquelle:</strong> Zeitstempel im Ticketsystem – automatisch, ohne Zusatzaufwand</p>
-        <p style="margin:0"><strong>Ziel:</strong> mind. <span class="ziel-sla"></span> % je Monat</p>
-      </div>
-      <div class="karte" style="margin-top:12px">
-        <h3>Ergebnis je Priorität</h3>
-        <div id="diagramm-sla" class="balken-diagramm"></div>
-      </div>
+  <div class="kapitel">PS1 · KPIs</div>
+  <h1>Drei KPIs für das SLA</h1>
+  <div class="inhalt spalten-3 gestaffelt kpi-uebersicht">
+    <div class="karte">
+      <div id="kpi-sla"></div>
+      <p><strong>Definition:</strong> Anteil der Tickets, bei denen Erstreaktion <em>und</em> Lösung in der Frist ihrer Priorität lagen.</p>
+      <p><strong>Formel:</strong> Tickets in Frist ÷ abgeschlossene Tickets × 100</p>
+      <p><strong>Daten:</strong> Zeitstempel im Ticketsystem</p>
+      <p class="hebel"><strong>Hebel:</strong> Warnung bei 75 % der Frist, Self-Service für Standardanfragen, KI-Entwürfe</p>
     </div>
-    <div>
-      <div id="kachel-sla"></div>
-      <div class="karte akzent" style="margin-top:12px">
-        <h3>Was tun wir damit?</h3>
-        <p id="text-sla" style="margin:0"></p>
-      </div>
+    <div class="karte">
+      <div id="kpi-fcr"></div>
+      <p><strong>Definition:</strong> Anteil der Tickets, die der 1st Level beim ersten Kontakt löst – ohne Weiterleitung.</p>
+      <p><strong>Formel:</strong> beim Erstkontakt gelöste ÷ abgeschlossene Tickets × 100</p>
+      <p><strong>Daten:</strong> Feld „beim Erstkontakt gelöst“, gesetzt beim Schließen</p>
+      <p class="hebel"><strong>Hebel:</strong> bessere Wissensartikel, Schulung, KI-Entwürfe im 1st Level</p>
     </div>
-  </div>
-  <div class="fuss"><span>Simulierte Beispieldaten · berechnet in kennzahlen.py</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Das ist die zentrale Kennzahl des SLA: Sie misst genau das, was wir dem Kunden garantieren. Wichtig ist die Aufteilung nach Priorität – die Gesamtquote allein versteckt, wo das Problem liegt.</aside>
-</section>
-
-<section class="folie" data-sprecher="Prozess">
-  <div class="kapitel">PS1 · KPI 2 von 3</div>
-  <h1>First Contact Resolution (FCR)</h1>
-  <div class="inhalt breit-schmal">
-    <div>
-      <div class="karte">
-        <p><strong>Definition:</strong> Anteil der Tickets, die der 1st Level beim ersten Kontakt löst – ohne Weiterleitung und ohne Rückruf.</p>
-        <p><strong>Formel:</strong> beim Erstkontakt gelöste Tickets ÷ abgeschlossene Tickets × 100</p>
-        <p><strong>Datenquelle:</strong> Feld „beim Erstkontakt gelöst“ im Ticketsystem, gesetzt beim Schließen</p>
-        <p style="margin:0"><strong>Ziel:</strong> mind. <span class="ziel-fcr"></span> % je Monat</p>
-      </div>
-      <div class="karte" style="margin-top:12px">
-        <h3>Gesamt und nur 1st-Level-Tickets</h3>
-        <div id="diagramm-fcr" class="balken-diagramm"></div>
-      </div>
-    </div>
-    <div>
-      <div id="kachel-fcr"></div>
-      <div class="karte akzent" style="margin-top:12px">
-        <h3>Was tun wir damit?</h3>
-        <p id="text-fcr" style="margin:0"></p>
-      </div>
+    <div class="karte">
+      <div id="kpi-csat"></div>
+      <p><strong>Definition:</strong> Anteil positiver Bewertungen (4 oder 5 von 5 Sternen) nach dem Ticketabschluss.</p>
+      <p><strong>Formel:</strong> Bewertungen mit 4 oder 5 ÷ alle Bewertungen × 100</p>
+      <p><strong>Daten:</strong> automatische Kurzumfrage beim Schließen</p>
+      <p class="hebel"><strong>Hebel:</strong> negative Bewertungen nachfassen, Rücklaufquote mit angeben</p>
     </div>
   </div>
-  <div class="fuss"><span>Simulierte Beispieldaten · berechnet in kennzahlen.py</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">FCR ist die Kennzahl für Effizienz: Jede Weiterleitung kostet Zeit und Geld. Der 1st Level kann sie direkt beeinflussen – mit besseren Wissensartikeln, Schulung und der KI-Unterstützung aus PS2.</aside>
-</section>
-
-<section class="folie" data-sprecher="Prozess">
-  <div class="kapitel">PS1 · KPI 3 von 3</div>
-  <h1>Kundenzufriedenheit (CSAT)</h1>
-  <div class="inhalt breit-schmal">
-    <div>
-      <div class="karte">
-        <p><strong>Definition:</strong> Anteil positiver Bewertungen (4 oder 5 von 5 Sternen) nach dem Ticketabschluss.</p>
-        <p><strong>Formel:</strong> Bewertungen mit 4 oder 5 ÷ alle abgegebenen Bewertungen × 100</p>
-        <p><strong>Datenquelle:</strong> automatische Kurzumfrage (eine Frage) beim Schließen des Tickets</p>
-        <p style="margin:0"><strong>Ziel:</strong> mind. <span class="ziel-csat"></span> % je Monat</p>
-      </div>
-      <div class="karte" style="margin-top:12px">
-        <h3>Verteilung der Bewertungen</h3>
-        <div id="diagramm-csat" class="balken-diagramm"></div>
-      </div>
-    </div>
-    <div>
-      <div id="kachel-csat"></div>
-      <div class="karte akzent" style="margin-top:12px">
-        <h3>Was tun wir damit?</h3>
-        <p id="text-csat" style="margin:0"></p>
-      </div>
-    </div>
-  </div>
-  <div class="fuss"><span>Simulierte Beispieldaten · berechnet in kennzahlen.py</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">SLA und FCR messen intern, CSAT misst die Sicht des Kunden. Schwäche: Nicht alle antworten auf die Umfrage – die Rücklaufquote muss man mit angeben, sonst ist die Kennzahl verzerrt.</aside>
+  <div class="fuss"><span>Simulierte Beispieldaten · berechnet in kennzahlen.py · Details je KPI im Anhang</span><span class="seitenzahl"></span></div>
+  <aside class="notizen">Drei KPIs, die sich ergänzen: SLA-Einhaltung misst, was wir vertraglich garantieren (Vertrag), FCR die Effizienz im 1st Level, CSAT die Sicht der Kund:innen.
+Ehrlich: Die Tickets stammen aus der Aufgabe, Bearbeitungszeiten und Bewertungen sind simuliert. Es geht darum zu zeigen, wie die Kennzahlen berechnet werden und was wir bei einer Zielverfehlung tun.
+SLA: Am schwächsten ist P4 – dringendere Tickets verdrängen Standardanfragen. FCR: Gesamt niedrig, weil die Aufgabe viele komplexe Tickets enthält; bei den 1st-Level-Tickets liegt sie deutlich höher. CSAT: Ziel erreicht; Rücklaufquote beachten.
+Details mit Diagrammen je KPI: Backup-Folien im Anhang.</aside>
 </section>
 
 <section class="folie" data-sprecher="Prozess">
@@ -946,6 +811,142 @@ Rechts bewusst keine erfundenen „Nachher“-Zahlen: Die Simulation bildet die 
   </div>
   <div class="fuss"><span>Glossar</span><span class="seitenzahl"></span></div>
   <aside class="notizen">Häufige Prüfungsfrage: Unterschied Incident und Service Request. Incident = etwas ist kaputt. Service Request = ich möchte etwas Standardmäßiges haben.</aside>
+</section>
+
+<section class="folie" data-sprecher="Prozess">
+  <div class="kapitel">Anhang · Backup · Ticketanalyse</div>
+  <h1>Was steckt in den Tickets?</h1>
+  <div class="inhalt spalten">
+    <div class="karte">
+      <h3>Tickets je Support-Level</h3><div id="diagramm-level" class="balken-diagramm"></div>
+      <h3 style="margin-top:16px">Tickets je Art (ITIL)</h3><div id="diagramm-typ" class="balken-diagramm"></div>
+      <h3 style="margin-top:16px">Tickets je Eingangskanal</h3><div id="diagramm-quelle" class="balken-diagramm"></div>
+    </div>
+    <div class="karte"><h3>Tickets je Kategorie</h3><div id="diagramm-kategorie" class="balken-diagramm"></div></div>
+  </div>
+  <div class="karte akzent" style="margin-top:16px">
+    <p id="text-analyse" style="margin:0"></p>
+  </div>
+  <div class="fuss"><span>Quelle: daten/tickets.json, ausgewertet von servicedesk.py</span><span class="seitenzahl"></span></div>
+  <aside class="notizen">Backup: nur bei Fragen zeigen. Die Tickets stammen aus der Aufgabe; Bearbeitungszeiten und Bewertungen sind simulierte Beispieldaten (reproduzierbar, Seed 2026), weil es keinen echten Betrieb gibt. Jedes Ticket haben wir einem Level, einer Art und einer Priorität zugeordnet (Soll-Zuordnung). Incident = Störung, Service Request = Standardanfrage, Change = Änderung. Die drei Monitoring-Alarme haben wir ergänzt, weil die Aufgabe Monitoring als Ticketquelle verlangt.</aside>
+</section>
+
+<section class="folie" data-sprecher="Prozess">
+  <div class="kapitel">Anhang · Backup · EPK-Modellierung</div>
+  <h1>Modellierungsregeln, die wir eingehalten haben</h1>
+  <div class="inhalt spalten">
+    <table>
+      <tr><th>Regel</th><th>Umsetzung in unseren EPKs</th></tr>
+      <tr><td>Ereignis-Funktion-Wechsel</td><td>Nie zwei Funktionen oder zwei Ereignisse direkt hintereinander</td></tr>
+      <tr><td>Ereignisse = Zustände</td><td>„Ticket ist erfasst“, nicht „Ticket erfassen“</td></tr>
+      <tr><td>Entscheidung nur nach Funktion</td><td>Jeder XOR-Split folgt auf eine Funktion</td></tr>
+      <tr><td>Passende Konnektoren</td><td>XOR, weil immer genau ein Weg gilt; Zusammenführung mit demselben Typ</td></tr>
+      <tr><td>Start und Ende</td><td>Prozess beginnt und endet mit Ereignissen</td></tr>
+      <tr><td>Verantwortung</td><td>Jede Funktion hat eine Organisationseinheit</td></tr>
+      <tr><td>Saubere Darstellung</td><td>Keine gekreuzten Pfeile, einheitliche Größen und Farben</td></tr>
+    </table>
+    <div>
+      <div class="karte">
+        <h3>Branchenstandard ITIL</h3>
+        <ul>
+          <li>Service Desk als Single Point of Contact</li>
+          <li>Incident, Service Request und Change getrennt</li>
+          <li>Priorität aus Auswirkung und Dringlichkeit</li>
+          <li>Change Advisory Board für Änderungen</li>
+          <li>Wissensdatenbank wächst mit jedem Ticket</li>
+        </ul>
+      </div>
+      <div class="karte hinweis" style="margin-top:14px">
+        <p style="margin:0"><strong>Bewusst weggelassen:</strong> Wiedereröffnen eines Tickets und SLA-Warnung bei 75 % der Frist laufen im Ticketsystem automatisch und würden die EPK unnötig verkomplizieren.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fuss"><span>EPKs erzeugt mit werkzeuge/erzeuge_epk.py</span><span class="seitenzahl"></span></div>
+  <aside class="notizen">Diese Folie zeigt, dass wir die Regeln kennen. Typischer Fehler: Entscheidung direkt nach einem Ereignis – ein Ereignis ist ein Zustand und kann nicht entscheiden. Das Weglassen von Details war eine bewusste Entscheidung für Lesbarkeit.</aside>
+</section>
+
+<section class="folie" data-sprecher="Prozess">
+  <div class="kapitel">Anhang · Backup · KPI 1 von 3</div>
+  <h1>SLA-Einhaltungsquote</h1>
+  <div class="inhalt breit-schmal">
+    <div>
+      <div class="karte">
+        <p><strong>Definition:</strong> Anteil der Tickets, bei denen Erstreaktion <em>und</em> Lösung innerhalb der Frist ihrer Priorität lagen.</p>
+        <p><strong>Formel:</strong> Tickets in Frist ÷ abgeschlossene Tickets × 100</p>
+        <p><strong>Datenquelle:</strong> Zeitstempel im Ticketsystem – automatisch, ohne Zusatzaufwand</p>
+        <p style="margin:0"><strong>Ziel:</strong> mind. <span class="ziel-sla"></span> % je Monat</p>
+      </div>
+      <div class="karte" style="margin-top:12px">
+        <h3>Ergebnis je Priorität</h3>
+        <div id="diagramm-sla" class="balken-diagramm"></div>
+      </div>
+    </div>
+    <div>
+      <div id="kachel-sla"></div>
+      <div class="karte akzent" style="margin-top:12px">
+        <h3>Was tun wir damit?</h3>
+        <p id="text-sla" style="margin:0"></p>
+      </div>
+    </div>
+  </div>
+  <div class="fuss"><span>Simulierte Beispieldaten · berechnet in kennzahlen.py</span><span class="seitenzahl"></span></div>
+  <aside class="notizen">Das ist die zentrale Kennzahl des SLA: Sie misst genau das, was wir dem Kunden garantieren. Wichtig ist die Aufteilung nach Priorität – die Gesamtquote allein versteckt, wo das Problem liegt.</aside>
+</section>
+
+<section class="folie" data-sprecher="Prozess">
+  <div class="kapitel">Anhang · Backup · KPI 2 von 3</div>
+  <h1>First Contact Resolution (FCR)</h1>
+  <div class="inhalt breit-schmal">
+    <div>
+      <div class="karte">
+        <p><strong>Definition:</strong> Anteil der Tickets, die der 1st Level beim ersten Kontakt löst – ohne Weiterleitung und ohne Rückruf.</p>
+        <p><strong>Formel:</strong> beim Erstkontakt gelöste Tickets ÷ abgeschlossene Tickets × 100</p>
+        <p><strong>Datenquelle:</strong> Feld „beim Erstkontakt gelöst“ im Ticketsystem, gesetzt beim Schließen</p>
+        <p style="margin:0"><strong>Ziel:</strong> mind. <span class="ziel-fcr"></span> % je Monat</p>
+      </div>
+      <div class="karte" style="margin-top:12px">
+        <h3>Gesamt und nur 1st-Level-Tickets</h3>
+        <div id="diagramm-fcr" class="balken-diagramm"></div>
+      </div>
+    </div>
+    <div>
+      <div id="kachel-fcr"></div>
+      <div class="karte akzent" style="margin-top:12px">
+        <h3>Was tun wir damit?</h3>
+        <p id="text-fcr" style="margin:0"></p>
+      </div>
+    </div>
+  </div>
+  <div class="fuss"><span>Simulierte Beispieldaten · berechnet in kennzahlen.py</span><span class="seitenzahl"></span></div>
+  <aside class="notizen">FCR ist die Kennzahl für Effizienz: Jede Weiterleitung kostet Zeit und Geld. Der 1st Level kann sie direkt beeinflussen – mit besseren Wissensartikeln, Schulung und der KI-Unterstützung aus PS2.</aside>
+</section>
+
+<section class="folie" data-sprecher="Prozess">
+  <div class="kapitel">Anhang · Backup · KPI 3 von 3</div>
+  <h1>Kundenzufriedenheit (CSAT)</h1>
+  <div class="inhalt breit-schmal">
+    <div>
+      <div class="karte">
+        <p><strong>Definition:</strong> Anteil positiver Bewertungen (4 oder 5 von 5 Sternen) nach dem Ticketabschluss.</p>
+        <p><strong>Formel:</strong> Bewertungen mit 4 oder 5 ÷ alle abgegebenen Bewertungen × 100</p>
+        <p><strong>Datenquelle:</strong> automatische Kurzumfrage (eine Frage) beim Schließen des Tickets</p>
+        <p style="margin:0"><strong>Ziel:</strong> mind. <span class="ziel-csat"></span> % je Monat</p>
+      </div>
+      <div class="karte" style="margin-top:12px">
+        <h3>Verteilung der Bewertungen</h3>
+        <div id="diagramm-csat" class="balken-diagramm"></div>
+      </div>
+    </div>
+    <div>
+      <div id="kachel-csat"></div>
+      <div class="karte akzent" style="margin-top:12px">
+        <h3>Was tun wir damit?</h3>
+        <p id="text-csat" style="margin:0"></p>
+      </div>
+    </div>
+  </div>
+  <div class="fuss"><span>Simulierte Beispieldaten · berechnet in kennzahlen.py</span><span class="seitenzahl"></span></div>
+  <aside class="notizen">SLA und FCR messen intern, CSAT misst die Sicht des Kunden. Schwäche: Nicht alle antworten auf die Umfrage – die Rücklaufquote muss man mit angeben, sonst ist die Kennzahl verzerrt.</aside>
 </section>
 
 </main>

@@ -307,6 +307,11 @@ function fuelleDiagramme(bericht) {
     `Rücklaufquote: ${ruecklauf} %. Jede Bewertung mit 1–3 Sternen löst einen Rückruf aus; ` +
     `Ursachen fließen in Schulung und Wissensartikel.`);
 
+  // KPI-Übersicht: dieselben Werte noch einmal als Kacheln nebeneinander
+  kachel("kpi-sla", "SLA-Einhaltung", sla.quote, ziele.sla_einhaltung_prozent);
+  kachel("kpi-fcr", "First Contact Resolution", fcr.quote, ziele.fcr_prozent);
+  kachel("kpi-csat", "Kundenzufriedenheit", csat.quote, ziele.csat_prozent);
+
   // Trefferquote der KI bzw. der Schlüsselwortsuche
   const treffer = bericht.trefferquote;
   // Je Merkmal stehen Codex und Schlüsselwortsuche direkt untereinander.
