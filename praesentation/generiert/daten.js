@@ -83,6 +83,13 @@ window.BERICHT = {
   "changes": 5,
   "trefferquote": [
     {
+      "quelle": "Codex",
+      "anzahl": 53,
+      "kategorie": 96.2,
+      "level": 69.8,
+      "prioritaet": 92.5
+    },
+    {
       "quelle": "Schlüsselwortsuche",
       "anzahl": 53,
       "kategorie": 81.1,
@@ -90,5 +97,5 @@ window.BERICHT = {
       "prioritaet": 56.6
     }
   ],
-  "erstellt": "08.12. 11:03"
+  "erstellt": "09.12. 10:32"
 };
