@@ -9,6 +9,7 @@ SLA mit drei KPIs (Pflichtschwerpunkt 1) und ein Ticketsystem mit KI im 1st Leve
   Als PDF: im Browser drucken, „Als PDF speichern“, Hintergrundgrafiken an.
 - **EPKs:** [`praesentation/generiert/epk/`](praesentation/generiert/epk/) – erzeugt mit `python werkzeuge/erzeuge_epk.py`
 - **Demo:** `servicedesk.py` (unter Windows: Doppelklick auf `Demo starten.cmd`)
+- **Live-Demo im Fachgespräch:** Drehbuch und Checkliste in [`docs/live-demo.md`](docs/live-demo.md)
 
 ## Aufbau
 
@@ -23,6 +24,7 @@ SLA mit drei KPIs (Pflichtschwerpunkt 1) und ein Ticketsystem mit KI im 1st Leve
 | `praesentation/` | Folien: `index.html`, `css/`, `js/` (von Hand gepflegt) |
 | `praesentation/generiert/` | `daten.js` und `epk/*.svg` – erzeugt, **nie von Hand ändern** |
 | `werkzeuge/` | `erzeuge_epk.py`: zeichnet die EPKs |
+| `docs/` | `live-demo.md`: Drehbuch für die Live-Demo |
 | `tests/` | Tests mit pytest |
 | `archiv/` | Erster Stand: regelbasierter Chatbot und Kurznotizen |
 
