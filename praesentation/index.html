@@ -615,10 +615,12 @@ Antworte mit genau einem JSON-Objekt ohne weiteren Text:
         <tr><td>3</td><td>Sicherheit: keine Zugangsdaten abfragen</td></tr>
         <tr><td>4, 5</td><td>Gleiche Maßstäbe wie die SLA-Prioritätenmatrix</td></tr>
         <tr><td>6</td><td>Kritische Fälle sofort an Menschen</td></tr>
+        <tr><td>7</td><td>Einheitliche, kurze Antworten in der Sprache der Kund:in</td></tr>
         <tr><td>8</td><td>Schutz vor Prompt-Injection</td></tr>
         <tr><td>JSON</td><td>Maschinenlesbar, automatisch prüfbar</td></tr>
       </table>
       <p class="klein" style="margin-top:10px">Danach folgen im Prompt: erlaubte Kategorien, die Wissensartikel und das Ticket als JSON.</p>
+      <div class="karte hinweis" style="margin-top:10px"><p style="margin:0"><strong>Datenschutz</strong> regelt nicht der Prompt, sondern der Code <strong>davor</strong>: Name, E-Mail und Telefon werden entfernt, bevor die KI das Ticket sieht.</p></div>
     </div>
   </div>
   <div class="fuss"><span>Vollständig in ki_assistent.py (SYSTEM_PROMPT)</span><span class="seitenzahl"></span></div>
@@ -718,7 +720,7 @@ Erwartete Antwort:
     </div>
   </div>
   <div class="fuss"><span>Qualität und Richtigkeit der KI-Antworten</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Links der Weg jedes Tickets, in der Reihenfolge wie im Code (bereite_ticket_vor): Prompt, automatische Prüfung, feste Eskalationsregeln, zuletzt die Freigabe durch den Menschen. Rechts Stufe 5: Sie läuft nicht pro Ticket, sondern regelmäßig danach. Die Trefferquote ist unser Messinstrument: Wir lassen alle Tickets einordnen und vergleichen mit der Zuordnung, die wir selbst gemacht haben. Nach jeder Änderung an Prompt, Modell oder Wissensartikeln läuft dieser Vergleich erneut.</aside>
+  <aside class="notizen">Links der Weg jedes Tickets, in der Reihenfolge wie im Code (bereite_ticket_vor): Prompt, automatische Prüfung, feste Eskalationsregeln, zuletzt die Freigabe durch den Menschen. Rechts Stufe 5: Sie läuft nicht pro Ticket, sondern regelmäßig danach. Die Trefferquote misst die Übereinstimmung mit unserer Soll-Zuordnung (nicht mit einer absoluten Wahrheit). Kategorie ist leicht, weil sie im Text steht; Level braucht Urteilsvermögen – deshalb Code-Regeln und menschliche Freigabe. Die Trefferquote ist unser Messinstrument: Wir lassen alle Tickets einordnen und vergleichen mit der Zuordnung, die wir selbst gemacht haben. Nach jeder Änderung an Prompt, Modell oder Wissensartikeln läuft dieser Vergleich erneut.</aside>
 </section>
 
 <section class="folie" data-sprecher="Technik">

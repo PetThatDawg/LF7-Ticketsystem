@@ -309,13 +309,15 @@ function fuelleDiagramme(bericht) {
 
   // Trefferquote der KI bzw. der Schlüsselwortsuche
   const treffer = bericht.trefferquote;
-  balkenDiagramm("diagramm-treffer", treffer.flatMap((eintrag) => [
-    { name: `${eintrag.quelle}: Kategorie`, wert: eintrag.kategorie ?? 0, anzeige: prozent(eintrag.kategorie) },
-    { name: `${eintrag.quelle}: Level`, wert: eintrag.level ?? 0, anzeige: prozent(eintrag.level) },
-  ]), { maximum: 100 });
+  // Je Merkmal stehen Codex und Schlüsselwortsuche direkt untereinander.
+  const merkmale = [["kategorie", "Kategorie"], ["level", "Level"], ["prioritaet", "Priorität"]];
+  const kurzname = (quelle) => (quelle === "Schlüsselwortsuche" ? "Suche" : quelle);
+  balkenDiagramm("diagramm-treffer", merkmale.flatMap(([feld, merkmal]) => treffer.map((eintrag) => (
+    { name: `${merkmal}: ${kurzname(eintrag.quelle)}`, wert: eintrag[feld] ?? 0, anzeige: prozent(eintrag[feld]) }
+  ))), { maximum: 100 });
   const mitCodex = treffer.some((eintrag) => eintrag.quelle === "Codex");
   setzeText("text-treffer", mitCodex
-    ? "Codex und Schlüsselwortsuche im Vergleich – gemessen mit Menüpunkt 7 der Demo."
+    ? "Suche = Schlüsselwortsuche, die Ersatzlösung ohne KI. Gemessen mit der Demo: alle 53 Tickets automatisch eingeordnet und mit unserer Soll-Zuordnung verglichen."
     : "Bisher nur die Schlüsselwortsuche gemessen. Die Codex-Messung (Menüpunkt 7 mit „j“) ergänzt den Vergleich.");
 
   // Ergebnisfolie
