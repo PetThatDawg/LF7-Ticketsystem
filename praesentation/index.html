@@ -547,20 +547,26 @@ CAB = Change Advisory Board: Change Manager, Expert:innen aus dem 3rd Level und 
   <div class="kapitel">PS2 · Technische Anbindung</div>
   <h1>Wie die KI an das Ticketsystem angebunden ist</h1>
   <div class="inhalt">
-    <div class="ablauf gestaffelt">
-      <div class="schritt"><svg class="icon"><use href="#i-datenbank"/></svg><strong>Ticketsystem</strong>SQLite-Datenbank: Tickets, Vorschläge, Status</div>
-      <div class="pfeil">→</div>
-      <div class="schritt"><svg class="icon"><use href="#i-filter"/></svg><strong>Pseudonymisieren</strong>Name, E-Mail, Telefon werden ersetzt</div>
-      <div class="pfeil">→</div>
-      <div class="schritt ki"><svg class="icon"><use href="#i-ki"/></svg><strong>KI fragen</strong>System-Prompt + Wissensartikel + Ticket als JSON</div>
-      <div class="pfeil">→</div>
-      <div class="schritt"><svg class="icon"><use href="#i-schild"/></svg><strong>Antwort prüfen</strong>JSON, erlaubte Werte, Artikel existiert?</div>
-      <div class="pfeil">→</div>
-      <div class="schritt"><svg class="icon"><use href="#i-speichern"/></svg><strong>Entwurf speichern</strong>Status „in Prüfung“</div>
-      <div class="pfeil">→</div>
-      <div class="schritt mensch"><svg class="icon"><use href="#i-mensch"/></svg><strong>Service Desk</strong>freigeben, bearbeiten oder ablehnen</div>
+    <div class="kettenvergleich">
+      <div class="zeilen-titel" style="grid-area: 1 / 1">Vorher</div>
+      <div class="gruppe sd" style="grid-area: 1 / 3 / 2 / 8"><span>Service Desk (1st Level) · alles von Hand</span></div>
+      <div class="schritt" style="grid-area: 1 / 2"><svg class="icon"><use href="#i-datenbank"/></svg><strong>Ticketsystem</strong>Ticket geht ein</div>
+      <div class="schritt" style="grid-area: 1 / 3"><svg class="icon"><use href="#i-auge"/></svg><strong>Ticket lesen</strong>Anliegen verstehen</div>
+      <div class="schritt" style="grid-area: 1 / 4"><svg class="icon"><use href="#i-ebenen"/></svg><strong>Einordnen</strong>Kategorie, Level, Priorität</div>
+      <div class="schritt" style="grid-area: 1 / 5"><svg class="icon"><use href="#i-filter"/></svg><strong>Lösung suchen</strong>in den Wissensartikeln</div>
+      <div class="schritt" style="grid-area: 1 / 6"><svg class="icon"><use href="#i-dokument"/></svg><strong>Antwort schreiben</strong>Text selbst formulieren</div>
+      <div class="schritt" style="grid-area: 1 / 7"><svg class="icon"><use href="#i-hoch"/></svg><strong>Senden oder eskalieren</strong>an Kund:in oder 2nd Level</div>
+      <div class="zeilen-titel" style="grid-area: 2 / 1">Nachher</div>
+      <div class="gruppe ki" style="grid-area: 2 / 3 / 3 / 7"><span>neu: Backend-Dienst · automatisch</span></div>
+      <div class="gruppe sd" style="grid-area: 2 / 7 / 3 / 8"><span>Service Desk</span></div>
+      <div class="schritt" style="grid-area: 2 / 2"><svg class="icon"><use href="#i-datenbank"/></svg><strong>Ticketsystem</strong>SQLite: Tickets, Vorschläge, Status</div>
+      <div class="schritt" style="grid-area: 2 / 3"><svg class="icon"><use href="#i-filter"/></svg><strong>Pseudonymisieren</strong>Name, E-Mail, Telefon ersetzt</div>
+      <div class="schritt ki" style="grid-area: 2 / 4"><svg class="icon"><use href="#i-ki"/></svg><strong>KI fragen</strong>System-Prompt, Wissensartikel, Ticket als JSON</div>
+      <div class="schritt" style="grid-area: 2 / 5"><svg class="icon"><use href="#i-schild"/></svg><strong>Antwort prüfen</strong>JSON, erlaubte Werte, Artikel?</div>
+      <div class="schritt" style="grid-area: 2 / 6"><svg class="icon"><use href="#i-speichern"/></svg><strong>Entwurf speichern</strong>Status „in Prüfung“</div>
+      <div class="schritt mensch" style="grid-area: 2 / 7"><svg class="icon"><use href="#i-mensch"/></svg><strong>Prüfen und freigeben</strong>oder bearbeiten, ablehnen</div>
     </div>
-    <table style="margin-top:16px">
+    <table style="margin-top:24px">
       <tr><th style="width:18%">Baustein</th><th>Demo (heute)</th><th>Betrieb (Ziel)</th></tr>
       <tr><td>Ticketsystem</td><td>SQLite-Datei <code>ticketsystem.db</code></td><td>Ticketsystem mit Programmierschnittstelle (REST-API)</td></tr>
       <tr><td>Auslöser</td><td>Menüpunkt „Ticket mit KI vorbereiten“</td><td>Webhook: Ticketsystem meldet jedes neue Ticket an den Backend-Dienst</td></tr>
@@ -570,7 +576,8 @@ CAB = Change Advisory Board: Change Manager, Expert:innen aus dem 3rd Level und 
     </table>
   </div>
   <div class="fuss"><span>Code: datenbank.py · ki_assistent.py · servicedesk.py</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Ehrlich: Die Demo nutzt die Codex-CLI, weil wir dafür einen Zugang haben. Im Betrieb würde der Backend-Dienst die OpenAI-API direkt aufrufen. Der Ablauf und die Prüfungen bleiben identisch. Alle SQL-Befehle nutzen Platzhalter – SQL-Injection ist so ausgeschlossen, das ist sogar getestet.</aside>
+  <aside class="notizen">Oben der Ablauf ohne KI: Der Service Desk macht jeden Schritt von Hand. Unten mit KI: Lesen, Einordnen, Suchen und Formulieren übernimmt der Backend-Dienst automatisch (blauer Rahmen) und legt einen Entwurf ab. Beim Service Desk bleibt nur der letzte Schritt – prüfen und entscheiden.
+Ehrlich: Die Demo nutzt die Codex-CLI, weil wir dafür einen Zugang haben. Im Betrieb würde der Backend-Dienst die OpenAI-API direkt aufrufen. Der Ablauf und die Prüfungen bleiben identisch. Alle SQL-Befehle nutzen Platzhalter – SQL-Injection ist so ausgeschlossen, das ist sogar getestet.</aside>
 </section>
 
 <section class="folie" data-sprecher="Technik">
