@@ -330,13 +330,19 @@
         <tr><td><strong>P4</strong> Standardanfrage</td><td>Software installieren</td><td>9 Std.</td><td>45 Std. (5 Tage)</td></tr>
       </table>
       <p class="klein" style="margin-top:10px">Gemessen in Servicezeit (Mo–Fr 08–17 Uhr, ohne Feiertage) ab Eingang des Tickets.</p>
+      <div class="karte" style="margin-top:16px">
+        <h3>Priorität = Auswirkung × Dringlichkeit</h3>
+        <table class="matrix">
+          <tr><th>Auswirkung ↓ · Dringlichkeit →</th><th>niedrig</th><th>mittel</th><th>hoch</th></tr>
+          <tr><th>hoch <span>(alle, viele)</span></th><td class="p3">P3</td><td class="p2">P2</td><td class="p1">P1</td></tr>
+          <tr><th>mittel <span>(Abteilung)</span></th><td class="p4">P4</td><td class="p3">P3</td><td class="p2">P2</td></tr>
+          <tr><th>niedrig <span>(eine Person)</span></th><td class="p4">P4</td><td class="p4">P4</td><td class="p3">P3</td></tr>
+        </table>
+        <p class="klein" style="margin:8px 0 0">Auswirkung: Wie viele sind betroffen? · Dringlichkeit: Wie schnell entsteht Schaden?</p>
+      </div>
     </div>
     <div>
       <div class="karte">
-        <h3>Priorität = Auswirkung × Dringlichkeit</h3>
-        <p>Wie viele sind betroffen? Wie schnell entsteht Schaden?</p>
-      </div>
-      <div class="karte" style="margin-top:12px">
         <h3>Im SLA vereinbarte Ziele (pro Monat)</h3>
         <ul id="liste-ziele"></ul>
       </div>
@@ -346,7 +352,7 @@
     </div>
   </div>
   <div class="fuss"><span>Quelle: daten/sla.json</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Erstreaktion heißt: Ein Mensch hat das Ticket qualifiziert angenommen, nicht nur eine automatische Eingangsbestätigung. Die Ziele auf der rechten Seite sind genau unsere drei KPIs.</aside>
+  <aside class="notizen">Priorität per Matrix: Auswirkung (eine Person, Abteilung, alle) und Dringlichkeit (kann warten, Arbeit eingeschränkt, Arbeit steht) je niedrig/mittel/hoch. Beispiel M-001 ERP-Server ausgefallen: alle betroffen, Arbeit steht → P1. T-001 Passwort: eine Person, aber sie kann gar nicht arbeiten → P3. T-010 Software-Update: eine Person, alte Version läuft → P4. Erstreaktion heißt: Ein Mensch hat das Ticket qualifiziert angenommen, nicht nur eine automatische Eingangsbestätigung. Die Ziele auf der rechten Seite sind genau unsere drei KPIs.</aside>
 </section>
 
 <section class="folie" data-sprecher="Prozess">

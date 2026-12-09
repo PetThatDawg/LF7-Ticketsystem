@@ -281,6 +281,15 @@ tr:nth-child(even) td { background: #f8fafd; }
 td.ja { color: var(--gruen); font-weight: 700; }
 td.nein { color: var(--rot); font-weight: 700; }
 .karte table { box-shadow: none; }
+.matrix { margin-top: 6px; font-size: 15px; }
+.matrix th, .matrix td { padding: 6px 12px; text-align: center; vertical-align: middle; }
+.matrix tr > th:first-child { text-align: left; }
+.matrix th span { font-weight: 400; opacity: .75; font-size: 12px; }
+.matrix td { font-weight: 700; }
+.matrix .p1 { background: var(--rot-hell); color: var(--rot); }
+.matrix .p2 { background: #fdf1e7; color: #c05621; }
+.matrix .p3 { background: var(--gelb-hell); color: var(--gelb); }
+.matrix .p4 { background: var(--gruen-hell); color: var(--gruen); }
 
 /* ---------- EPK-Bilder ---------- */
 
