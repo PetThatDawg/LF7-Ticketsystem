@@ -61,7 +61,7 @@
       </a>
       <a class="agenda-eintrag" data-sprung="kapitel-kpis">
         <span class="agenda-nummer">02</span>
-        <span class="agenda-text"><strong>SLA, KPIs und Glossar</strong><span>Prioritäten und Fristen · drei KPIs · Glossar</span></span>
+        <span class="agenda-text"><strong>SLA und KPIs</strong><span>Prioritäten und Fristen · drei KPIs</span></span>
         <span class="agenda-seite"></span>
       </a>
       <a class="agenda-eintrag" data-sprung="kapitel-ki">
@@ -72,6 +72,11 @@
       <a class="agenda-eintrag" data-sprung="kapitel-ergebnisse">
         <span class="agenda-nummer">04</span>
         <span class="agenda-text"><strong>Ergebnisse und Live-Demo</strong><span>KPIs auf einen Blick · Live-Demo · Fragen</span></span>
+        <span class="agenda-seite"></span>
+      </a>
+      <a class="agenda-eintrag anhang" data-sprung="anhang-glossar">
+        <span class="agenda-nummer">A</span>
+        <span class="agenda-text"><strong>Anhang: Glossar</strong><span>Begriffe zu EPK · SLA, KPIs und ITIL</span></span>
         <span class="agenda-seite"></span>
       </a>
     </nav>
@@ -293,8 +298,8 @@ CAB = Change Advisory Board: Change Manager, Expert:innen aus dem 3rd Level und 
 
 <section class="folie kapitel-folie" id="kapitel-kpis" data-kapitel="SLA & KPIs" data-sprecher="Prozess">
   <div class="nummer">02</div>
-  <h1>SLA, KPIs und Glossar</h1>
-  <ul class="gestaffelt"><li>Prioritäten und Fristen</li><li>SLA-Einhaltungsquote</li><li>First Contact Resolution</li><li>Kundenzufriedenheit</li><li>Glossar</li></ul>
+  <h1>SLA und KPIs</h1>
+  <ul class="gestaffelt"><li>Prioritäten und Fristen</li><li>SLA-Einhaltungsquote</li><li>First Contact Resolution</li><li>Kundenzufriedenheit</li><li>Glossar zu EPK und KPIs: im Anhang</li></ul>
   <div class="fuss"><span>Kapitel 02</span><span class="seitenzahl"></span></div>
   <aside class="notizen">Zweiter Block: Was garantieren wir dem Kunden, und wie messen wir es?</aside>
 </section>
@@ -438,48 +443,6 @@ CAB = Change Advisory Board: Change Manager, Expert:innen aus dem 3rd Level und 
   </div>
   <div class="fuss"><span>Kriterien für gute KPIs</span><span class="seitenzahl"></span></div>
   <aside class="notizen">Diese Tabelle beantwortet die Frage „Warum diese KPIs?“. Beispiel fürs Schönrechnen: Wer nur auf FCR schaut, schließt Tickets vorschnell – dann sinkt die CSAT. Deshalb immer im Verbund betrachten.</aside>
-</section>
-
-<section class="folie" data-sprecher="Prozess">
-  <div class="kapitel">PS1 · Glossar 1 von 2</div>
-  <h1>Glossar: EPK</h1>
-  <div class="inhalt glossar">
-    <div><b>EPK (Ereignisgesteuerte Prozesskette):</b> grafische Modellierung von Geschäftsprozessen als Abfolge von Ereignissen und Funktionen.</div>
-    <div><b>eEPK (erweiterte EPK):</b> EPK zusätzlich mit Organisationseinheiten und Informationsobjekten.</div>
-    <div><b>Ereignis:</b> Zustand, der eine Funktion auslöst oder ihr Ergebnis beschreibt („Ticket ist erfasst“). Sechseck.</div>
-    <div><b>Funktion:</b> Tätigkeit, die Zeit braucht und Verantwortliche hat („Ticket erfassen“). Abgerundetes Rechteck.</div>
-    <div><b>Startereignis / Endereignis:</b> Ereignis, mit dem der Prozess beginnt bzw. endet.</div>
-    <div><b>Konnektor:</b> verzweigt oder führt den Ablauf zusammen: AND (∧, alle Wege), OR (∨, mindestens einer), XOR (genau einer).</div>
-    <div><b>Kontrollfluss:</b> Pfeil, der die zeitlich-logische Reihenfolge zeigt.</div>
-    <div><b>Organisationseinheit:</b> Wer führt die Funktion aus (Stelle, Abteilung, System)? Ellipse.</div>
-    <div><b>Informationsobjekt:</b> Daten, die eine Funktion nutzt oder erzeugt (Ticketsystem, Wissensdatenbank). Rechteck.</div>
-    <div><b>Prozesswegweiser:</b> Verweis auf einen anderen Prozess oder Teilprozess (hier: Change Management).</div>
-    <div><b>Ereignis-Funktion-Wechsel:</b> Grundregel: Auf ein Ereignis folgt eine Funktion und umgekehrt.</div>
-    <div><b>Verzweigungsregel:</b> Nach einem Ereignis darf nicht mit XOR oder OR verzweigt werden – Ereignisse entscheiden nicht.</div>
-  </div>
-  <div class="fuss"><span>Glossar</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Begriffe nicht vorlesen, sondern bei Fragen darauf zeigen. Merksatz zur Verzweigungsregel: Ein Ereignis ist ein Zustand und trifft keine Entscheidung.</aside>
-</section>
-
-<section class="folie" data-sprecher="Prozess">
-  <div class="kapitel">PS1 · Glossar 2 von 2</div>
-  <h1>Glossar: SLA, KPIs und ITIL</h1>
-  <div class="inhalt glossar">
-    <div><b>ITIL:</b> Sammlung bewährter Praktiken für das IT-Service-Management (ITSM).</div>
-    <div><b>SLA (Service Level Agreement):</b> Vertrag mit dem Kunden über Leistung, Servicezeit, Fristen und Ziele.</div>
-    <div><b>OLA (Operational Level Agreement):</b> interne Vereinbarung zwischen Teams, damit das SLA erreichbar ist.</div>
-    <div><b>KPI (Key Performance Indicator):</b> Kennzahl, die den Erfolg an einem Ziel misst (Wert, Formel, Zielwert, Datenquelle).</div>
-    <div><b>Reaktions- / Lösungszeit:</b> Zeit bis zur qualifizierten Erstreaktion bzw. bis zur Lösung, gemessen in Servicezeit.</div>
-    <div><b>Priorität:</b> Dringlichkeit der Bearbeitung, ergibt sich aus Auswirkung und Dringlichkeit (P1–P4).</div>
-    <div><b>Incident:</b> ungeplante Unterbrechung oder Qualitätsminderung eines Services (Störung).</div>
-    <div><b>Service Request:</b> Standardanfrage aus dem Servicekatalog, keine Störung (z. B. Software installieren).</div>
-    <div><b>Change / RFC / CAB:</b> Änderung an Services oder Infrastruktur; Antrag (Request for Change); Change Advisory Board, Gremium aus Technik und Fachbereich, das bewertet und genehmigt.</div>
-    <div><b>Eskalation:</b> funktional = an mehr Fachwissen; hierarchisch = an die Führungsebene.</div>
-    <div><b>FCR / CSAT:</b> First Contact Resolution (beim Erstkontakt gelöst) / Customer Satisfaction (Kundenzufriedenheit).</div>
-    <div><b>Wirtschaftlichkeit / Amortisation:</b> Nutzen größer als Kosten? Zeit, bis der Einmalaufwand wieder eingespielt ist.</div>
-  </div>
-  <div class="fuss"><span>Glossar</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Häufige Prüfungsfrage: Unterschied Incident und Service Request. Incident = etwas ist kaputt. Service Request = ich möchte etwas Standardmäßiges haben.</aside>
 </section>
 
 <!-- ============================== PS2: KI ============================== -->
@@ -907,6 +870,50 @@ Erwartete Antwort:
   <p>Klare Levels, saubere Prozesse und messbare Ziele machen Support planbar.<br>Die KI beschleunigt den 1st Level – entscheiden tut weiterhin der Mensch.</p>
   <div class="fuss"><span>IT-Solution GmbH · LF6</span><span class="seitenzahl"></span></div>
   <aside class="notizen">Offen für Fragen. Mögliche Fragen: Warum XOR und nicht OR? Warum ist die FCR so niedrig? Was passiert bei Prompt-Injection? Was kostet die KI im Betrieb?</aside>
+</section>
+
+<!-- ============================== Anhang ============================== -->
+
+<section class="folie" id="anhang-glossar" data-kapitel="Anhang" data-sprecher="Prozess">
+  <div class="kapitel">Anhang · Glossar 1 von 2</div>
+  <h1>Glossar: EPK</h1>
+  <div class="inhalt glossar">
+    <div><b>EPK (Ereignisgesteuerte Prozesskette):</b> grafische Modellierung von Geschäftsprozessen als Abfolge von Ereignissen und Funktionen.</div>
+    <div><b>eEPK (erweiterte EPK):</b> EPK zusätzlich mit Organisationseinheiten und Informationsobjekten.</div>
+    <div><b>Ereignis:</b> Zustand, der eine Funktion auslöst oder ihr Ergebnis beschreibt („Ticket ist erfasst“). Sechseck.</div>
+    <div><b>Funktion:</b> Tätigkeit, die Zeit braucht und Verantwortliche hat („Ticket erfassen“). Abgerundetes Rechteck.</div>
+    <div><b>Startereignis / Endereignis:</b> Ereignis, mit dem der Prozess beginnt bzw. endet.</div>
+    <div><b>Konnektor:</b> verzweigt oder führt den Ablauf zusammen: AND (∧, alle Wege), OR (∨, mindestens einer), XOR (genau einer).</div>
+    <div><b>Kontrollfluss:</b> Pfeil, der die zeitlich-logische Reihenfolge zeigt.</div>
+    <div><b>Organisationseinheit:</b> Wer führt die Funktion aus (Stelle, Abteilung, System)? Ellipse.</div>
+    <div><b>Informationsobjekt:</b> Daten, die eine Funktion nutzt oder erzeugt (Ticketsystem, Wissensdatenbank). Rechteck.</div>
+    <div><b>Prozesswegweiser:</b> Verweis auf einen anderen Prozess oder Teilprozess (hier: Change Management).</div>
+    <div><b>Ereignis-Funktion-Wechsel:</b> Grundregel: Auf ein Ereignis folgt eine Funktion und umgekehrt.</div>
+    <div><b>Verzweigungsregel:</b> Nach einem Ereignis darf nicht mit XOR oder OR verzweigt werden – Ereignisse entscheiden nicht.</div>
+  </div>
+  <div class="fuss"><span>Glossar</span><span class="seitenzahl"></span></div>
+  <aside class="notizen">Anhang: nur bei Fragen zeigen (Sprung über das Inhaltsverzeichnis). Begriffe nicht vorlesen, sondern bei Fragen darauf zeigen. Merksatz zur Verzweigungsregel: Ein Ereignis ist ein Zustand und trifft keine Entscheidung.</aside>
+</section>
+
+<section class="folie" data-sprecher="Prozess">
+  <div class="kapitel">Anhang · Glossar 2 von 2</div>
+  <h1>Glossar: SLA, KPIs und ITIL</h1>
+  <div class="inhalt glossar">
+    <div><b>ITIL:</b> Sammlung bewährter Praktiken für das IT-Service-Management (ITSM).</div>
+    <div><b>SLA (Service Level Agreement):</b> Vertrag mit dem Kunden über Leistung, Servicezeit, Fristen und Ziele.</div>
+    <div><b>OLA (Operational Level Agreement):</b> interne Vereinbarung zwischen Teams, damit das SLA erreichbar ist.</div>
+    <div><b>KPI (Key Performance Indicator):</b> Kennzahl, die den Erfolg an einem Ziel misst (Wert, Formel, Zielwert, Datenquelle).</div>
+    <div><b>Reaktions- / Lösungszeit:</b> Zeit bis zur qualifizierten Erstreaktion bzw. bis zur Lösung, gemessen in Servicezeit.</div>
+    <div><b>Priorität:</b> Dringlichkeit der Bearbeitung, ergibt sich aus Auswirkung und Dringlichkeit (P1–P4).</div>
+    <div><b>Incident:</b> ungeplante Unterbrechung oder Qualitätsminderung eines Services (Störung).</div>
+    <div><b>Service Request:</b> Standardanfrage aus dem Servicekatalog, keine Störung (z. B. Software installieren).</div>
+    <div><b>Change / RFC / CAB:</b> Änderung an Services oder Infrastruktur; Antrag (Request for Change); Change Advisory Board, Gremium aus Technik und Fachbereich, das bewertet und genehmigt.</div>
+    <div><b>Eskalation:</b> funktional = an mehr Fachwissen; hierarchisch = an die Führungsebene.</div>
+    <div><b>FCR / CSAT:</b> First Contact Resolution (beim Erstkontakt gelöst) / Customer Satisfaction (Kundenzufriedenheit).</div>
+    <div><b>Wirtschaftlichkeit / Amortisation:</b> Nutzen größer als Kosten? Zeit, bis der Einmalaufwand wieder eingespielt ist.</div>
+  </div>
+  <div class="fuss"><span>Glossar</span><span class="seitenzahl"></span></div>
+  <aside class="notizen">Häufige Prüfungsfrage: Unterschied Incident und Service Request. Incident = etwas ist kaputt. Service Request = ich möchte etwas Standardmäßiges haben.</aside>
 </section>
 
 </main>
