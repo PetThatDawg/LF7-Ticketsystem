@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 760" font-family="Segoe UI, Arial, sans-serif" fill="#1d2433">
+<defs><marker id="pfeil" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect x="0" y="0" width="940" height="760" fill="#ffffff"/>
+<polygon points="172.0,14.0 328.0,14.0 342.0,40 328.0,66.0 172.0,66.0 158.0,40" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="31.9">Change ist</tspan><tspan x="250" y="48.1">erforderlich</tspan></text>
+<rect x="158.0" y="84.0" width="184" height="52" rx="10" fill="#cdeccd" stroke="#2e7d32" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="101.9">Request for Change</tspan><tspan x="250" y="118.1">(RFC) erstellen</tspan></text>
+<ellipse cx="78" cy="110" rx="62" ry="24" fill="#fff1a8" stroke="#a07c00" stroke-width="1.6"/><text font-size="11.5" text-anchor="middle" dominant-baseline="middle"><tspan x="78" y="103.1">Expert:innen</tspan><tspan x="78" y="116.9">(3rd Level)</tspan></text>
+<rect x="352.0" y="88.0" width="116" height="44" fill="#d8e7fb" stroke="#2f6db5" stroke-width="1.6"/><text font-size="11.5" text-anchor="middle" dominant-baseline="middle"><tspan x="410" y="110.0">RFC</tspan></text>
+<polygon points="172.0,154.0 328.0,154.0 342.0,180 328.0,206.0 172.0,206.0 158.0,180" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="180.0">RFC liegt vor</tspan></text>
+<rect x="158.0" y="224.0" width="184" height="52" rx="10" fill="#cdeccd" stroke="#2e7d32" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="241.9">Wirtschaftlichkeit</tspan><tspan x="250" y="258.1">prüfen</tspan></text>
+<ellipse cx="78" cy="250" rx="62" ry="24" fill="#fff1a8" stroke="#a07c00" stroke-width="1.6"/><text font-size="11.5" text-anchor="middle" dominant-baseline="middle"><tspan x="78" y="243.1">Change Advisory</tspan><tspan x="78" y="256.9">Board (CAB)</tspan></text>
+<rect x="352.0" y="228.0" width="116" height="44" fill="#d8e7fb" stroke="#2f6db5" stroke-width="1.6"/><text font-size="11.5" text-anchor="middle" dominant-baseline="middle"><tspan x="410" y="243.1">Kosten-Nutzen-</tspan><tspan x="410" y="256.9">Rechnung</tspan></text>
+<circle cx="250" cy="315" r="15" fill="#ffffff" stroke="#333333" stroke-width="1.6"/><text font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="315.5">XOR</tspan></text>
+<polygon points="172.0,354.0 328.0,354.0 342.0,380 328.0,406.0 172.0,406.0 158.0,380" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="371.9">Change ist</tspan><tspan x="250" y="388.1">genehmigt</tspan></text>
+<polygon points="622.0,354.0 778.0,354.0 792.0,380 778.0,406.0 622.0,406.0 608.0,380" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="700" y="371.9">Change ist</tspan><tspan x="700" y="388.1">abgelehnt</tspan></text>
+<rect x="158.0" y="424.0" width="184" height="52" rx="10" fill="#cdeccd" stroke="#2e7d32" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="441.9">Change planen,</tspan><tspan x="250" y="458.1">testen und umsetzen</tspan></text>
+<ellipse cx="78" cy="450" rx="62" ry="24" fill="#fff1a8" stroke="#a07c00" stroke-width="1.6"/><text font-size="11.5" text-anchor="middle" dominant-baseline="middle"><tspan x="78" y="443.1">Expert:innen</tspan><tspan x="78" y="456.9">(3rd Level)</tspan></text>
+<polygon points="172.0,494.0 328.0,494.0 342.0,520 328.0,546.0 172.0,546.0 158.0,520" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="511.9">Change ist</tspan><tspan x="250" y="528.1">umgesetzt</tspan></text>
+<rect x="158.0" y="564.0" width="184" height="52" rx="10" fill="#cdeccd" stroke="#2e7d32" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="581.9">Change bewerten</tspan><tspan x="250" y="598.1">(Review)</tspan></text>
+<ellipse cx="78" cy="590" rx="62" ry="24" fill="#fff1a8" stroke="#a07c00" stroke-width="1.6"/><text font-size="11.5" text-anchor="middle" dominant-baseline="middle"><tspan x="78" y="583.1">Change</tspan><tspan x="78" y="596.9">Manager</tspan></text>
+<rect x="608.0" y="424.0" width="184" height="52" rx="10" fill="#cdeccd" stroke="#2e7d32" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="700" y="441.9">Workaround dokumen-</tspan><tspan x="700" y="458.1">tieren und informieren</tspan></text>
+<ellipse cx="872" cy="450" rx="62" ry="24" fill="#fff1a8" stroke="#a07c00" stroke-width="1.6"/><text font-size="11.5" text-anchor="middle" dominant-baseline="middle"><tspan x="872" y="443.1">Expert:innen</tspan><tspan x="872" y="456.9">(3rd Level)</tspan></text>
+<circle cx="250" cy="655" r="15" fill="#ffffff" stroke="#333333" stroke-width="1.6"/><text font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="655.5">XOR</tspan></text>
+<polygon points="172.0,694.0 328.0,694.0 342.0,720 328.0,746.0 172.0,746.0 158.0,720" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="711.9">Change-Verfahren</tspan><tspan x="250" y="728.1">ist abgeschlossen</tspan></text>
+<polyline points="250,66.0 250,84.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="250,136.0 250,154.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="250,206.0 250,224.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="250,276.0 250,300" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="250,330 250,354.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="265,315 700,315 700,354.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="250,406.0 250,424.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="250,476.0 250,494.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="250,546.0 250,564.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="250,616.0 250,640" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="700,406.0 700,424.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="700,476.0 700,655 265,655" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="250,670 250,694.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="140,110 158.0,110" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>
+<polyline points="352.0,110 342.0,110" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>
+<polyline points="140,250 158.0,250" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>
+<polyline points="352.0,250 342.0,250" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>
+<polyline points="140,450 158.0,450" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>
+<polyline points="140,590 158.0,590" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>
+<polyline points="810,450 792.0,450" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>
+</svg>

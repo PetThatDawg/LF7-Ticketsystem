@@ -1,0 +1,17 @@
+# Lokale Demo-Datenbank (wird von servicedesk.py erzeugt)
+ticketsystem.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# IDEs und Betriebssystem
+.idea/
+.vscode/
+.DS_Store
+
+# Lokaler Kontext für den KI-Mentor
+CLAUDE.md

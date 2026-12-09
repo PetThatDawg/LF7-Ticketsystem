@@ -1,1 +1,3 @@
 *.pdf binary
+# Batch-Dateien brauchen unter Windows CRLF, sonst funktionieren Sprungmarken nicht zuverlässig.
+*.cmd text eol=crlf

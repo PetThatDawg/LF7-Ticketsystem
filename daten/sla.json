@@ -1,0 +1,15 @@
+{
+  "servicezeit": "Mo–Fr 08:00–17:00 Uhr, ausgenommen Feiertage",
+  "hinweis": "Alle Zeiten in Minuten Servicezeit, gemessen ab Eingang des Tickets.",
+  "prioritaeten": [
+    {"id": "P1", "name": "Kritischer Ausfall", "reaktion_min": 15, "loesung_min": 240},
+    {"id": "P2", "name": "Erhebliche Störung", "reaktion_min": 60, "loesung_min": 540},
+    {"id": "P3", "name": "Normale Störung", "reaktion_min": 240, "loesung_min": 1620},
+    {"id": "P4", "name": "Standardanfrage", "reaktion_min": 540, "loesung_min": 2700}
+  ],
+  "ziele": {
+    "sla_einhaltung_prozent": 95,
+    "fcr_prozent": 65,
+    "csat_prozent": 85
+  }
+}
