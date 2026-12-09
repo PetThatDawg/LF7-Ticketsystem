@@ -71,7 +71,7 @@
       </a>
       <a class="agenda-eintrag" data-sprung="kapitel-ergebnisse">
         <span class="agenda-nummer">04</span>
-        <span class="agenda-text"><strong>Ergebnisse und Live-Demo</strong><span>KPIs auf einen Blick · Live-Demo · Fragen</span></span>
+        <span class="agenda-text"><strong>Ergebnisse und Live-Demo</strong><span>Live-Demo · KPIs auf einen Blick · Fragen</span></span>
         <span class="agenda-seite"></span>
       </a>
       <a class="agenda-eintrag anhang" data-sprung="anhang-glossar">
@@ -826,34 +826,9 @@ Erwartete Antwort:
 <section class="folie kapitel-folie" id="kapitel-ergebnisse" data-kapitel="Ergebnisse & Demo" data-sprecher="Alle">
   <div class="nummer">04</div>
   <h1>Ergebnisse und Live-Demo</h1>
-  <ul class="gestaffelt"><li>KPIs auf einen Blick</li><li>Nächste Schritte</li><li>Live-Demo</li></ul>
+  <ul class="gestaffelt"><li>Live-Demo</li><li>Ergebnisse auf einen Blick</li><li>Nutzen der KI messen</li></ul>
   <div class="fuss"><span>Kapitel 04</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Letzter Block: Was haben wir erreicht? Danach zeigen wir das Programm live.</aside>
-</section>
-
-<section class="folie" data-sprecher="Alle">
-  <div class="kapitel">Ergebnisse</div>
-  <h1>Ergebnisse auf einen Blick</h1>
-  <div class="inhalt">
-    <div class="spalten-4 gestaffelt" id="kacheln-ergebnis"></div>
-    <div class="spalten gestaffelt" style="margin-top:18px">
-      <div class="karte">
-        <h3><span class="abzeichen"><svg class="icon"><use href="#i-check"/></svg></span>Umgesetzt</h3>
-        <ul style="margin:0">
-          <li>Support-Struktur mit drei Levels und Monitoring</li>
-          <li>3 EPKs: Serviceanfrage, Change Management, KI-Vorbereitung</li>
-          <li>SLA mit 4 Prioritäten, 3 KPIs, Glossar</li>
-          <li>Ticketsystem mit KI-Anbindung, 54 Tests</li>
-        </ul>
-      </div>
-      <div class="karte akzent">
-        <h3><span class="abzeichen"><svg class="icon"><use href="#i-hoch"/></svg></span>Nächste Schritte</h3>
-        <p id="text-naechste-schritte" style="margin:0"></p>
-      </div>
-    </div>
-  </div>
-  <div class="fuss"><span id="text-datenstand">Simulierte Beispieldaten</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Zusammenfassung vor der Demo. Bei den verfehlten KPIs nicht verstecken, sondern zeigen: Genau dafür sind KPIs da – sie zeigen, wo wir handeln müssen.</aside>
+  <aside class="notizen">Letzter Block: Erst zeigen wir das Programm live, danach fassen wir die Ergebnisse zusammen.</aside>
 </section>
 
 <section class="folie" data-sprecher="Technik">
@@ -887,6 +862,38 @@ Erwartete Antwort:
   </div>
   <div class="fuss"><span>Start: „Demo starten.cmd“ oder python servicedesk.py</span><span class="seitenzahl"></span></div>
   <aside class="notizen">Ausführliches Drehbuch mit Checkliste: docs/live-demo.md. Vorher: Datenbank neu aufbauen (Menü 9), damit die Nummern N-001 und N-002 passen. Codex-Anmeldung vorher prüfen. Bei Fragen zum Code: Struktur erklären – nur servicedesk.py hat Ein- und Ausgabe, die Logik liegt in getesteten Funktionen.</aside>
+</section>
+
+<section class="folie" data-sprecher="Alle">
+  <div class="kapitel">Ergebnisse</div>
+  <h1>Ergebnisse auf einen Blick</h1>
+  <div class="inhalt">
+    <div class="spalten-4 gestaffelt" id="kacheln-ergebnis"></div>
+    <div class="spalten gestaffelt" style="margin-top:18px">
+      <div class="karte">
+        <h3><span class="abzeichen"><svg class="icon"><use href="#i-check"/></svg></span>Umgesetzt</h3>
+        <ul style="margin:0">
+          <li>Support-Struktur mit drei Levels und Monitoring</li>
+          <li>3 EPKs: Serviceanfrage, Change Management, KI-Vorbereitung</li>
+          <li>SLA mit 4 Prioritäten, 3 KPIs, Glossar</li>
+          <li>Ticketsystem mit KI-Anbindung, 54 Tests</li>
+        </ul>
+      </div>
+      <div class="karte akzent">
+        <h3><span class="abzeichen"><svg class="icon"><use href="#i-messen"/></svg></span>Wie messen wir den Nutzen der KI?</h3>
+        <table class="nutzen">
+          <tr><th>KPI</th><th>Heute</th><th>Erwartung mit KI</th></tr>
+          <tr><td>FCR</td><td id="heute-fcr"></td><td>↑ Entwurf und Wissensartikel: mehr Lösungen im 1st Level</td></tr>
+          <tr><td>SLA-Einhaltung</td><td id="heute-sla"></td><td>↑ vor allem P4: Standardanfragen schneller erledigt</td></tr>
+          <tr><td>CSAT</td><td id="heute-csat"></td><td>→ halten oder ↑ durch schnellere Antworten</td></tr>
+        </table>
+        <p class="klein" style="margin:8px 0 0">Messung: 4 Wochen Pilot, dieselben KPIs, Vergleich mit den Werten von heute. „Heute“ = simulierte Beispieldaten.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fuss"><span id="text-datenstand">Simulierte Beispieldaten</span><span class="seitenzahl"></span></div>
+  <aside class="notizen">Zusammenfassung nach der Demo. Bei den verfehlten KPIs nicht verstecken, sondern zeigen: Genau dafür sind KPIs da – sie zeigen, wo wir handeln müssen.
+Rechts bewusst keine erfundenen „Nachher“-Zahlen: Die Simulation bildet die Wirkung der KI nicht ab. Gemessen ist nur die Trefferquote. Den Nutzen messen wir im Pilot mit denselben KPIs – genau das sieht auch das Review im Change Management vor.</aside>
 </section>
 
 <section class="folie titel" data-sprecher="Alle">

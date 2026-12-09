@@ -281,6 +281,9 @@ tr:nth-child(even) td { background: #f8fafd; }
 td.ja { color: var(--gruen); font-weight: 700; }
 td.nein { color: var(--rot); font-weight: 700; }
 .karte table { box-shadow: none; }
+.nutzen { font-size: 14px; }
+.nutzen th, .nutzen td { padding: 6px 9px; }
+.nutzen td:nth-child(2) { font-weight: 700; white-space: nowrap; }
 .matrix { margin-top: 6px; font-size: 15px; }
 .matrix th, .matrix td { padding: 6px 12px; text-align: center; vertical-align: middle; }
 .matrix tr > th:first-child { text-align: left; }

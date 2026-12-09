@@ -336,11 +336,10 @@ function fuelleDiagramme(bericht) {
   kacheln.append(Object.assign(element("div"), { id: "ergebnis-treffer" }));
   kachel("ergebnis-treffer", "Trefferquote Kategorie", besteTreffer, null, `${anzahl} Tickets ausgewertet`);
 
-  const verfehlt = ergebnisse.filter(([, wert, zielwert]) => wert === null || wert < zielwert).map(([name]) => name);
-  setzeText("text-naechste-schritte", verfehlt.length
-    ? `Verfehlt: ${verfehlt.join(", ")}. Hebel: KI-Entwürfe und Wissensartikel im 1st Level, Warnung bei ` +
-      `75 % der SLA-Frist, danach 4 Wochen Pilot und die KPIs erneut messen.`
-    : "Alle Ziele erreicht. Pilot im Echtbetrieb starten und die KPIs monatlich messen.");
+  // „Heute“-Werte für den geplanten Vorher-Nachher-Vergleich im Pilot
+  setzeText("heute-fcr", prozent(fcr.quote));
+  setzeText("heute-sla", prozent(sla.quote));
+  setzeText("heute-csat", prozent(csat.quote));
   setzeText("text-datenstand", `Simulierte Beispieldaten · Datenstand ${bericht.erstellt ?? "unbekannt"}`);
 }
 
