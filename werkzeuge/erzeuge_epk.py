@@ -1,11 +1,11 @@
-"""Zeichnet die drei EPKs als SVG-Dateien in praesentation/generiert/epk/.
+"""Zeichnet die EPKs als SVG-Dateien in praesentation/generiert/epk/.
 
 Start: python werkzeuge/erzeuge_epk.py
 
 Jede EPK ist eine Liste von Elementen (Typ, Position, Text) und Kanten (von, nach, Knickpunkte).
 Die Kanten verlaufen nur waagerecht und senkrecht, so kreuzen sich keine Pfeile. Gestrichelte
-Rahmen markieren in der Haupt-EPK die Support-Level – nur als Lesehilfe, denn wer eine Funktion
-ausführt, zeigt in der EPK die Organisationseinheit.
+Rahmen sind nur eine Lesehilfe: In der Haupt-EPK markieren sie die Support-Level (wer eine Funktion
+ausführt, zeigt in der EPK die Organisationseinheit), im Vorher-Nachher-Vergleich die KI-Schritte.
 """
 from html import escape
 from pathlib import Path
@@ -26,7 +26,7 @@ STIL = {
     "org": ("#fff1a8", "#a07c00"),
     "info": ("#d8e7fb", "#2f6db5"),
 }
-RAHMEN_FARBEN = {1: "#0f7c80", 2: "#6b46c1", 3: "#c05621"}   # Farbe je Support-Level
+RAHMEN_FARBEN = {"1st": "#0f7c80", "2nd": "#6b46c1", "3rd": "#c05621", "ki": "#1d4ed8"}
 
 
 def groesse(typ: str) -> tuple[float, float]:
@@ -87,16 +87,17 @@ def form_svg(element: dict) -> str:
 
 
 def rahmen_svg(rahmen: dict) -> str:
-    """Return einen gestrichelten Rahmen mit Beschriftung oben links (Lesehilfe für ein Level)."""
+    """Return einen gestrichelten Rahmen mit Beschriftung oben links oder oben rechts (Lesehilfe)."""
     x, y, b, h = rahmen["x"], rahmen["y"], rahmen["breite"], rahmen["hoehe"]
-    farbe = RAHMEN_FARBEN[rahmen["level"]]
+    farbe = RAHMEN_FARBEN[rahmen["art"]]
     schild_breite = len(rahmen["text"]) * 7.6 + 18
+    schild_x = x + b - 12 - schild_breite if rahmen.get("schild") == "rechts" else x + 12
     return (
         f'<rect x="{x}" y="{y}" width="{b}" height="{h}" rx="14" fill="{farbe}" fill-opacity="0.05" '
         f'stroke="{farbe}" stroke-width="2" stroke-dasharray="8 6"/>'
-        f'<rect x="{x + 12}" y="{y - 10}" width="{schild_breite:.0f}" height="20" rx="10" fill="#ffffff" '
+        f'<rect x="{schild_x:.0f}" y="{y - 10}" width="{schild_breite:.0f}" height="20" rx="10" fill="#ffffff" '
         f'stroke="{farbe}" stroke-width="1.5"/>'
-        f'<text x="{x + 12 + schild_breite / 2:.0f}" y="{y + 0.5}" font-size="12.5" font-weight="700" '
+        f'<text x="{schild_x + schild_breite / 2:.0f}" y="{y + 0.5}" font-size="12.5" font-weight="700" '
         f'fill="{farbe}" text-anchor="middle" dominant-baseline="middle">{escape(rahmen["text"])}</text>'
     )
 
@@ -224,15 +225,15 @@ def epk_serviceanfrage() -> tuple[dict, list[tuple], int, int, list[dict]]:
     kanten += [(f"i_{name}", f"f_{name}") for name in
                ("erfassen", "priorisieren", "1st", "mitteilen", "schliessen")]
     rahmen = [
-        {"level": 1, "x": 8, "y": 128, "breite": 478, "hoehe": 544, "text": "1st Level · Service Desk"},
-        {"level": 2, "x": 512, "y": 598, "breite": 552, "hoehe": 268, "text": "2nd Level · Fachsupport"},
-        {"level": 3, "x": 884, "y": 914, "breite": 456, "hoehe": 354, "text": "3rd Level · Expert:innen"},
-        {"level": 1, "x": 8, "y": 1280, "breite": 478, "hoehe": 330, "text": "1st Level · Service Desk"},
+        {"art": "1st", "x": 8, "y": 128, "breite": 478, "hoehe": 544, "text": "1st Level · Service Desk"},
+        {"art": "2nd", "x": 512, "y": 598, "breite": 552, "hoehe": 268, "text": "2nd Level · Fachsupport"},
+        {"art": "3rd", "x": 884, "y": 914, "breite": 456, "hoehe": 354, "text": "3rd Level · Expert:innen"},
+        {"art": "1st", "x": 8, "y": 1280, "breite": 478, "hoehe": 330, "text": "1st Level · Service Desk"},
     ]
     return el, kanten, 1350, 1625, rahmen
 
 
-def epk_change() -> tuple[dict, list[tuple], int, int]:
+def epk_change() -> tuple[dict, list[tuple], int, int, list[dict]]:
     """Teilprozess Change Management mit Wirtschaftlichkeitsprüfung durch Expert:innen."""
     a, b = 250, 700
     el = {
@@ -266,10 +267,29 @@ def epk_change() -> tuple[dict, list[tuple], int, int]:
         ("o_rfc", "f_rfc"), ("i_rfc", "f_rfc"), ("o_pruefen", "f_pruefen"), ("i_pruefen", "f_pruefen"),
         ("o_umsetzen", "f_umsetzen"), ("o_review", "f_review"), ("o_workaround", "f_workaround"),
     ]
-    return el, kanten, 940, 760
+    return el, kanten, 940, 760, []
 
 
-def epk_ki() -> tuple[dict, list[tuple], int, int]:
+def epk_ki_vorher() -> tuple[dict, list[tuple], int, int, list[dict]]:
+    """Ausschnitt aus PS1: die Funktion, die mit KI verfeinert wird (Vorher-Nachher-Vergleich)."""
+    a = 250
+    el = {
+        "e_start": e("ereignis", a, 30, "Ticket ist erfasst"),
+        "f_priorisieren": e("funktion", a, 115, "Ticket kategorisieren\nund priorisieren"),
+        "o_priorisieren": e("org", a - 172, 115, "Service Desk\n(1st Level)"),
+        "i_priorisieren": e("info", a + 160, 115, "SLA-Prioritäten-\nmatrix"),
+        "e_ende": e("ereignis", a, 200, "Ticket ist\npriorisiert"),
+    }
+    kanten = [
+        ("e_start", "f_priorisieren"), ("f_priorisieren", "e_ende"),
+        ("o_priorisieren", "f_priorisieren"), ("i_priorisieren", "f_priorisieren"),
+    ]
+    rahmen = [{"art": "ki", "x": 8, "y": 78, "breite": 472, "hoehe": 74, "schild": "rechts",
+               "text": "wird mit KI verfeinert"}]
+    return el, kanten, 490, 235, rahmen
+
+
+def epk_ki() -> tuple[dict, list[tuple], int, int, list[dict]]:
     """Verfeinerung von „Ticket kategorisieren und priorisieren“ mit KI-Unterstützung (PS2)."""
     a, b = 250, 700
     el = {
@@ -311,21 +331,25 @@ def epk_ki() -> tuple[dict, list[tuple], int, int]:
         ("o_filtern", "f_filtern"), ("i_filtern", "f_filtern"), ("o_ki", "f_ki"), ("i_ki", "f_ki"),
         ("o_pruefen", "f_pruefen"), ("o_ersatz", "f_ersatz"), ("o_freigeben", "f_freigeben"),
     ]
-    return el, kanten, 940, 965
+    # Nur die neuen, automatischen Schritte; die Freigabe durch den Menschen gab es schon vorher.
+    rahmen = [{"art": "ki", "x": 6, "y": 76, "breite": 930, "hoehe": 622, "schild": "rechts",
+               "text": "neu: KI-Unterstützung (automatisch)"}]
+    return el, kanten, 940, 965, rahmen
 
 
 def main() -> None:
     AUSGABE_ORDNER.mkdir(parents=True, exist_ok=True)
 
-    elemente, kanten, breite, hoehe, rahmen = epk_serviceanfrage()
-    (AUSGABE_ORDNER / "serviceanfrage.svg").write_text(
-        zeichne(elemente, kanten, breite, hoehe, rahmen), encoding="utf-8"
-    )
-
-    for dateiname, epk in (("change.svg", epk_change), ("ki.svg", epk_ki)):
-        elemente, kanten, breite, hoehe = epk()
+    epks = {
+        "serviceanfrage.svg": epk_serviceanfrage,
+        "change.svg": epk_change,
+        "ki-vorher.svg": epk_ki_vorher,
+        "ki.svg": epk_ki,
+    }
+    for dateiname, epk in epks.items():
+        elemente, kanten, breite, hoehe, rahmen = epk()
         (AUSGABE_ORDNER / dateiname).write_text(
-            zeichne(elemente, kanten, breite, hoehe, rahmen=[]), encoding="utf-8"
+            zeichne(elemente, kanten, breite, hoehe, rahmen), encoding="utf-8"
         )
     print(f"EPKs gespeichert in {AUSGABE_ORDNER}")
 

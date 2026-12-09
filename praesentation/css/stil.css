@@ -307,6 +307,12 @@ td.nein { color: var(--rot); font-weight: 700; }
 }
 
 .epk:hover { transform: scale(1.01); }
+.vorher-nachher { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; min-height: 0; }
+.vergleich-links, .vergleich-rechts { display: flex; flex-direction: column; min-height: 0; }
+.vergleich-titel { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1d4ed8; margin-bottom: 8px; }
+.vergleich-links .epk { max-height: 190px; margin: 0; }
+.vergleich-pfeil { margin: 10px 0 14px; }
+.vergleich-rechts .epk-rahmen { flex: 1; }
 .epk-rahmen { height: 100%; display: flex; align-items: flex-start; justify-content: center; min-height: 0; }
 
 #zoom {
