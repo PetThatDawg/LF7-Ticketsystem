@@ -3,8 +3,9 @@
 Start: python werkzeuge/erzeuge_epk.py
 
 Jede EPK ist eine Liste von Elementen (Typ, Position, Text) und Kanten (von, nach, Knickpunkte).
-Die Kanten verlaufen nur waagerecht und senkrecht, so kreuzen sich keine Pfeile. Lange EPKs
-werden zusätzlich in Ausschnitte geteilt, damit sie auf eine Folie passen.
+Die Kanten verlaufen nur waagerecht und senkrecht, so kreuzen sich keine Pfeile. Gestrichelte
+Rahmen markieren in der Haupt-EPK die Support-Level – nur als Lesehilfe, denn wer eine Funktion
+ausführt, zeigt in der EPK die Organisationseinheit.
 """
 from html import escape
 from pathlib import Path
@@ -25,6 +26,7 @@ STIL = {
     "org": ("#fff1a8", "#a07c00"),
     "info": ("#d8e7fb", "#2f6db5"),
 }
+RAHMEN_FARBEN = {1: "#0f7c80", 2: "#6b46c1", 3: "#c05621"}   # Farbe je Support-Level
 
 
 def groesse(typ: str) -> tuple[float, float]:
@@ -84,6 +86,21 @@ def form_svg(element: dict) -> str:
     return form + text_svg(x, y, text)
 
 
+def rahmen_svg(rahmen: dict) -> str:
+    """Return einen gestrichelten Rahmen mit Beschriftung oben links (Lesehilfe für ein Level)."""
+    x, y, b, h = rahmen["x"], rahmen["y"], rahmen["breite"], rahmen["hoehe"]
+    farbe = RAHMEN_FARBEN[rahmen["level"]]
+    schild_breite = len(rahmen["text"]) * 7.6 + 18
+    return (
+        f'<rect x="{x}" y="{y}" width="{b}" height="{h}" rx="14" fill="{farbe}" fill-opacity="0.05" '
+        f'stroke="{farbe}" stroke-width="2" stroke-dasharray="8 6"/>'
+        f'<rect x="{x + 12}" y="{y - 10}" width="{schild_breite:.0f}" height="20" rx="10" fill="#ffffff" '
+        f'stroke="{farbe}" stroke-width="1.5"/>'
+        f'<text x="{x + 12 + schild_breite / 2:.0f}" y="{y + 0.5}" font-size="12.5" font-weight="700" '
+        f'fill="{farbe}" text-anchor="middle" dominant-baseline="middle">{escape(rahmen["text"])}</text>'
+    )
+
+
 def kante_auf_rand(element: dict, richtung_x: float, richtung_y: float) -> tuple[float, float]:
     """Return den Punkt auf dem Rand des Elements in Richtung des nächsten Knickpunkts."""
     halbe_breite, halbe_hoehe = groesse(element["typ"])
@@ -110,12 +127,13 @@ def linie_svg(elemente: dict, kante: tuple) -> str:
     return f'<polyline points="{koordinaten}" fill="none" stroke="{farbe}" stroke-width="1.6"{pfeil}/>'
 
 
-def zeichne(elemente: dict, kanten: list[tuple], breite: int, sicht: tuple[int, int, int, int]) -> str:
-    """Return ein vollständiges SVG-Dokument mit dem angegebenen Ausschnitt (viewBox)."""
-    # Formen zuerst, Linien danach: So bleiben alle Pfeilspitzen sichtbar.
-    inhalt = [form_svg(element) for element in elemente.values()]
+def zeichne(elemente: dict, kanten: list[tuple], breite: int, hoehe: int, rahmen: list[dict]) -> str:
+    """Return ein vollständiges SVG-Dokument mit der ganzen EPK."""
+    # Rahmen ganz hinten, dann Formen, Linien zuletzt: So bleiben alle Pfeilspitzen sichtbar.
+    inhalt = [rahmen_svg(eintrag) for eintrag in rahmen]
+    inhalt += [form_svg(element) for element in elemente.values()]
     inhalt += [linie_svg(elemente, kante) for kante in kanten]
-    x, y, b, h = sicht
+    x, y, b, h = 0, 0, breite, hoehe
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {b} {h}" '
         f'font-family="Segoe UI, Arial, sans-serif" fill="#1d2433">\n'
@@ -130,9 +148,9 @@ def e(typ: str, x: float, y: float, text: str) -> dict:
     return {"typ": typ, "x": x, "y": y, "text": text}
 
 
-def epk_serviceanfrage() -> tuple[dict, list[tuple], int, int]:
+def epk_serviceanfrage() -> tuple[dict, list[tuple], int, int, list[dict]]:
     """Hauptprozess: Eingang über alle Kanäle, 1st/2nd/3rd Level, Change, Abschluss."""
-    a, b, c = 250, 630, 990     # Spalten: 1st, 2nd und 3rd Level
+    a, b, c = 250, 760, 1130    # Spalten: 1st, 2nd und 3rd Level
     org_a, org_b, org_c = a - 172, b - 172, c - 172
     info_a = a + 160
     el = {
@@ -159,15 +177,15 @@ def epk_serviceanfrage() -> tuple[dict, list[tuple], int, int]:
         "o_2nd": e("org", org_b, 700, "Fachsupport\n(2nd Level)"),
         "x_2nd": e("konnektor", b, 765, "XOR"),
         "e_2nd_geloest": e("ereignis", b, 830, "Lösung liegt vor"),
-        "e_experten": e("ereignis", 830, 830, "Expertenwissen ist\nerforderlich"),
+        "e_experten": e("ereignis", b + 200, 830, "Expertenwissen ist\nerforderlich"),
         "x_3rd_eingang": e("konnektor", c, 895, "XOR"),
         "f_3rd": e("funktion", c, 960, "Ursache analysieren und\nLösung erarbeiten"),
         "o_3rd": e("org", org_c, 960, "Expert:innen\n(3rd Level)"),
         "x_3rd": e("konnektor", c, 1025, "XOR"),
-        "e_3rd_geloest": e("ereignis", 890, 1090, "Lösung ohne Change\nliegt vor"),
-        "e_change": e("ereignis", 1090, 1090, "Change ist\nerforderlich"),
-        "w_change": e("wegweiser", 1090, 1160, "Change Management\n(Teilprozess)"),
-        "e_change_fertig": e("ereignis", 1090, 1230, "Change-Verfahren\nist abgeschlossen"),
+        "e_3rd_geloest": e("ereignis", c - 100, 1090, "Lösung ohne Change\nliegt vor"),
+        "e_change": e("ereignis", c + 100, 1090, "Change ist\nerforderlich"),
+        "w_change": e("wegweiser", c + 100, 1160, "Change Management\n(Teilprozess)"),
+        "e_change_fertig": e("ereignis", c + 100, 1230, "Change-Verfahren\nist abgeschlossen"),
         "x_abschluss": e("konnektor", a, 1300, "XOR"),
         "f_mitteilen": e("funktion", a, 1365, "Lösung mitteilen und\nBestätigung einholen"),
         "o_mitteilen": e("org", org_a, 1365, "Service Desk\n(1st Level)"),
@@ -187,17 +205,17 @@ def epk_serviceanfrage() -> tuple[dict, list[tuple], int, int]:
         ("e_standard", "f_1st"), ("f_1st", "x_1st"), ("x_1st", "e_1st_geloest"),
         ("x_1st", "e_fachsupport", [(b, 570)]),
         ("e_fachsupport", "f_2nd"), ("f_2nd", "x_2nd"), ("x_2nd", "e_2nd_geloest"),
-        ("x_2nd", "e_experten", [(830, 765)]),
+        ("x_2nd", "e_experten", [(b + 200, 765)]),
         ("e_p1", "x_3rd_eingang"),
-        ("e_experten", "x_3rd_eingang", [(830, 895)]),
+        ("e_experten", "x_3rd_eingang", [(b + 200, 895)]),
         ("x_3rd_eingang", "f_3rd"), ("f_3rd", "x_3rd"),
-        ("x_3rd", "e_3rd_geloest", [(890, 1025)]),
-        ("x_3rd", "e_change", [(1090, 1025)]),
+        ("x_3rd", "e_3rd_geloest", [(c - 100, 1025)]),
+        ("x_3rd", "e_change", [(c + 100, 1025)]),
         ("e_change", "w_change"), ("w_change", "e_change_fertig"),
         ("e_1st_geloest", "x_abschluss"),
         ("e_2nd_geloest", "x_abschluss", [(b, 1300)]),
-        ("e_3rd_geloest", "x_abschluss", [(890, 1300)]),
-        ("e_change_fertig", "x_abschluss", [(1090, 1300)]),
+        ("e_3rd_geloest", "x_abschluss", [(c - 100, 1300)]),
+        ("e_change_fertig", "x_abschluss", [(c + 100, 1300)]),
         ("x_abschluss", "f_mitteilen"), ("f_mitteilen", "e_bestaetigt"),
         ("e_bestaetigt", "f_schliessen"), ("f_schliessen", "e_geschlossen"),
     ]
@@ -205,7 +223,13 @@ def epk_serviceanfrage() -> tuple[dict, list[tuple], int, int]:
                ("erfassen", "priorisieren", "1st", "2nd", "3rd", "mitteilen", "schliessen")]
     kanten += [(f"i_{name}", f"f_{name}") for name in
                ("erfassen", "priorisieren", "1st", "mitteilen", "schliessen")]
-    return el, kanten, 1220, 1615
+    rahmen = [
+        {"level": 1, "x": 8, "y": 128, "breite": 478, "hoehe": 544, "text": "1st Level · Service Desk"},
+        {"level": 2, "x": 512, "y": 598, "breite": 552, "hoehe": 268, "text": "2nd Level · Fachsupport"},
+        {"level": 3, "x": 884, "y": 914, "breite": 456, "hoehe": 354, "text": "3rd Level · Expert:innen"},
+        {"level": 1, "x": 8, "y": 1280, "breite": 478, "hoehe": 330, "text": "1st Level · Service Desk"},
+    ]
+    return el, kanten, 1350, 1625, rahmen
 
 
 def epk_change() -> tuple[dict, list[tuple], int, int]:
@@ -293,20 +317,15 @@ def epk_ki() -> tuple[dict, list[tuple], int, int]:
 def main() -> None:
     AUSGABE_ORDNER.mkdir(parents=True, exist_ok=True)
 
-    elemente, kanten, breite, hoehe = epk_serviceanfrage()
-    ausschnitte = {
-        "serviceanfrage.svg": (0, 0, breite, hoehe),
-        "serviceanfrage-1-eingang.svg": (0, 0, breite, 600),
-        "serviceanfrage-2-eskalation.svg": (0, 545, breite, 580),
-        "serviceanfrage-3-abschluss.svg": (0, 1050, breite, hoehe - 1050),
-    }
-    for dateiname, sicht in ausschnitte.items():
-        (AUSGABE_ORDNER / dateiname).write_text(zeichne(elemente, kanten, breite, sicht), encoding="utf-8")
+    elemente, kanten, breite, hoehe, rahmen = epk_serviceanfrage()
+    (AUSGABE_ORDNER / "serviceanfrage.svg").write_text(
+        zeichne(elemente, kanten, breite, hoehe, rahmen), encoding="utf-8"
+    )
 
     for dateiname, epk in (("change.svg", epk_change), ("ki.svg", epk_ki)):
         elemente, kanten, breite, hoehe = epk()
         (AUSGABE_ORDNER / dateiname).write_text(
-            zeichne(elemente, kanten, breite, (0, 0, breite, hoehe)), encoding="utf-8"
+            zeichne(elemente, kanten, breite, hoehe, rahmen=[]), encoding="utf-8"
         )
     print(f"EPKs gespeichert in {AUSGABE_ORDNER}")
 

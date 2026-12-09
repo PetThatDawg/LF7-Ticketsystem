@@ -331,6 +331,7 @@ td.nein { color: var(--rot); font-weight: 700; }
 .symbol.info { background: #d8e7fb; border-color: #2f6db5; }
 .symbol.konnektor { width: 16px; height: 16px; border-radius: 50%; background: #fff; border-color: #333; }
 .symbol.wegweiser { background: #cdeccd; border-color: #2e7d32; border-radius: 4px; box-shadow: 4px -4px 0 -1px #cdeccd, 4px -4px 0 0 #2e7d32; }
+.symbol.rahmen { background: rgba(15, 124, 128, .06); border: 2px dashed #0f7c80; border-radius: 5px; }
 
 /* ---------- Kennzahlen: Ring, Kachel, Balken ---------- */
 
@@ -451,6 +452,7 @@ pre {
   background: #fffbe8;
   border-top: 3px solid #e0b100;
   padding: 12px 22px;
+  white-space: pre-line;
   font-size: 16px;
   line-height: 1.45;
   z-index: 5;

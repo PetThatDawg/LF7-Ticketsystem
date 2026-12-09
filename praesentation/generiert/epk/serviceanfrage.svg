@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 1615" font-family="Segoe UI, Arial, sans-serif" fill="#1d2433">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1350 1625" font-family="Segoe UI, Arial, sans-serif" fill="#1d2433">
 <defs><marker id="pfeil" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
-<rect x="0" y="0" width="1220" height="1615" fill="#ffffff"/>
+<rect x="0" y="0" width="1350" height="1625" fill="#ffffff"/>
+<rect x="8" y="128" width="478" height="544" rx="14" fill="#0f7c80" fill-opacity="0.05" stroke="#0f7c80" stroke-width="2" stroke-dasharray="8 6"/><rect x="20" y="118" width="200" height="20" rx="10" fill="#ffffff" stroke="#0f7c80" stroke-width="1.5"/><text x="120" y="128.5" font-size="12.5" font-weight="700" fill="#0f7c80" text-anchor="middle" dominant-baseline="middle">1st Level · Service Desk</text>
+<rect x="512" y="598" width="552" height="268" rx="14" fill="#6b46c1" fill-opacity="0.05" stroke="#6b46c1" stroke-width="2" stroke-dasharray="8 6"/><rect x="524" y="588" width="193" height="20" rx="10" fill="#ffffff" stroke="#6b46c1" stroke-width="1.5"/><text x="620" y="598.5" font-size="12.5" font-weight="700" fill="#6b46c1" text-anchor="middle" dominant-baseline="middle">2nd Level · Fachsupport</text>
+<rect x="884" y="914" width="456" height="354" rx="14" fill="#c05621" fill-opacity="0.05" stroke="#c05621" stroke-width="2" stroke-dasharray="8 6"/><rect x="896" y="904" width="200" height="20" rx="10" fill="#ffffff" stroke="#c05621" stroke-width="1.5"/><text x="996" y="914.5" font-size="12.5" font-weight="700" fill="#c05621" text-anchor="middle" dominant-baseline="middle">3rd Level · Expert:innen</text>
+<rect x="8" y="1280" width="478" height="330" rx="14" fill="#0f7c80" fill-opacity="0.05" stroke="#0f7c80" stroke-width="2" stroke-dasharray="8 6"/><rect x="20" y="1270" width="200" height="20" rx="10" fill="#ffffff" stroke="#0f7c80" stroke-width="1.5"/><text x="120" y="1280.5" font-size="12.5" font-weight="700" fill="#0f7c80" text-anchor="middle" dominant-baseline="middle">1st Level · Service Desk</text>
 <polygon points="72.0,14.0 228.0,14.0 242.0,40 228.0,66.0 72.0,66.0 58.0,40" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="150" y="31.9">Anfrage per E-Mail, Telefon</tspan><tspan x="150" y="48.1">oder Portal ist eingegangen</tspan></text>
 <polygon points="292.0,14.0 448.0,14.0 462.0,40 448.0,66.0 292.0,66.0 278.0,40" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="370" y="31.9">Monitoring-Alarm</tspan><tspan x="370" y="48.1">ist ausgelöst</tspan></text>
 <circle cx="250" cy="105" r="15" fill="#ffffff" stroke="#333333" stroke-width="1.6"/><text font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="105.5">XOR</tspan></text>
@@ -13,26 +17,26 @@
 <rect x="352.0" y="288.0" width="116" height="44" fill="#d8e7fb" stroke="#2f6db5" stroke-width="1.6"/><text font-size="11.5" text-anchor="middle" dominant-baseline="middle"><tspan x="410" y="303.1">SLA-Prioritäten-</tspan><tspan x="410" y="316.9">matrix</tspan></text>
 <circle cx="250" cy="375" r="15" fill="#ffffff" stroke="#333333" stroke-width="1.6"/><text font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="375.5">XOR</tspan></text>
 <polygon points="172.0,414.0 328.0,414.0 342.0,440 328.0,466.0 172.0,466.0 158.0,440" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="431.9">Ticket ist priorisiert</tspan><tspan x="250" y="448.1">(P2 bis P4)</tspan></text>
-<polygon points="912.0,414.0 1068.0,414.0 1082.0,440 1068.0,466.0 912.0,466.0 898.0,440" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="990" y="431.9">Kritische Störung (P1)</tspan><tspan x="990" y="448.1">liegt vor</tspan></text>
+<polygon points="1052.0,414.0 1208.0,414.0 1222.0,440 1208.0,466.0 1052.0,466.0 1038.0,440" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="1130" y="431.9">Kritische Störung (P1)</tspan><tspan x="1130" y="448.1">liegt vor</tspan></text>
 <rect x="158.0" y="479.0" width="184" height="52" rx="10" fill="#cdeccd" stroke="#2e7d32" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="496.9">Lösung mit Wissens-</tspan><tspan x="250" y="513.1">artikel erarbeiten</tspan></text>
 <ellipse cx="78" cy="505" rx="62" ry="24" fill="#fff1a8" stroke="#a07c00" stroke-width="1.6"/><text font-size="11.5" text-anchor="middle" dominant-baseline="middle"><tspan x="78" y="498.1">Service Desk</tspan><tspan x="78" y="511.9">(1st Level)</tspan></text>
 <rect x="352.0" y="483.0" width="116" height="44" fill="#d8e7fb" stroke="#2f6db5" stroke-width="1.6"/><text font-size="11.5" text-anchor="middle" dominant-baseline="middle"><tspan x="410" y="498.1">Wissens-</tspan><tspan x="410" y="511.9">datenbank</tspan></text>
 <circle cx="250" cy="570" r="15" fill="#ffffff" stroke="#333333" stroke-width="1.6"/><text font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="570.5">XOR</tspan></text>
 <polygon points="172.0,609.0 328.0,609.0 342.0,635 328.0,661.0 172.0,661.0 158.0,635" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="635.0">Anfrage ist gelöst</tspan></text>
-<polygon points="552.0,609.0 708.0,609.0 722.0,635 708.0,661.0 552.0,661.0 538.0,635" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="630" y="626.9">Fachsupport ist</tspan><tspan x="630" y="643.1">erforderlich</tspan></text>
-<rect x="538.0" y="674.0" width="184" height="52" rx="10" fill="#cdeccd" stroke="#2e7d32" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="630" y="691.9">Störung analysieren</tspan><tspan x="630" y="708.1">und lösen</tspan></text>
-<ellipse cx="458" cy="700" rx="62" ry="24" fill="#fff1a8" stroke="#a07c00" stroke-width="1.6"/><text font-size="11.5" text-anchor="middle" dominant-baseline="middle"><tspan x="458" y="693.1">Fachsupport</tspan><tspan x="458" y="706.9">(2nd Level)</tspan></text>
-<circle cx="630" cy="765" r="15" fill="#ffffff" stroke="#333333" stroke-width="1.6"/><text font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="middle"><tspan x="630" y="765.5">XOR</tspan></text>
-<polygon points="552.0,804.0 708.0,804.0 722.0,830 708.0,856.0 552.0,856.0 538.0,830" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="630" y="830.0">Lösung liegt vor</tspan></text>
-<polygon points="752.0,804.0 908.0,804.0 922.0,830 908.0,856.0 752.0,856.0 738.0,830" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="830" y="821.9">Expertenwissen ist</tspan><tspan x="830" y="838.1">erforderlich</tspan></text>
-<circle cx="990" cy="895" r="15" fill="#ffffff" stroke="#333333" stroke-width="1.6"/><text font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="middle"><tspan x="990" y="895.5">XOR</tspan></text>
-<rect x="898.0" y="934.0" width="184" height="52" rx="10" fill="#cdeccd" stroke="#2e7d32" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="990" y="951.9">Ursache analysieren und</tspan><tspan x="990" y="968.1">Lösung erarbeiten</tspan></text>
-<ellipse cx="818" cy="960" rx="62" ry="24" fill="#fff1a8" stroke="#a07c00" stroke-width="1.6"/><text font-size="11.5" text-anchor="middle" dominant-baseline="middle"><tspan x="818" y="953.1">Expert:innen</tspan><tspan x="818" y="966.9">(3rd Level)</tspan></text>
-<circle cx="990" cy="1025" r="15" fill="#ffffff" stroke="#333333" stroke-width="1.6"/><text font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="middle"><tspan x="990" y="1025.5">XOR</tspan></text>
-<polygon points="812.0,1064.0 968.0,1064.0 982.0,1090 968.0,1116.0 812.0,1116.0 798.0,1090" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="890" y="1081.9">Lösung ohne Change</tspan><tspan x="890" y="1098.1">liegt vor</tspan></text>
-<polygon points="1012.0,1064.0 1168.0,1064.0 1182.0,1090 1168.0,1116.0 1012.0,1116.0 998.0,1090" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="1090" y="1081.9">Change ist</tspan><tspan x="1090" y="1098.1">erforderlich</tspan></text>
-<rect x="1006.0" y="1128.0" width="184" height="52" rx="10" fill="#cdeccd" stroke="#2e7d32" stroke-width="1.6"/><rect x="998.0" y="1134.0" width="184" height="52" rx="10" fill="#cdeccd" stroke="#2e7d32" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="1090" y="1151.9">Change Management</tspan><tspan x="1090" y="1168.1">(Teilprozess)</tspan></text>
-<polygon points="1012.0,1204.0 1168.0,1204.0 1182.0,1230 1168.0,1256.0 1012.0,1256.0 998.0,1230" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="1090" y="1221.9">Change-Verfahren</tspan><tspan x="1090" y="1238.1">ist abgeschlossen</tspan></text>
+<polygon points="682.0,609.0 838.0,609.0 852.0,635 838.0,661.0 682.0,661.0 668.0,635" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="760" y="626.9">Fachsupport ist</tspan><tspan x="760" y="643.1">erforderlich</tspan></text>
+<rect x="668.0" y="674.0" width="184" height="52" rx="10" fill="#cdeccd" stroke="#2e7d32" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="760" y="691.9">Störung analysieren</tspan><tspan x="760" y="708.1">und lösen</tspan></text>
+<ellipse cx="588" cy="700" rx="62" ry="24" fill="#fff1a8" stroke="#a07c00" stroke-width="1.6"/><text font-size="11.5" text-anchor="middle" dominant-baseline="middle"><tspan x="588" y="693.1">Fachsupport</tspan><tspan x="588" y="706.9">(2nd Level)</tspan></text>
+<circle cx="760" cy="765" r="15" fill="#ffffff" stroke="#333333" stroke-width="1.6"/><text font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="middle"><tspan x="760" y="765.5">XOR</tspan></text>
+<polygon points="682.0,804.0 838.0,804.0 852.0,830 838.0,856.0 682.0,856.0 668.0,830" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="760" y="830.0">Lösung liegt vor</tspan></text>
+<polygon points="882.0,804.0 1038.0,804.0 1052.0,830 1038.0,856.0 882.0,856.0 868.0,830" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="960" y="821.9">Expertenwissen ist</tspan><tspan x="960" y="838.1">erforderlich</tspan></text>
+<circle cx="1130" cy="895" r="15" fill="#ffffff" stroke="#333333" stroke-width="1.6"/><text font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="middle"><tspan x="1130" y="895.5">XOR</tspan></text>
+<rect x="1038.0" y="934.0" width="184" height="52" rx="10" fill="#cdeccd" stroke="#2e7d32" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="1130" y="951.9">Ursache analysieren und</tspan><tspan x="1130" y="968.1">Lösung erarbeiten</tspan></text>
+<ellipse cx="958" cy="960" rx="62" ry="24" fill="#fff1a8" stroke="#a07c00" stroke-width="1.6"/><text font-size="11.5" text-anchor="middle" dominant-baseline="middle"><tspan x="958" y="953.1">Expert:innen</tspan><tspan x="958" y="966.9">(3rd Level)</tspan></text>
+<circle cx="1130" cy="1025" r="15" fill="#ffffff" stroke="#333333" stroke-width="1.6"/><text font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="middle"><tspan x="1130" y="1025.5">XOR</tspan></text>
+<polygon points="952.0,1064.0 1108.0,1064.0 1122.0,1090 1108.0,1116.0 952.0,1116.0 938.0,1090" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="1030" y="1081.9">Lösung ohne Change</tspan><tspan x="1030" y="1098.1">liegt vor</tspan></text>
+<polygon points="1152.0,1064.0 1308.0,1064.0 1322.0,1090 1308.0,1116.0 1152.0,1116.0 1138.0,1090" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="1230" y="1081.9">Change ist</tspan><tspan x="1230" y="1098.1">erforderlich</tspan></text>
+<rect x="1146.0" y="1128.0" width="184" height="52" rx="10" fill="#cdeccd" stroke="#2e7d32" stroke-width="1.6"/><rect x="1138.0" y="1134.0" width="184" height="52" rx="10" fill="#cdeccd" stroke="#2e7d32" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="1230" y="1151.9">Change Management</tspan><tspan x="1230" y="1168.1">(Teilprozess)</tspan></text>
+<polygon points="1152.0,1204.0 1308.0,1204.0 1322.0,1230 1308.0,1256.0 1152.0,1256.0 1138.0,1230" fill="#f6cfe2" stroke="#a3336b" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="1230" y="1221.9">Change-Verfahren</tspan><tspan x="1230" y="1238.1">ist abgeschlossen</tspan></text>
 <circle cx="250" cy="1300" r="15" fill="#ffffff" stroke="#333333" stroke-width="1.6"/><text font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="1300.5">XOR</tspan></text>
 <rect x="158.0" y="1339.0" width="184" height="52" rx="10" fill="#cdeccd" stroke="#2e7d32" stroke-width="1.6"/><text font-size="13.5" text-anchor="middle" dominant-baseline="middle"><tspan x="250" y="1356.9">Lösung mitteilen und</tspan><tspan x="250" y="1373.1">Bestätigung einholen</tspan></text>
 <ellipse cx="78" cy="1365" rx="62" ry="24" fill="#fff1a8" stroke="#a07c00" stroke-width="1.6"/><text font-size="11.5" text-anchor="middle" dominant-baseline="middle"><tspan x="78" y="1358.1">Service Desk</tspan><tspan x="78" y="1371.9">(1st Level)</tspan></text>
@@ -49,27 +53,27 @@
 <polyline points="250,266.0 250,284.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
 <polyline points="250,336.0 250,360" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
 <polyline points="250,390 250,414.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="265,375 990,375 990,414.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="265,375 1130,375 1130,414.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
 <polyline points="250,466.0 250,479.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
 <polyline points="250,531.0 250,555" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
 <polyline points="250,585 250,609.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="265,570 630,570 630,609.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="630,661.0 630,674.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="630,726.0 630,750" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="630,780 630,804.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="645,765 830,765 830,804.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="990,466.0 990,880" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="830,856.0 830,895 975,895" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="990,910 990,934.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="990,986.0 990,1010" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="975,1025 890,1025 890,1064.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="1005,1025 1090,1025 1090,1064.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="1090,1116.0 1090,1134.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="1090,1186.0 1090,1204.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="265,570 760,570 760,609.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="760,661.0 760,674.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="760,726.0 760,750" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="760,780 760,804.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="775,765 960,765 960,804.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="1130,466.0 1130,880" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="960,856.0 960,895 1115,895" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="1130,910 1130,934.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="1130,986.0 1130,1010" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="1115,1025 1030,1025 1030,1064.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="1145,1025 1230,1025 1230,1064.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="1230,1116.0 1230,1134.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="1230,1186.0 1230,1204.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
 <polyline points="250,661.0 250,1285" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="630,856.0 630,1300 265,1300" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="890,1116.0 890,1300 265,1300" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
-<polyline points="1090,1256.0 1090,1300 265,1300" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="760,856.0 760,1300 265,1300" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="1030,1116.0 1030,1300 265,1300" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
+<polyline points="1230,1256.0 1230,1300 265,1300" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
 <polyline points="250,1315 250,1339.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
 <polyline points="250,1391.0 250,1409.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
 <polyline points="250,1461.0 250,1479.0" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#pfeil)"/>
@@ -77,8 +81,8 @@
 <polyline points="140,170 158.0,170" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>
 <polyline points="140,310 158.0,310" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>
 <polyline points="140,505 158.0,505" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>
-<polyline points="520,700 538.0,700" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>
-<polyline points="880,960 898.0,960" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>
+<polyline points="650,700 668.0,700" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>
+<polyline points="1020,960 1038.0,960" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>
 <polyline points="140,1365 158.0,1365" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>
 <polyline points="140,1505 158.0,1505" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>
 <polyline points="352.0,170 342.0,170" fill="none" stroke="#8a8a8a" stroke-width="1.6"/>

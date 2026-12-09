@@ -206,6 +206,7 @@
           <span><span class="symbol org"></span>Organisationseinheit</span>
           <span><span class="symbol info"></span>Informationsobjekt</span>
           <span><span class="symbol wegweiser"></span>Prozesswegweiser</span>
+          <span><span class="symbol rahmen"></span>Support-Level (Lesehilfe)</span>
         </div>
       </div>
       <div class="karte" style="margin-top:14px">
@@ -220,31 +221,10 @@
     </div>
   </div>
   <div class="fuss"><span>Erweiterte EPK (eEPK), Notation nach ARIS</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Das ist der ganze Prozess auf einen Blick. Links die Spalte 1st Level, Mitte 2nd Level, rechts 3rd Level. Auf den nächsten drei Folien gehen wir ihn in Ausschnitten durch.</aside>
-</section>
-
-<section class="folie" data-sprecher="Prozess">
-  <div class="kapitel">PS1 · EPK · Ausschnitt 1 von 3</div>
-  <h1>Eingang, Erfassung, Priorisierung, 1st Level</h1>
-  <div class="inhalt epk-rahmen"><img class="epk" src="generiert/epk/serviceanfrage-1-eingang.svg" alt="EPK Ausschnitt Eingang und 1st Level"></div>
-  <div class="fuss"><span>Zwei Startereignisse: Kund:in oder Monitoring</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Zwei Startereignisse, verbunden mit XOR: Entweder meldet sich ein Kunde oder das Monitoring löst aus. Beides landet im selben Ticketsystem. Nach dem Priorisieren entscheidet ein XOR: P1 geht sofort zum 3rd Level, alles andere bearbeitet erst der 1st Level mit der Wissensdatenbank.</aside>
-</section>
-
-<section class="folie" data-sprecher="Prozess">
-  <div class="kapitel">PS1 · EPK · Ausschnitt 2 von 3</div>
-  <h1>Eskalation in den 2nd und 3rd Level</h1>
-  <div class="inhalt epk-rahmen"><img class="epk" src="generiert/epk/serviceanfrage-2-eskalation.svg" alt="EPK Ausschnitt Eskalation"></div>
-  <div class="fuss"><span>Funktionale Eskalation, P1 direkt in den 3rd Level</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Jede Entscheidung trifft eine Funktion, nie ein Ereignis – deshalb steht vor jedem XOR-Split eine Funktion. Der P1-Weg und der Weg aus dem 2nd Level laufen über ein XOR zusammen in den 3rd Level.</aside>
-</section>
-
-<section class="folie" data-sprecher="Prozess">
-  <div class="kapitel">PS1 · EPK · Ausschnitt 3 von 3</div>
-  <h1>Change-Verzweigung und Abschluss</h1>
-  <div class="inhalt epk-rahmen"><img class="epk" src="generiert/epk/serviceanfrage-3-abschluss.svg" alt="EPK Ausschnitt Abschluss"></div>
-  <div class="fuss"><span>Alle Lösungswege laufen beim 1st Level zusammen</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Braucht die Lösung eine Änderung an Prozessen oder Infrastruktur, verweist der Prozesswegweiser auf den Teilprozess Change Management. Am Ende teilt immer der 1st Level die Lösung mit, holt die Bestätigung ein und dokumentiert – so wächst die Wissensdatenbank.</aside>
+  <aside class="notizen">Der ganze Prozess auf einen Blick – zum Erklären auf die EPK klicken. Die gestrichelten Rahmen zeigen die Support-Level; sie sind nur eine Lesehilfe, in der EPK selbst zeigen die Organisationseinheiten, wer die Funktion ausführt.
+1) Eingang: Zwei Startereignisse, verbunden mit XOR – Kunde oder Monitoring, beides landet im selben Ticketsystem. Nach dem Priorisieren entscheidet ein XOR: P1 geht sofort zum 3rd Level, alles andere bearbeitet zuerst der 1st Level mit der Wissensdatenbank.
+2) Eskalation: Jede Entscheidung trifft eine Funktion, nie ein Ereignis – deshalb steht vor jedem XOR-Split eine Funktion. Der P1-Weg und der Weg aus dem 2nd Level laufen über ein XOR in den 3rd Level.
+3) Abschluss: Braucht die Lösung eine Änderung an Prozessen oder Infrastruktur, verweist der Prozesswegweiser auf den Teilprozess Change Management. Am Ende teilt immer der 1st Level die Lösung mit, holt die Bestätigung ein und dokumentiert – deshalb taucht der 1st-Level-Rahmen oben und unten auf (Single Point of Contact).</aside>
 </section>
 
 <section class="folie" data-sprecher="Prozess">
