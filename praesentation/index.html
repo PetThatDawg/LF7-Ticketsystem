@@ -331,14 +331,14 @@
       </table>
       <p class="klein" style="margin-top:10px">Gemessen in Servicezeit (Mo–Fr 08–17 Uhr, ohne Feiertage) ab Eingang des Tickets.</p>
       <div class="karte" style="margin-top:16px">
-        <h3>Priorität = Auswirkung × Dringlichkeit</h3>
+        <h3>Priorität aus Auswirkung und Dringlichkeit</h3>
         <table class="matrix">
-          <tr><th>Auswirkung ↓ · Dringlichkeit →</th><th>niedrig</th><th>mittel</th><th>hoch</th></tr>
-          <tr><th>hoch <span>(alle, viele)</span></th><td class="p3">P3</td><td class="p2">P2</td><td class="p1">P1</td></tr>
-          <tr><th>mittel <span>(Abteilung)</span></th><td class="p4">P4</td><td class="p3">P3</td><td class="p2">P2</td></tr>
-          <tr><th>niedrig <span>(eine Person)</span></th><td class="p4">P4</td><td class="p4">P4</td><td class="p3">P3</td></tr>
+          <tr><th>Auswirkung ↓ · Dringlichkeit →</th><th>niedrig (1)</th><th>mittel (2)</th><th>hoch (3)</th></tr>
+          <tr><th>hoch (3) <span>alle, viele</span></th><td class="p3">P3 <span>(4)</span></td><td class="p2">P2 <span>(5)</span></td><td class="p1">P1 <span>(6)</span></td></tr>
+          <tr><th>mittel (2) <span>Abteilung</span></th><td class="p4">P4 <span>(3)</span></td><td class="p3">P3 <span>(4)</span></td><td class="p2">P2 <span>(5)</span></td></tr>
+          <tr><th>niedrig (1) <span>eine Person</span></th><td class="p4">P4 <span>(2)</span></td><td class="p4">P4 <span>(3)</span></td><td class="p3">P3 <span>(4)</span></td></tr>
         </table>
-        <p class="klein" style="margin:8px 0 0">Auswirkung: Wie viele sind betroffen? · Dringlichkeit: Wie schnell entsteht Schaden?</p>
+        <p class="klein" style="margin:8px 0 0">Punkte addieren: Summe 6 = P1 · 5 = P2 · 4 = P3 · 3 oder weniger = P4<br>Auswirkung: Wie viele sind betroffen? · Dringlichkeit: Wie schnell entsteht Schaden?</p>
       </div>
     </div>
     <div>
@@ -352,7 +352,7 @@
     </div>
   </div>
   <div class="fuss"><span>Quelle: daten/sla.json</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Priorität per Matrix: Auswirkung (eine Person, Abteilung, alle) und Dringlichkeit (kann warten, Arbeit eingeschränkt, Arbeit steht) je niedrig/mittel/hoch. Beispiel M-001 ERP-Server ausgefallen: alle betroffen, Arbeit steht → P1. T-001 Passwort: eine Person, aber sie kann gar nicht arbeiten → P3. T-010 Software-Update: eine Person, alte Version läuft → P4. Erstreaktion heißt: Ein Mensch hat das Ticket qualifiziert angenommen, nicht nur eine automatische Eingangsbestätigung. Die Ziele auf der rechten Seite sind genau unsere drei KPIs.</aside>
+  <aside class="notizen">Priorität per Matrix: Auswirkung (eine Person, Abteilung, alle) und Dringlichkeit (kann warten, Arbeit eingeschränkt, Arbeit steht) je niedrig = 1, mittel = 2, hoch = 3 Punkte. Die Summe ergibt die Priorität; die Matrix zeigt das Ergebnis direkt, damit niemand rechnen muss. Beispiel M-001 ERP-Server ausgefallen: alle betroffen, Arbeit steht → P1. T-001 Passwort: eine Person, aber sie kann gar nicht arbeiten → P3. T-010 Software-Update: eine Person, alte Version läuft → P4. Erstreaktion heißt: Ein Mensch hat das Ticket qualifiziert angenommen, nicht nur eine automatische Eingangsbestätigung. Die Ziele auf der rechten Seite sind genau unsere drei KPIs.</aside>
 </section>
 
 <section class="folie" data-sprecher="Prozess">

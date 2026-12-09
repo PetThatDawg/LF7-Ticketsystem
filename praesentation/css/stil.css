@@ -286,6 +286,7 @@ td.nein { color: var(--rot); font-weight: 700; }
 .matrix tr > th:first-child { text-align: left; }
 .matrix th span { font-weight: 400; opacity: .75; font-size: 12px; }
 .matrix td { font-weight: 700; }
+.matrix td span { font-weight: 400; font-size: 12px; opacity: .8; }
 .matrix .p1 { background: var(--rot-hell); color: var(--rot); }
 .matrix .p2 { background: #fdf1e7; color: #c05621; }
 .matrix .p3 { background: var(--gelb-hell); color: var(--gelb); }
