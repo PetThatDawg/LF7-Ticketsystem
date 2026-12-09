@@ -6,6 +6,9 @@ from ki_assistent import (
     RUECKFRAGE,
     KiFehler,
     bereite_ticket_vor,
+    codex_befehl,
+    codex_fehlermeldung,
+    codex_modell,
     entferne_personendaten,
     erstelle_prompt,
     finde_kategorie,
@@ -152,3 +155,38 @@ def test_eskalationsregel_gilt_auch_wenn_die_ki_sie_vergisst():
 
     ergebnis = bereite_ticket_vor(TICKET, KATEGORIEN, ARTIKEL, ki_stub)
     assert ergebnis["vorschlag"]["eskalation"] is True
+
+
+# ---------- Codex-Aufruf (jedes Teammitglied mit eigenem Konto) ----------
+
+def test_codex_modell_standard_ohne_umgebungsvariable(monkeypatch):
+    monkeypatch.delenv("CODEX_MODELL", raising=False)
+    assert codex_modell() == "gpt-6-luna"
+
+
+def test_codex_modell_aus_umgebungsvariable(monkeypatch):
+    monkeypatch.setenv("CODEX_MODELL", " anderes-modell ")
+    assert codex_modell() == "anderes-modell"
+
+
+def test_codex_befehl_mit_modell_und_sicheren_optionen(tmp_path):
+    befehl = codex_befehl("codex", "gpt-6-luna", tmp_path / "antwort.txt")
+    assert befehl[befehl.index("--model") + 1] == "gpt-6-luna"
+    assert befehl[befehl.index("--sandbox") + 1] == "read-only"
+    assert 'web_search="disabled"' in befehl
+    assert befehl[-1] == "-"
+
+
+def test_codex_befehl_ohne_modell_ueberlaesst_die_wahl_dem_konto(tmp_path):
+    befehl = codex_befehl("codex", "", tmp_path / "antwort.txt")
+    assert "--model" not in befehl
+
+
+@pytest.mark.parametrize("stderr, erwartet", [
+    ("Error: 401 Unauthorized", "Anmeldung"),
+    ("You've hit your usage limit", "Nutzungslimit"),
+    ("model gpt-6-luna does not exist", "CODEX_MODELL"),
+    ("irgendein anderer Fehler", "Exitcode 1"),
+])
+def test_codex_fehlermeldung_erklaert_die_ursache(stderr, erwartet):
+    assert erwartet in codex_fehlermeldung(stderr, "gpt-6-luna", 1)

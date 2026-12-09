@@ -435,14 +435,14 @@ Details mit Diagrammen je KPI: Backup-Folien im Anhang.</aside>
       <tr><th style="width:18%">Baustein</th><th>Demo (heute)</th><th>Betrieb (Ziel)</th></tr>
       <tr><td>Ticketsystem</td><td>SQLite-Datei <code>ticketsystem.db</code></td><td>Ticketsystem mit Programmierschnittstelle (REST-API)</td></tr>
       <tr><td>Auslöser</td><td>Menüpunkt „Ticket mit KI vorbereiten“</td><td>Webhook: Ticketsystem meldet jedes neue Ticket an den Backend-Dienst</td></tr>
-      <tr><td>KI-Zugang</td><td>Codex-CLI mit Team-Abo</td><td>OpenAI-API; API-Schlüssel nur im Backend, nie im Browser</td></tr>
+      <tr><td>KI-Zugang</td><td>Codex-CLI, eigenes ChatGPT-Konto</td><td>OpenAI-API; API-Schlüssel nur im Backend, nie im Browser</td></tr>
       <tr><td>Ausgabeformat</td><td>JSON laut System-Prompt + eigene Prüfung</td><td>Structured Outputs (JSON-Schema) + dieselbe Prüfung</td></tr>
       <tr><td>Ausfall</td><td>Schlüsselwortsuche als Ersatz</td><td>dieselbe Ersatzlösung + Alarm an den Betrieb</td></tr>
     </table>
   </div>
   <div class="fuss"><span>Code: datenbank.py · ki_assistent.py · servicedesk.py</span><span class="seitenzahl"></span></div>
   <aside class="notizen">Oben der Ablauf ohne KI: Der Service Desk macht jeden Schritt von Hand. Unten mit KI: Lesen, Einordnen, Suchen und Formulieren übernimmt der Backend-Dienst automatisch (blauer Rahmen) und legt einen Entwurf ab. Beim Service Desk bleibt nur der letzte Schritt – prüfen und entscheiden.
-Ehrlich: Die Demo nutzt die Codex-CLI, weil wir dafür einen Zugang haben. Im Betrieb würde der Backend-Dienst die OpenAI-API direkt aufrufen. Der Ablauf und die Prüfungen bleiben identisch. Alle SQL-Befehle nutzen Platzhalter – SQL-Injection ist so ausgeschlossen, das ist sogar getestet.</aside>
+Ehrlich: Die Demo nutzt die Codex-CLI, weil jede:r von uns sie mit dem eigenen ChatGPT-Konto nutzen kann. Im Betrieb würde der Backend-Dienst die OpenAI-API direkt aufrufen. Der Ablauf und die Prüfungen bleiben identisch. Alle SQL-Befehle nutzen Platzhalter – SQL-Injection ist so ausgeschlossen, das ist sogar getestet.</aside>
 </section>
 
 <section class="folie" data-sprecher="Technik">
@@ -580,7 +580,7 @@ Erwartete Antwort:
         <p id="text-treffer" class="klein" style="margin:10px 0 0"></p>
       </div>
       <div class="karte" style="margin-top:12px">
-        <p style="margin:0"><strong>54 automatisierte Tests</strong> (pytest) prüfen u. a. die Antwortprüfung, die Eskalationsregeln und dass keine Personendaten an die KI gehen.</p>
+        <p style="margin:0"><strong>62 automatisierte Tests</strong> (pytest) prüfen u. a. die Antwortprüfung, die Eskalationsregeln und dass keine Personendaten an die KI gehen.</p>
       </div>
     </div>
   </div>
@@ -741,7 +741,7 @@ Erwartete Antwort:
           <li>Support-Struktur mit drei Levels und Monitoring</li>
           <li>3 EPKs: Serviceanfrage, Change Management, KI-Vorbereitung</li>
           <li>SLA mit 4 Prioritäten, 3 KPIs, Glossar</li>
-          <li>Ticketsystem mit KI-Anbindung, 54 Tests</li>
+          <li>Ticketsystem mit KI-Anbindung, 62 Tests</li>
         </ul>
       </div>
       <div class="karte akzent">

@@ -11,6 +11,7 @@ Ablauf (siehe EPK „KI-gestützte Ticketvorbereitung“):
 Der Vorschlag ist nur ein Entwurf. Ein Mensch im Service Desk gibt ihn frei (servicedesk.py).
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -19,7 +20,9 @@ import unicodedata
 from collections.abc import Callable
 from pathlib import Path
 
-CODEX_MODELL = "gpt-6-luna"
+# Jedes Teammitglied nutzt sein eigenes ChatGPT-Konto. Nicht jedes Konto hat jedes Modell:
+# Die Umgebungsvariable CODEX_MODELL überschreibt das Standardmodell, leer = Standard des Kontos.
+STANDARD_CODEX_MODELL = "gpt-6-luna"
 CODEX_TIMEOUT_SEKUNDEN = 90
 PRIORITAETEN = ("P1", "P2", "P3", "P4")
 LEVEL = (1, 2, 3)
@@ -142,22 +145,49 @@ def codex_pfad() -> str:
     raise KiFehler("Die Codex-CLI wurde nicht gefunden.")
 
 
+def codex_modell() -> str:
+    """Return das Modell aus der Umgebungsvariable CODEX_MODELL oder das Standardmodell."""
+    return os.environ.get("CODEX_MODELL", STANDARD_CODEX_MODELL).strip()
+
+
+def codex_befehl(pfad: str, modell: str, antwortdatei: Path) -> list[str]:
+    """Return den Codex-Aufruf: nur lesen, keine Shell, keine Websuche. Ohne Modell wählt das Konto."""
+    befehl = [
+        pfad, "exec", "--ephemeral", "--ignore-user-config",
+        "--skip-git-repo-check", "--sandbox", "read-only", "--disable", "shell_tool",
+        "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
+        "-c", 'model_reasoning_effort="low"',
+    ]
+    if modell:
+        befehl += ["--model", modell]
+    return befehl + ["--color", "never", "--output-last-message", str(antwortdatei), "-"]
+
+
+def codex_fehlermeldung(stderr: str, modell: str, exitcode: int) -> str:
+    """Return eine verständliche Meldung zu einem fehlgeschlagenen Codex-Aufruf."""
+    details = stderr.casefold()
+    if "401" in details or "not logged in" in details:
+        return "Die Codex-Anmeldung fehlt oder ist abgelaufen („codex login“)."
+    if "usage limit" in details or "rate limit" in details or "429" in details:
+        return "Das Nutzungslimit des Codex-Kontos ist erreicht. Später erneut versuchen."
+    if "model" in details and any(wort in details for wort in
+                                  ("not found", "does not exist", "not supported", "unsupported", "not available")):
+        return (f"Das Modell „{modell}“ ist für dieses Konto nicht verfügbar. "
+                "Umgebungsvariable CODEX_MODELL anpassen (siehe README).")
+    return f"Der Codex-Aufruf ist fehlgeschlagen (Exitcode {exitcode})."
+
+
 def frage_codex(prompt: str) -> str:
     """Return die Antwort von Codex auf den Prompt oder löse KiFehler aus.
 
     Codex läuft ohne Schreibrechte, ohne Shell und ohne Websuche in einem leeren Ordner:
     Es soll nur Text erzeugen, nichts auf dem Rechner ausführen.
     """
+    modell = codex_modell()
     try:
         with tempfile.TemporaryDirectory(prefix="servicedesk-") as ordner:
             antwortdatei = Path(ordner) / "antwort.txt"
-            befehl = [
-                codex_pfad(), "exec", "--ephemeral", "--ignore-user-config",
-                "--skip-git-repo-check", "--sandbox", "read-only", "--disable", "shell_tool",
-                "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
-                "-c", 'model_reasoning_effort="low"', "--model", CODEX_MODELL,
-                "--color", "never", "--output-last-message", str(antwortdatei), "-",
-            ]
+            befehl = codex_befehl(codex_pfad(), modell, antwortdatei)
             subprocess.run(
                 befehl, input=prompt, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
                 encoding="utf-8", errors="replace", cwd=ordner, timeout=CODEX_TIMEOUT_SEKUNDEN, check=True,
@@ -168,10 +198,7 @@ def frage_codex(prompt: str) -> str:
     except subprocess.TimeoutExpired as fehler:
         raise KiFehler(f"Codex hat nicht innerhalb von {CODEX_TIMEOUT_SEKUNDEN} Sekunden geantwortet.") from fehler
     except subprocess.CalledProcessError as fehler:
-        details = (fehler.stderr or "").casefold()
-        if "401" in details or "not logged in" in details:
-            raise KiFehler("Die Codex-Anmeldung fehlt oder ist abgelaufen („codex login“).") from fehler
-        raise KiFehler(f"Der Codex-Aufruf ist fehlgeschlagen (Exitcode {fehler.returncode}).") from fehler
+        raise KiFehler(codex_fehlermeldung(fehler.stderr or "", modell, fehler.returncode)) from fehler
     except OSError as fehler:
         raise KiFehler(f"Codex konnte nicht gestartet werden ({fehler.strerror}).") from fehler
 

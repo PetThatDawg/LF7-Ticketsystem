@@ -4,20 +4,21 @@ Drehbuch für die Demo auf Folie „Live-Demo“ (etwa 5 Minuten). Die Demo zeig
 von der Erfassung bis zur Freigabe und belegt das Kriterium „per Demo zeigen, wie die KI an ein
 Ticketsystem angebunden werden kann“.
 
-**Rollen vorher festlegen:** Eine Person bedient den Rechner mit Codex, eine erklärt, was passiert
-und wo es im Code steht.
+**Rollen vorher festlegen:** Eine Person bedient den Rechner, eine erklärt, was passiert und wo es
+im Code steht. Jeder Rechner, auf dem Codex eingerichtet ist (README, „Codex einrichten“), kann die
+Demo zeigen – ein zweiter eingerichteter Rechner ist der beste Plan B.
 
 ## Am Tag davor
 
 - [ ] Einmal komplett durchspielen, am besten im Schulnetz – Codex braucht Internet.
-- [ ] Anmeldung prüfen: `codex login` (bzw. `codex login status`, falls vorhanden).
-- [ ] Neuesten Stand holen: `git switch main` und `git pull` (nach dem Merge).
+- [ ] Codex eingerichtet und angemeldet (README, „Codex einrichten“).
+- [ ] Neuesten Stand holen: `git switch main` und `git pull`.
 - [ ] Screenshots einer erfolgreichen Runde speichern (Plan C, falls Rechner oder Netz ausfallen).
 - [ ] Laptop: Akku laden, Netzteil und Adapter für den Beamer einpacken.
 
 ## Direkt vor der Präsentation
 
-- [ ] `Demo starten.cmd` doppelklicken.
+- [ ] `Demo starten.cmd` doppelklicken (macOS: `python3 servicedesk.py`).
 - [ ] Menüpunkt **9** – Datenbank neu aufbauen. Danach beginnen die neuen Tickets wieder bei `N-001`.
 - [ ] Schrift im Terminal vergrößern (Strg + Mausrad), damit sie am Beamer lesbar ist.
 - [ ] Zwei Fenster offen lassen: Browser mit der Präsentation, Terminal mit dem Menü. Wechseln mit Alt + Tab.
@@ -44,6 +45,7 @@ Menüpunkt 7 – der dauert einige Minuten und gehört deshalb nicht in die Live
 | Problem | Reaktion |
 | --- | --- |
 | Statt `Vorschlag (Codex)` steht `Schlüsselwortsuche` | Die Zeile `Hinweis:` nennt den Grund. Weitermachen und sagen: „Genau dafür gibt es die Ersatzlösung – der Prozess läuft weiter.“ |
+| Hinweis „Nutzungslimit erreicht“ | Weitermachen wie oben (Schlüsselwortsuche). Für die nächste Runde einen anderen eingerichteten Rechner nehmen. |
 | Codex braucht sehr lange | Bis zu 90 Sekunden sind möglich; weiter erklären. Danach übernimmt automatisch die Schlüsselwortsuche. |
 | Ticketnummern stimmen nicht (`N-003` statt `N-001`) | Egal – die angezeigte Nummer eingeben. Oder kurz Menüpunkt **9** und neu beginnen. |
 | `Dieses Ticket ist nicht neu` | Das Ticket wurde schon vorbereitet. Mit Menüpunkt **1** die Liste anzeigen und ein Ticket mit Status `neu` wählen. |
