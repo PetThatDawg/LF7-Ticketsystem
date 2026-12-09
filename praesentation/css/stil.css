@@ -413,6 +413,29 @@ td.nein { color: var(--rot); font-weight: 700; }
 .ablauf .schritt.mensch { background: var(--gelb-hell); border-color: #f0e0b5; }
 .ablauf .schritt.mensch .icon { color: var(--gelb); }
 
+/* Weg 1 → 4: Die Schritte erscheinen nacheinander, jeder bringt seine Linie zum Vorgänger mit */
+.pfad { display: flex; flex-direction: column; gap: 14px; }
+.pfad-schritt {
+  position: relative; z-index: calc(10 - var(--i)); /* frühere Schritte liegen oben und verdecken das Linienende */
+  display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: center;
+}
+.pfad-schritt + .pfad-schritt::before {
+  content: ""; position: absolute; left: 20.5px; bottom: 50%; width: 3px; height: calc(50% + 64px);
+  background: var(--akzent-mittel); border-radius: 2px;
+}
+.pfad-nummer {
+  z-index: 1; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--akzent); color: #ffffff; font-size: 19px; font-weight: 800; box-shadow: 0 0 0 6px #ffffff;
+}
+.pfad .karte { padding: 11px 16px; }
+.pfad .karte h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 3px; }
+.pfad .karte h3 .icon { color: var(--akzent); }
+.pfad .karte p { margin: 0; }
+.pfad-schritt:last-child .pfad-nummer { background: var(--gelb); }
+.pfad-wann { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--grau); margin-bottom: 2px; }
+.folie.aktiv .pfad-schritt { animation: hochkommen .5s var(--kurve) both; animation-delay: calc(var(--i) * 700ms + .2s); }
+.folie.aktiv .nach-pfad { animation: hochkommen .5s var(--kurve) 3s both; }
+.folie.aktiv .nach-pfad .balken { animation-delay: 3.3s; }
 /* Zwei Ketten untereinander (vorher / nachher); Rahmen liegen hinter den Schritten */
 .kettenvergleich { display: grid; grid-template-columns: 74px repeat(6, 1fr); column-gap: 34px; row-gap: 44px; margin-top: 16px; }
 .kettenvergleich .schritt {

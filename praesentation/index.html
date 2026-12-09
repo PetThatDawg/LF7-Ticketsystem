@@ -686,14 +686,27 @@ Erwartete Antwort:
   <div class="kapitel">PS2 · Qualitätssicherung</div>
   <h1>Wie stellen wir die Richtigkeit sicher?</h1>
   <div class="inhalt breit-schmal">
-    <div class="spalten gestaffelt gleich-hoch" style="gap:14px">
-      <div class="karte"><h3><span class="abzeichen"><svg class="icon"><use href="#i-dokument"/></svg></span>1 · Vorher: Prompt</h3><p style="margin:0">Nur Wissensartikel, feste Regeln, festes JSON-Format.</p></div>
-      <div class="karte"><h3><span class="abzeichen"><svg class="icon"><use href="#i-schild"/></svg></span>2 · Automatisch: Prüfung</h3><p style="margin:0">Gültiges JSON? Kategorie und Priorität erlaubt? Artikel-ID existiert? Sonst Ersatzlösung.</p></div>
-      <div class="karte"><h3><span class="abzeichen"><svg class="icon"><use href="#i-mensch"/></svg></span>3 · Mensch: Freigabe</h3><p style="margin:0">Kein Entwurf geht ohne Prüfung raus („Human in the Loop“).</p></div>
-      <div class="karte"><h3><span class="abzeichen"><svg class="icon"><use href="#i-code"/></svg></span>4 · Code: feste Regeln</h3><p style="margin:0">P1, Level 3 und Changes eskaliert das Programm immer – auch wenn die KI es vergisst.</p></div>
+    <div class="pfad">
+      <div class="pfad-schritt" style="--i:0">
+        <div class="pfad-nummer">1</div>
+        <div class="karte"><div class="pfad-wann">Vor dem KI-Aufruf</div><h3><svg class="icon"><use href="#i-dokument"/></svg>Prompt</h3><p>Nur Wissensartikel, feste Regeln, festes JSON-Format.</p></div>
+      </div>
+      <div class="pfad-schritt" style="--i:1">
+        <div class="pfad-nummer">2</div>
+        <div class="karte"><div class="pfad-wann">Nach der KI-Antwort</div><h3><svg class="icon"><use href="#i-schild"/></svg>Automatische Prüfung</h3><p>Gültiges JSON? Kategorie und Priorität erlaubt? Artikel-ID existiert? Sonst Ersatzlösung.</p></div>
+      </div>
+      <div class="pfad-schritt" style="--i:2">
+        <div class="pfad-nummer">3</div>
+        <div class="karte"><div class="pfad-wann">Im Programm</div><h3><svg class="icon"><use href="#i-code"/></svg>Feste Regeln im Code</h3><p>P1, Level 3 und Changes eskaliert das Programm immer – auch wenn die KI es vergisst.</p></div>
+      </div>
+      <div class="pfad-schritt" style="--i:3">
+        <div class="pfad-nummer">4</div>
+        <div class="karte"><div class="pfad-wann">Vor dem Versand</div><h3><svg class="icon"><use href="#i-mensch"/></svg>Freigabe durch den Menschen</h3><p>Kein Entwurf geht ohne Prüfung raus („Human in the Loop“).</p></div>
+      </div>
     </div>
-    <div>
+    <div class="nach-pfad">
       <div class="karte akzent">
+        <div class="pfad-wann">Danach, regelmäßig</div>
         <h3><span class="abzeichen"><svg class="icon"><use href="#i-messen"/></svg></span>5 · Messen: Trefferquote</h3>
         <p class="klein">Vergleich mit unserer Soll-Zuordnung der 53 Tickets</p>
         <div id="diagramm-treffer" class="balken-diagramm"></div>
@@ -705,7 +718,7 @@ Erwartete Antwort:
     </div>
   </div>
   <div class="fuss"><span>Qualität und Richtigkeit der KI-Antworten</span><span class="seitenzahl"></span></div>
-  <aside class="notizen">Fünf Stufen von „vorher“ bis „danach messen“. Die Trefferquote ist unser Messinstrument: Wir lassen alle Tickets einordnen und vergleichen mit der Zuordnung, die wir selbst gemacht haben. Nach jeder Änderung an Prompt, Modell oder Wissensartikeln läuft dieser Vergleich erneut.</aside>
+  <aside class="notizen">Links der Weg jedes Tickets, in der Reihenfolge wie im Code (bereite_ticket_vor): Prompt, automatische Prüfung, feste Eskalationsregeln, zuletzt die Freigabe durch den Menschen. Rechts Stufe 5: Sie läuft nicht pro Ticket, sondern regelmäßig danach. Die Trefferquote ist unser Messinstrument: Wir lassen alle Tickets einordnen und vergleichen mit der Zuordnung, die wir selbst gemacht haben. Nach jeder Änderung an Prompt, Modell oder Wissensartikeln läuft dieser Vergleich erneut.</aside>
 </section>
 
 <section class="folie" data-sprecher="Technik">
